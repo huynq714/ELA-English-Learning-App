@@ -23,6 +23,21 @@ class ChivoxClientTest {
               {"lab":"p","rec":"p","is_err":0}]}]}}}
             """;
     }
+    @Test void demoThresholdIsExactly85WithoutRounding() throws Exception {
+        for(double score:new double[]{0,80,84,84.999,85,85.001,100}) {
+            var result=ChivoxClient.normalize(MAPPER.readTree(fixture().replace("\"overall\":92","\"overall\":"+score)),"ship");
+            assertEquals(score,result.get("score"));
+            assertEquals(score>=85?"PASS":"FAIL",result.get("demoVerdict"));
+            assertEquals(85,result.get("demoPassThreshold"));
+            assertEquals(false,result.get("officialPassEnabled"));
+        }
+    }
+    @Test void invalidNumbersCannotBecomeDemoPass() {
+        for(double value:new double[]{Double.NaN,Double.POSITIVE_INFINITY,-1,101})
+            assertThrows(ResponseStatusException.class,()->ChivoxClient.demoVerdict(value));
+        var unknown=ChivoxClient.unavailable("no speech");
+        assertEquals("UNASSESSABLE",unknown.get("demoVerdict"));assertFalse(unknown.containsKey("score"));
+    }
     @Test void realSchemaIsNormalizedWithoutInventingPhoneScoresOrPass() throws Exception {
         var r=ChivoxClient.normalize(MAPPER.readTree(fixture()),"ship");
         assertEquals(92.0,r.get("score"));assertEquals(false,r.get("officialPassEnabled"));

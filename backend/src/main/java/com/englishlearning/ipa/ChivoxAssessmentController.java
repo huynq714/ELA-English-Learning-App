@@ -18,6 +18,7 @@ import java.util.concurrent.Semaphore;
 @ConditionalOnProperty(name="ela.ipa.chivox.enabled",havingValue="true")
 @RequestMapping("/api/v1/ipa/reference")
 public class ChivoxAssessmentController {
+    private static final org.slf4j.Logger LOG=org.slf4j.LoggerFactory.getLogger(ChivoxAssessmentController.class);
     private final ChivoxClient client;
     private final IpaAudioNormalizer normalizer;
     private final Semaphore busy=new Semaphore(1);
@@ -33,13 +34,17 @@ public class ChivoxAssessmentController {
     public Map<String,Object> assess(@AuthenticationPrincipal Jwt jwt,@RequestPart("audio") MultipartFile audio,
             @RequestPart("targetText") String word,@RequestPart("soundId") String soundId) {
         if(jwt==null)throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-        if(!Map.of("ship","kit","sheep","fleece").getOrDefault(word,"").equals(soundId) || soundId.isBlank())
+        var target=ChivoxTargets.find(word,soundId);
+        if(target==null)
             throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,"CHIVOX_UNSUPPORTED_TARGET");
         if(audio.isEmpty())return ChivoxClient.unavailable("Chưa có bản ghi. Hãy thu lại.");
         if(audio.getSize()>8L*1024*1024)throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE,"CHIVOX_AUDIO_TOO_LARGE");
         if(!busy.tryAcquire())throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,"CHIVOX_BUSY");
         try {
-            return client.assess(normalizer.normalize(audio.getBytes()),word);
+            var response=new java.util.LinkedHashMap<String,Object>(client.assess(normalizer.normalize(audio.getBytes()),word));
+            response.put("soundId",target.soundId());response.put("targetPhoneme",target.targetPhoneme());
+            response.put("targetIpa",target.ipa());
+            return response;
         } catch(IpaAudioNormalizer.Unassessable e){return ChivoxClient.unavailable(e.getMessage());}
         catch(java.io.IOException e){throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"CHIVOX_AUDIO_UNREADABLE");}
         finally {busy.release();}
@@ -47,6 +52,7 @@ public class ChivoxAssessmentController {
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String,String>> failure(ResponseStatusException e) {
         var reason=e.getReason();var code=reason!=null && reason.startsWith("CHIVOX_")?reason:"CHIVOX_REQUEST_FAILED";
+        LOG.warn("IPA assessment rejected: code={} HTTP={}",code,e.getStatusCode().value());
         return ResponseEntity.status(e.getStatusCode()).body(Map.of("code",code,"message",code));
     }
 }

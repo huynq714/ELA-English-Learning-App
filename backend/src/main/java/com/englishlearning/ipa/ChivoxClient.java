@@ -11,6 +11,8 @@ import java.util.*;
 
 /** Server-only provider client. Scores remain provider estimates, never completion. */
 final class ChivoxClient {
+    static final int DEMO_PASS_THRESHOLD=85;
+    static final String GRADING_POLICY="CHIVOX_DEMO_85_V1";
     private final ObjectMapper mapper;
     private final String key;
     private final URI endpoint;
@@ -94,7 +96,7 @@ final class ChivoxClient {
         if(result.path("forceout").asInt(-1)!=0 || info.path("tipId").asInt(-1)!=0 ||
             !finite(result.path("wavetime")) || result.path("wavetime").asDouble()<=0 ||
             !finite(info.path("volume")) || info.path("volume").asDouble()<=0)
-            return unavailable("Chivox không nhận được tiếng nói hợp lệ. Hãy thu lại.");
+            return unavailable("Hệ thống không nhận được tiếng nói hợp lệ. Hãy thu lại.");
         // Observed valid sheep has forceout=0/tipId=0 and trunc=1. These flags
         // are diagnostics, not documented rejection codes. Preserve warnings;
         // local waveform checks still reject severely clipped/invalid audio.
@@ -107,15 +109,19 @@ final class ChivoxClient {
         if(!words.isArray() || words.size()!=1 || !word.equals(words.get(0).path("name").asText()))
             throw failure("CHIVOX_INVALID_RESPONSE");
         var rawPhones=words.get(0).path("phone");
-        if(!rawPhones.isArray() || rawPhones.size()!=3)throw failure("CHIVOX_INVALID_RESPONSE");
-        String[] expected={"sh",word.equals("ship")?"ih":"iy","p"};
+        if(!rawPhones.isArray() || rawPhones.isEmpty() || rawPhones.size()>32)throw failure("CHIVOX_INVALID_RESPONSE");
+        String[] expected=word.equals("ship")?new String[]{"sh","ih","p"}:word.equals("sheep")?new String[]{"sh","iy","p"}:null;
+        if(expected!=null && rawPhones.size()!=expected.length)throw failure("CHIVOX_INVALID_RESPONSE");
         var phones=new ArrayList<Map<String,Object>>();
-        for(int i=0;i<3;i++) {
+        for(int i=0;i<rawPhones.size();i++) {
             var p=rawPhones.get(i);var label=p.path("lab").asText();
-            if(!expected[i].equals(label) || !p.path("is_err").isIntegralNumber())throw failure("CHIVOX_INVALID_RESPONSE");
+            if(!label.matches("[a-zA-Zɑ-ʒəɪʊː:0-9_-]{1,16}") || (expected!=null && !expected[i].equals(label)) || !p.path("is_err").isIntegralNumber())throw failure("CHIVOX_INVALID_RESPONSE");
             var error=p.path("is_err").asInt();
             var phone=new LinkedHashMap<String,Object>();
-            phone.put("expected",ipa(label));phone.put("observed",ipa(p.path("rec").asText()));
+            var mapped=ipa(label);
+            phone.put("expected",mapped==null?label:mapped);phone.put("notation",mapped==null?"PROVIDER":"IPA");
+            phone.put("observed",ipa(p.path("rec").asText()));
+            phone.put("providerExpected",label);phone.put("providerObserved",p.path("rec").asText());
             phone.put("issue",error==0?"NONE":"PROVIDER_FLAGGED");
             // Correction tool has no per-phone numeric grade: never invent one.
             if(boundedScore(p.path("score")))phone.put("score",p.path("score").asDouble());
@@ -124,13 +130,31 @@ final class ChivoxClient {
                     "Nâng lưỡi gần vòm miệng hơn, môi hơi dẹt và giữ /iː/ dài hơn.");
             phones.add(phone);
         }
-        return Map.of("provider","CHIVOX","status","REFERENCE","targetWord",word,"locale","en-GB",
+        var response=new LinkedHashMap<String,Object>(Map.of("provider","CHIVOX","status","REFERENCE","targetWord",word,"locale","en-GB",
             "score",score.asDouble(),"scoreKind","PROVIDER_ESTIMATE_UNVALIDATED","phones",phones,
-            "officialPassEnabled",false,"notice","Điểm Chivox tham khảo; kiểm thử ship/sheep chưa đạt, không xét hoàn thành.","audioWarnings",warnings);
+            "officialPassEnabled",false,"notice","Hệ thống · đạt từ 85/100 điểm theo quy tắc demo; không lưu tiến độ.","audioWarnings",warnings));
+        response.put("demoPassThreshold",DEMO_PASS_THRESHOLD);
+        response.put("demoVerdict",demoVerdict(score.asDouble()));
+        response.put("gradingPolicy",GRADING_POLICY);
+        return response;
     }
-    private static String ipa(String p) {return switch(p){case "sh"->"ʃ";case "ih"->"ɪ";case "iy"->"iː";case "p"->"p";default->null;};}
+    private static String ipa(String p) {return switch(p.toLowerCase(Locale.ROOT).replaceAll("[012]$","")){
+        case "sh"->"ʃ";case "ih"->"ɪ";case "iy"->"iː";case "uw"->"uː";case "uh"->"ʊ";
+        // AH/AA/AO/ER can vary with stress/dialect; keep provider notation
+        // instead of asserting a one-to-one British IPA conversion.
+        case "eh"->"e";case "ae"->"æ";case "ax"->"ə";
+        case "ey"->"eɪ";case "ay"->"aɪ";case "oy"->"ɔɪ";
+        case "ow"->"əʊ";case "aw"->"aʊ";case "dh"->"ð";case "th"->"θ";case "zh"->"ʒ";
+        case "ch"->"tʃ";case "jh"->"dʒ";case "ng"->"ŋ";case "hh"->"h";case "y"->"j";
+        case "p","b","t","d","k","g","f","v","s","z","m","n","h","l","r","w"->p.toLowerCase(Locale.ROOT);
+        default->null;};}
     private static boolean finite(JsonNode n){return n.isNumber() && Double.isFinite(n.asDouble());}
     private static boolean boundedScore(JsonNode n){return finite(n) && n.asDouble()>=0 && n.asDouble()<=100;}
-    static Map<String,Object> unavailable(String reason){return Map.of("provider","CHIVOX","status","UNASSESSABLE","reason",reason,"officialPassEnabled",false);}
+    static String demoVerdict(double score) {
+        if(!Double.isFinite(score) || score<0 || score>100)throw failure("CHIVOX_INVALID_RESPONSE");
+        return score>=DEMO_PASS_THRESHOLD?"PASS":"FAIL";
+    }
+    static Map<String,Object> unavailable(String reason){return Map.of("provider","CHIVOX","status","UNASSESSABLE","reason",reason,
+        "officialPassEnabled",false,"demoPassThreshold",DEMO_PASS_THRESHOLD,"demoVerdict","UNASSESSABLE","gradingPolicy",GRADING_POLICY);}
     private static ResponseStatusException failure(String code){return new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,code);}
 }

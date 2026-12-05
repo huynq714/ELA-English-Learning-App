@@ -1,0 +1,618 @@
+[
+  {
+    "soundId": "fleece",
+    "targetPhoneme": "iː",
+    "word": "sheep",
+    "ipa": "ʃiːp",
+    "guidance": "Nâng phần trước lưỡi lên cao, môi hơi bè. Giữ nguyên âm dài."
+  },
+  {
+    "soundId": "fleece",
+    "targetPhoneme": "iː",
+    "word": "green",
+    "ipa": "ɡriːn",
+    "guidance": "Nâng phần trước lưỡi lên cao, môi hơi bè. Giữ nguyên âm dài."
+  },
+  {
+    "soundId": "kit",
+    "targetPhoneme": "ɪ",
+    "word": "ship",
+    "ipa": "ʃɪp",
+    "guidance": "Nâng phần trước lưỡi vừa phải, thả lỏng môi. Phát âm ngắn."
+  },
+  {
+    "soundId": "kit",
+    "targetPhoneme": "ɪ",
+    "word": "fish",
+    "ipa": "fɪʃ",
+    "guidance": "Nâng phần trước lưỡi vừa phải, thả lỏng môi. Phát âm ngắn."
+  },
+  {
+    "soundId": "foot",
+    "targetPhoneme": "ʊ",
+    "word": "good",
+    "ipa": "ɡʊd",
+    "guidance": "Nâng phần sau lưỡi và hơi tròn môi. Phát âm ngắn."
+  },
+  {
+    "soundId": "foot",
+    "targetPhoneme": "ʊ",
+    "word": "book",
+    "ipa": "bʊk",
+    "guidance": "Nâng phần sau lưỡi và hơi tròn môi. Phát âm ngắn."
+  },
+  {
+    "soundId": "goose",
+    "targetPhoneme": "uː",
+    "word": "moon",
+    "ipa": "muːn",
+    "guidance": "Nâng lưỡi lên cao, tròn môi nhẹ và giữ âm dài."
+  },
+  {
+    "soundId": "goose",
+    "targetPhoneme": "uː",
+    "word": "food",
+    "ipa": "fuːd",
+    "guidance": "Nâng lưỡi lên cao, tròn môi nhẹ và giữ âm dài."
+  },
+  {
+    "soundId": "dress",
+    "targetPhoneme": "e",
+    "word": "bed",
+    "ipa": "bed",
+    "guidance": "Đưa phần trước lưỡi lên giữa miệng, môi thả lỏng. Phát âm ngắn."
+  },
+  {
+    "soundId": "dress",
+    "targetPhoneme": "e",
+    "word": "pen",
+    "ipa": "pen",
+    "guidance": "Đưa phần trước lưỡi lên giữa miệng, môi thả lỏng. Phát âm ngắn."
+  },
+  {
+    "soundId": "schwa",
+    "targetPhoneme": "ə",
+    "word": "about",
+    "ipa": "əˈbaʊt",
+    "guidance": "Thả lỏng hàm, môi và lưỡi. Đọc rất nhẹ ở âm tiết không nhấn."
+  },
+  {
+    "soundId": "schwa",
+    "targetPhoneme": "ə",
+    "word": "banana",
+    "ipa": "bəˈnɑːnə",
+    "guidance": "Thả lỏng hàm, môi và lưỡi. Đọc rất nhẹ ở âm tiết không nhấn."
+  },
+  {
+    "soundId": "nurse",
+    "targetPhoneme": "ɜː",
+    "word": "bird",
+    "ipa": "bɜːd",
+    "guidance": "Giữ lưỡi ở giữa miệng, môi thả lỏng. Giữ âm dài; đừng thêm /r/ cuối từ."
+  },
+  {
+    "soundId": "nurse",
+    "targetPhoneme": "ɜː",
+    "word": "word",
+    "ipa": "wɜːd",
+    "guidance": "Giữ lưỡi ở giữa miệng, môi thả lỏng. Giữ âm dài; đừng thêm /r/ cuối từ."
+  },
+  {
+    "soundId": "thought",
+    "targetPhoneme": "ɔː",
+    "word": "saw",
+    "ipa": "sɔː",
+    "guidance": "Kéo lưỡi về sau, tròn môi và giữ âm dài."
+  },
+  {
+    "soundId": "thought",
+    "targetPhoneme": "ɔː",
+    "word": "law",
+    "ipa": "lɔː",
+    "guidance": "Kéo lưỡi về sau, tròn môi và giữ âm dài."
+  },
+  {
+    "soundId": "trap",
+    "targetPhoneme": "æ",
+    "word": "cat",
+    "ipa": "kæt",
+    "guidance": "Hạ hàm và đưa phần trước lưỡi xuống thấp. Môi hơi bè."
+  },
+  {
+    "soundId": "trap",
+    "targetPhoneme": "æ",
+    "word": "mat",
+    "ipa": "mæt",
+    "guidance": "Hạ hàm và đưa phần trước lưỡi xuống thấp. Môi hơi bè."
+  },
+  {
+    "soundId": "strut",
+    "targetPhoneme": "ʌ",
+    "word": "cup",
+    "ipa": "kʌp",
+    "guidance": "Mở miệng vừa, giữ lưỡi thấp gần giữa miệng. Môi không tròn."
+  },
+  {
+    "soundId": "strut",
+    "targetPhoneme": "ʌ",
+    "word": "cut",
+    "ipa": "kʌt",
+    "guidance": "Mở miệng vừa, giữ lưỡi thấp gần giữa miệng. Môi không tròn."
+  },
+  {
+    "soundId": "palm",
+    "targetPhoneme": "ɑː",
+    "word": "car",
+    "ipa": "kɑː",
+    "guidance": "Hạ hàm, lưỡi thấp về sau, môi không tròn. Giữ âm dài."
+  },
+  {
+    "soundId": "palm",
+    "targetPhoneme": "ɑː",
+    "word": "start",
+    "ipa": "stɑːt",
+    "guidance": "Hạ hàm, lưỡi thấp về sau, môi không tròn. Giữ âm dài."
+  },
+  {
+    "soundId": "lot",
+    "targetPhoneme": "ɒ",
+    "word": "hot",
+    "ipa": "hɒt",
+    "guidance": "Mở hàm, lưỡi thấp về sau và hơi tròn môi. Phát âm ngắn."
+  },
+  {
+    "soundId": "lot",
+    "targetPhoneme": "ɒ",
+    "word": "not",
+    "ipa": "nɒt",
+    "guidance": "Mở hàm, lưỡi thấp về sau và hơi tròn môi. Phát âm ngắn."
+  },
+  {
+    "soundId": "face",
+    "targetPhoneme": "eɪ",
+    "word": "day",
+    "ipa": "deɪ",
+    "guidance": "Bắt đầu ở /e/, nâng lưỡi nhẹ về /ɪ/ trong cùng một âm tiết."
+  },
+  {
+    "soundId": "face",
+    "targetPhoneme": "eɪ",
+    "word": "train",
+    "ipa": "treɪn",
+    "guidance": "Bắt đầu ở /e/, nâng lưỡi nhẹ về /ɪ/ trong cùng một âm tiết."
+  },
+  {
+    "soundId": "price",
+    "targetPhoneme": "aɪ",
+    "word": "time",
+    "ipa": "taɪm",
+    "guidance": "Mở hàm khi bắt đầu rồi nâng phần trước lưỡi về /ɪ/."
+  },
+  {
+    "soundId": "price",
+    "targetPhoneme": "aɪ",
+    "word": "fine",
+    "ipa": "faɪn",
+    "guidance": "Mở hàm khi bắt đầu rồi nâng phần trước lưỡi về /ɪ/."
+  },
+  {
+    "soundId": "choice",
+    "targetPhoneme": "ɔɪ",
+    "word": "boy",
+    "ipa": "bɔɪ",
+    "guidance": "Bắt đầu với môi tròn rồi thả môi và lướt về /ɪ/."
+  },
+  {
+    "soundId": "choice",
+    "targetPhoneme": "ɔɪ",
+    "word": "coin",
+    "ipa": "kɔɪn",
+    "guidance": "Bắt đầu với môi tròn rồi thả môi và lướt về /ɪ/."
+  },
+  {
+    "soundId": "goat",
+    "targetPhoneme": "əʊ",
+    "word": "go",
+    "ipa": "ɡəʊ",
+    "guidance": "Bắt đầu với lưỡi ở giữa rồi nâng lưỡi và hơi tròn môi."
+  },
+  {
+    "soundId": "goat",
+    "targetPhoneme": "əʊ",
+    "word": "coat",
+    "ipa": "kəʊt",
+    "guidance": "Bắt đầu với lưỡi ở giữa rồi nâng lưỡi và hơi tròn môi."
+  },
+  {
+    "soundId": "mouth",
+    "targetPhoneme": "aʊ",
+    "word": "now",
+    "ipa": "naʊ",
+    "guidance": "Bắt đầu với hàm mở rồi khép hàm nhẹ và tròn môi về /ʊ/."
+  },
+  {
+    "soundId": "mouth",
+    "targetPhoneme": "aʊ",
+    "word": "house",
+    "ipa": "haʊs",
+    "guidance": "Bắt đầu với hàm mở rồi khép hàm nhẹ và tròn môi về /ʊ/."
+  },
+  {
+    "soundId": "near",
+    "targetPhoneme": "ɪə",
+    "word": "ear",
+    "ipa": "ɪə",
+    "guidance": "Bắt đầu ở /ɪ/ rồi thả lưỡi về giữa miệng. Không thêm /r/ cuối từ."
+  },
+  {
+    "soundId": "near",
+    "targetPhoneme": "ɪə",
+    "word": "near",
+    "ipa": "nɪə",
+    "guidance": "Bắt đầu ở /ɪ/ rồi thả lưỡi về giữa miệng. Không thêm /r/ cuối từ."
+  },
+  {
+    "soundId": "square",
+    "targetPhoneme": "eə",
+    "word": "chair",
+    "ipa": "tʃeə",
+    "guidance": "Bắt đầu ở /e/ rồi thả lỏng về /ə/ theo cách đọc truyền thống."
+  },
+  {
+    "soundId": "square",
+    "targetPhoneme": "eə",
+    "word": "there",
+    "ipa": "ðeə",
+    "guidance": "Bắt đầu ở /e/ rồi thả lỏng về /ə/ theo cách đọc truyền thống."
+  },
+  {
+    "soundId": "cure",
+    "targetPhoneme": "ʊə",
+    "word": "tourist",
+    "ipa": "ˈtʊərɪst",
+    "guidance": "Bắt đầu ở /ʊ/ rồi thả tròn môi về /ə/. Một số giọng Anh hiện đại dùng âm khác."
+  },
+  {
+    "soundId": "cure",
+    "targetPhoneme": "ʊə",
+    "word": "cure",
+    "ipa": "kjʊə",
+    "guidance": "Bắt đầu ở /ʊ/ rồi thả tròn môi về /ə/. Một số giọng Anh hiện đại dùng âm khác."
+  },
+  {
+    "soundId": "p",
+    "targetPhoneme": "p",
+    "word": "pen",
+    "ipa": "pen",
+    "guidance": "Khép hai môi rồi bật hơi. Dây thanh không rung."
+  },
+  {
+    "soundId": "p",
+    "targetPhoneme": "p",
+    "word": "cap",
+    "ipa": "kæp",
+    "guidance": "Khép hai môi rồi bật hơi. Dây thanh không rung."
+  },
+  {
+    "soundId": "b",
+    "targetPhoneme": "b",
+    "word": "book",
+    "ipa": "bʊk",
+    "guidance": "Khép hai môi rồi bật mở. Đây là âm hữu thanh."
+  },
+  {
+    "soundId": "b",
+    "targetPhoneme": "b",
+    "word": "bed",
+    "ipa": "bed",
+    "guidance": "Khép hai môi rồi bật mở. Đây là âm hữu thanh."
+  },
+  {
+    "soundId": "t",
+    "targetPhoneme": "t",
+    "word": "hot",
+    "ipa": "hɒt",
+    "guidance": "Chạm đầu lưỡi vào lợi trên rồi nhả hơi. Không rung dây thanh."
+  },
+  {
+    "soundId": "t",
+    "targetPhoneme": "t",
+    "word": "coat",
+    "ipa": "kəʊt",
+    "guidance": "Chạm đầu lưỡi vào lợi trên rồi nhả hơi. Không rung dây thanh."
+  },
+  {
+    "soundId": "d",
+    "targetPhoneme": "d",
+    "word": "food",
+    "ipa": "fuːd",
+    "guidance": "Chạm đầu lưỡi vào lợi trên rồi nhả. Đây là âm hữu thanh."
+  },
+  {
+    "soundId": "d",
+    "targetPhoneme": "d",
+    "word": "bed",
+    "ipa": "bed",
+    "guidance": "Chạm đầu lưỡi vào lợi trên rồi nhả. Đây là âm hữu thanh."
+  },
+  {
+    "soundId": "k",
+    "targetPhoneme": "k",
+    "word": "book",
+    "ipa": "bʊk",
+    "guidance": "Chặn hơi bằng phần sau lưỡi ở ngạc mềm rồi nhả, không rung dây thanh."
+  },
+  {
+    "soundId": "k",
+    "targetPhoneme": "k",
+    "word": "coat",
+    "ipa": "kəʊt",
+    "guidance": "Chặn hơi bằng phần sau lưỡi ở ngạc mềm rồi nhả, không rung dây thanh."
+  },
+  {
+    "soundId": "g",
+    "targetPhoneme": "ɡ",
+    "word": "go",
+    "ipa": "ɡəʊ",
+    "guidance": "Chặn hơi bằng phần sau lưỡi ở ngạc mềm rồi nhả. Đây là âm hữu thanh."
+  },
+  {
+    "soundId": "g",
+    "targetPhoneme": "ɡ",
+    "word": "bag",
+    "ipa": "bæɡ",
+    "guidance": "Chặn hơi bằng phần sau lưỡi ở ngạc mềm rồi nhả. Đây là âm hữu thanh."
+  },
+  {
+    "soundId": "ch",
+    "targetPhoneme": "tʃ",
+    "word": "chair",
+    "ipa": "tʃeə",
+    "guidance": "Chặn hơi sau lợi rồi nhả thành tiếng xát, không rung dây thanh."
+  },
+  {
+    "soundId": "ch",
+    "targetPhoneme": "tʃ",
+    "word": "watch",
+    "ipa": "wɒtʃ",
+    "guidance": "Chặn hơi sau lợi rồi nhả thành tiếng xát, không rung dây thanh."
+  },
+  {
+    "soundId": "j-affricate",
+    "targetPhoneme": "dʒ",
+    "word": "jam",
+    "ipa": "dʒæm",
+    "guidance": "Chặn hơi sau lợi rồi nhả thành tiếng xát hữu thanh."
+  },
+  {
+    "soundId": "j-affricate",
+    "targetPhoneme": "dʒ",
+    "word": "edge",
+    "ipa": "edʒ",
+    "guidance": "Chặn hơi sau lợi rồi nhả thành tiếng xát hữu thanh."
+  },
+  {
+    "soundId": "f",
+    "targetPhoneme": "f",
+    "word": "fish",
+    "ipa": "fɪʃ",
+    "guidance": "Đặt răng trên lên môi dưới, thổi hơi, không rung dây thanh."
+  },
+  {
+    "soundId": "f",
+    "targetPhoneme": "f",
+    "word": "food",
+    "ipa": "fuːd",
+    "guidance": "Đặt răng trên lên môi dưới, thổi hơi, không rung dây thanh."
+  },
+  {
+    "soundId": "v",
+    "targetPhoneme": "v",
+    "word": "van",
+    "ipa": "væn",
+    "guidance": "Đặt răng trên lên môi dưới, cho hơi đi qua và rung dây thanh."
+  },
+  {
+    "soundId": "v",
+    "targetPhoneme": "v",
+    "word": "leave",
+    "ipa": "liːv",
+    "guidance": "Đặt răng trên lên môi dưới, cho hơi đi qua và rung dây thanh."
+  },
+  {
+    "soundId": "th",
+    "targetPhoneme": "θ",
+    "word": "thin",
+    "ipa": "θɪn",
+    "guidance": "Đặt đầu lưỡi nhẹ giữa hai hàm răng rồi thổi hơi. Không rung dây thanh."
+  },
+  {
+    "soundId": "th",
+    "targetPhoneme": "θ",
+    "word": "teeth",
+    "ipa": "tiːθ",
+    "guidance": "Đặt đầu lưỡi nhẹ giữa hai hàm răng rồi thổi hơi. Không rung dây thanh."
+  },
+  {
+    "soundId": "dh",
+    "targetPhoneme": "ð",
+    "word": "this",
+    "ipa": "ðɪs",
+    "guidance": "Đặt đầu lưỡi nhẹ giữa hai hàm răng. Cho hơi thoát và rung dây thanh."
+  },
+  {
+    "soundId": "dh",
+    "targetPhoneme": "ð",
+    "word": "mother",
+    "ipa": "ˈmʌðə",
+    "guidance": "Đặt đầu lưỡi nhẹ giữa hai hàm răng. Cho hơi thoát và rung dây thanh."
+  },
+  {
+    "soundId": "s",
+    "targetPhoneme": "s",
+    "word": "see",
+    "ipa": "siː",
+    "guidance": "Đưa đầu lưỡi sát lợi trên và thổi qua khe hẹp. Không rung dây thanh."
+  },
+  {
+    "soundId": "s",
+    "targetPhoneme": "s",
+    "word": "bus",
+    "ipa": "bʌs",
+    "guidance": "Đưa đầu lưỡi sát lợi trên và thổi qua khe hẹp. Không rung dây thanh."
+  },
+  {
+    "soundId": "z",
+    "targetPhoneme": "z",
+    "word": "zoo",
+    "ipa": "zuː",
+    "guidance": "Đưa đầu lưỡi sát lợi trên, cho hơi đi qua khe hẹp và rung dây thanh."
+  },
+  {
+    "soundId": "z",
+    "targetPhoneme": "z",
+    "word": "nose",
+    "ipa": "nəʊz",
+    "guidance": "Đưa đầu lưỡi sát lợi trên, cho hơi đi qua khe hẹp và rung dây thanh."
+  },
+  {
+    "soundId": "sh",
+    "targetPhoneme": "ʃ",
+    "word": "fish",
+    "ipa": "fɪʃ",
+    "guidance": "Nâng lưỡi gần vùng sau lợi trên và hơi tròn môi. Không rung dây thanh."
+  },
+  {
+    "soundId": "sh",
+    "targetPhoneme": "ʃ",
+    "word": "wash",
+    "ipa": "wɒʃ",
+    "guidance": "Nâng lưỡi gần vùng sau lợi trên và hơi tròn môi. Không rung dây thanh."
+  },
+  {
+    "soundId": "zh",
+    "targetPhoneme": "ʒ",
+    "word": "vision",
+    "ipa": "ˈvɪʒən",
+    "guidance": "Nâng lưỡi gần vùng sau lợi trên. Đẩy hơi nhẹ và rung dây thanh."
+  },
+  {
+    "soundId": "zh",
+    "targetPhoneme": "ʒ",
+    "word": "treasure",
+    "ipa": "ˈtreʒə",
+    "guidance": "Nâng lưỡi gần vùng sau lợi trên. Đẩy hơi nhẹ và rung dây thanh."
+  },
+  {
+    "soundId": "m",
+    "targetPhoneme": "m",
+    "word": "moon",
+    "ipa": "muːn",
+    "guidance": "Khép hai môi, rung dây thanh và cho hơi thoát qua mũi."
+  },
+  {
+    "soundId": "m",
+    "targetPhoneme": "m",
+    "word": "time",
+    "ipa": "taɪm",
+    "guidance": "Khép hai môi, rung dây thanh và cho hơi thoát qua mũi."
+  },
+  {
+    "soundId": "n",
+    "targetPhoneme": "n",
+    "word": "no",
+    "ipa": "nəʊ",
+    "guidance": "Chạm đầu lưỡi vào lợi trên; cho hơi thoát qua mũi."
+  },
+  {
+    "soundId": "n",
+    "targetPhoneme": "n",
+    "word": "pen",
+    "ipa": "pen",
+    "guidance": "Chạm đầu lưỡi vào lợi trên; cho hơi thoát qua mũi."
+  },
+  {
+    "soundId": "ng",
+    "targetPhoneme": "ŋ",
+    "word": "sing",
+    "ipa": "sɪŋ",
+    "guidance": "Nâng phần sau lưỡi lên ngạc mềm, cho hơi qua mũi. Không thêm /ɡ/ ở cuối."
+  },
+  {
+    "soundId": "ng",
+    "targetPhoneme": "ŋ",
+    "word": "ring",
+    "ipa": "rɪŋ",
+    "guidance": "Nâng phần sau lưỡi lên ngạc mềm, cho hơi qua mũi. Không thêm /ɡ/ ở cuối."
+  },
+  {
+    "soundId": "h",
+    "targetPhoneme": "h",
+    "word": "hot",
+    "ipa": "hɒt",
+    "guidance": "Thở nhẹ qua thanh môn, miệng chuẩn bị cho nguyên âm tiếp theo."
+  },
+  {
+    "soundId": "h",
+    "targetPhoneme": "h",
+    "word": "house",
+    "ipa": "haʊs",
+    "guidance": "Thở nhẹ qua thanh môn, miệng chuẩn bị cho nguyên âm tiếp theo."
+  },
+  {
+    "soundId": "l",
+    "targetPhoneme": "l",
+    "word": "light",
+    "ipa": "laɪt",
+    "guidance": "Chạm đầu lưỡi vào lợi trên và để hơi thoát hai bên lưỡi."
+  },
+  {
+    "soundId": "l",
+    "targetPhoneme": "l",
+    "word": "feel",
+    "ipa": "fiːl",
+    "guidance": "Chạm đầu lưỡi vào lợi trên và để hơi thoát hai bên lưỡi."
+  },
+  {
+    "soundId": "r",
+    "targetPhoneme": "r",
+    "word": "right",
+    "ipa": "raɪt",
+    "guidance": "Đưa đầu lưỡi gần vùng sau lợi trên, không chạm và không rung đầu lưỡi."
+  },
+  {
+    "soundId": "r",
+    "targetPhoneme": "r",
+    "word": "rain",
+    "ipa": "reɪn",
+    "guidance": "Đưa đầu lưỡi gần vùng sau lợi trên, không chạm và không rung đầu lưỡi."
+  },
+  {
+    "soundId": "w",
+    "targetPhoneme": "w",
+    "word": "win",
+    "ipa": "wɪn",
+    "guidance": "Tròn môi, nâng phần sau lưỡi rồi lướt nhanh vào nguyên âm."
+  },
+  {
+    "soundId": "w",
+    "targetPhoneme": "w",
+    "word": "wet",
+    "ipa": "wet",
+    "guidance": "Tròn môi, nâng phần sau lưỡi rồi lướt nhanh vào nguyên âm."
+  },
+  {
+    "soundId": "y",
+    "targetPhoneme": "j",
+    "word": "yes",
+    "ipa": "jes",
+    "guidance": "Nâng mặt lưỡi về phía ngạc cứng rồi lướt ngay vào nguyên âm."
+  },
+  {
+    "soundId": "y",
+    "targetPhoneme": "j",
+    "word": "you",
+    "ipa": "juː",
+    "guidance": "Nâng mặt lưỡi về phía ngạc cứng rồi lướt ngay vào nguyên âm."
+  }
+]

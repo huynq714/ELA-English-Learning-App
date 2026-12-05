@@ -1,15 +1,17 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { Linking, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useEffect, useState } from 'react';
 
-import { AppCard, AppHeader, AppText, Asset, PrimaryButton, Screen } from '@/components/ui';
-import { findIpaSound, type IpaExample, type IpaSound } from '@/features/ipa/catalogue';
+import { AppCard, AppText, Asset, PrimaryButton, Screen } from '@/components/ui';
+import { findIpaSound, ipaSounds, type IpaExample, type IpaSound } from '@/features/ipa/catalogue';
 import { demoAudio, demoExamples } from '@/features/ipa/demo-audio';
 import { referenceWordMatches } from '@/features/ipa/reference-display';
-import { learningSources, shipSheepLesson } from '@/features/ipa/learning-content';
+import { shipSheepLesson } from '@/features/ipa/learning-content';
 import { contrastDemoEnabled, supportsContrast, validRawComparison, validWordObservation, wordObservationTip } from '@/features/ipa/contrast-demo-policy';
 import { contrastDemoRepository, type ContrastResult } from '@/features/ipa/contrast-demo-repository';
-import { ipaErrorMessage } from '@/features/ipa/request-policy';
+import { chivoxRepository } from '@/features/ipa/chivox-repository';
+import { CHIVOX_DEMO_PASS_THRESHOLD, chivoxEnabled, supportsChivox, validChivoxResult, type ChivoxResult } from '@/features/ipa/chivox-policy';
+import { ipaErrorDiagnostic, ipaErrorMessage } from '@/features/ipa/request-policy';
 import { recordingStore } from '@/features/ipa/recording-store';
 import { useIpaPlayback } from '@/features/ipa/use-ipa-playback';
 import { useIpaRecording } from '@/features/ipa/use-ipa-recording';
@@ -18,17 +20,21 @@ import { useSession } from '@/features/auth/view-model/session-context';
 import { figmaAssets } from '@/theme/figma-assets';
 import { colors } from '@/theme/tokens';
 
-function Back({ title, onInfo }: { title: string; onInfo?: () => void }) {
+function Back({ title, onInfo, backTo }: { title: string; onInfo?: () => void; backTo?: Href }) {
   return <View style={styles.header}>
     <Pressable accessibilityRole="button" accessibilityLabel="Quay lại" onPress={() => {
-      if (router.canGoBack()) router.back();
+      if (backTo) router.dismissTo(backTo);
+      else if (router.canGoBack()) router.back();
       else router.replace('/ipa');
     }} style={styles.icon}>
       <AppText size={25}>‹</AppText>
     </Pressable>
-    <AppHeader title={title} />
+    <AppText accessibilityRole="header" size={20} weight="bold" style={styles.headerTitle}>{title}</AppText>
     {onInfo && <Pressable accessibilityRole="button" accessibilityLabel="Thông tin nguồn IPA"
-      style={styles.info} onPress={onInfo}><AppText color={colors.primary} size={24}>ⓘ</AppText></Pressable>}
+      accessibilityHint="Mở nguồn học liệu, engine chấm điểm và mã lỗi nếu có"
+      testID="ipa-info-button" style={styles.info} onPress={onInfo}>
+      <AppText color={colors.primary} size={25} style={styles.ipa}>ⓘ</AppText>
+    </Pressable>}
   </View>;
 }
 
@@ -97,9 +103,10 @@ export function IpaDetailScreen() {
   const { sound } = useLesson();
   const audio = useIpaPlayback();
   const [showSources, setShowSources] = useState(false);
+  const [showCredits, setShowCredits] = useState(false);
   if (!sound) return <MissingLesson />;
   const soundType = sound.kind === 'consonant' ? 'Phụ âm' : sound.kind === 'diphthong' ? 'Nguyên âm đôi' : 'Nguyên âm đơn';
-  return <Screen testID="screen-ipa-detail" header={<Back title="Chi tiết âm" onInfo={() => setShowSources(true)} />}
+  return <Screen testID="screen-ipa-detail" header={<Back title="Chi tiết âm" backTo="/ipa" onInfo={() => setShowSources(true)} />}
     contentStyle={styles.content}>
     <View style={styles.center}>
       <AppText size={57} weight="extrabold" style={styles.ipa}>/{sound.symbol}/</AppText>
@@ -126,12 +133,15 @@ export function IpaDetailScreen() {
         <AppCard style={styles.modalCard}>
           <ScrollView contentContainerStyle={styles.credits}>
             <AppText size={18} weight="bold">Nguồn học liệu</AppText>
-            <AppText size={12}>Bảng âm tham chiếu British Council Sounds Right. Hướng dẫn tiếng Việt do ứng dụng biên soạn; phiên âm ví dụ theo tiếng Anh Anh.</AppText>
-            {learningSources.map(source => <Pressable key={source.url} accessibilityRole="link" onPress={() => void Linking.openURL(source.url).catch(() => {})}>
-              <AppText size={12} color={colors.primary}>{source.title} ↗</AppText>
-            </Pressable>)}
-            <AppText size={12}>Các ghi chú tiếng Việt là nội dung biên soạn của ứng dụng để tự luyện, chưa được chuyên gia nghe duyệt. Nguồn trên dùng để đối chiếu; không sao chép audio hoặc hình ảnh của BBC, British Council hay Cambridge.</AppText>
-            <AppText size={12}>Demo V2: audio chờ nghe kiểm chứng. Âm được minh họa qua từ ví dụ, không phải bản thu âm độc lập.</AppText>
+            {chivoxEnabled(__DEV__, process.env.EXPO_PUBLIC_IPA_SCORING_PROVIDER) &&
+              <AppText size={12}>Chấm phát âm: Chivox · Tiếng Anh Anh.</AppText>}
+            <AppText size={12}>Bảng âm: British Council Sounds Right. Hướng dẫn tiếng Việt do ứng dụng biên soạn.</AppText>
+            <AppText size={12} color={colors.muted}>Audio minh họa qua từ, chờ nghe duyệt.</AppText>
+            <Pressable accessibilityRole="button" accessibilityState={{ expanded: showCredits }}
+              style={styles.link} onPress={() => setShowCredits(value => !value)}>
+              <AppText size={13} color={colors.primary}>{showCredits ? 'Ẩn nguồn audio' : 'Nguồn audio và giấy phép'}</AppText>
+            </Pressable>
+            {showCredits && <View style={styles.credits}>
             {sound.examples.filter(item => demoAudio[item.word]).map(item => {
               const source = demoAudio[item.word];
               return <View key={item.word} style={styles.credits}>
@@ -146,6 +156,7 @@ export function IpaDetailScreen() {
                 </Pressable>
               </View>;
             })}
+            </View>}
           </ScrollView>
           <Pressable accessibilityRole="button" style={styles.link} onPress={() => setShowSources(false)}>
             <AppText weight="semibold" color={colors.primary}>Đóng</AppText>
@@ -165,14 +176,16 @@ export function IpaPracticeScreen() {
   const { take, phase, error } = recording;
   const busy = phase === 'starting' || phase === 'stopping';
   if (!sound || !example) return <MissingLesson />;
-  const experimental = contrastDemoEnabled(__DEV__, process.env.EXPO_PUBLIC_IPA_CONTRAST_DEMO);
-  const supported = supportsContrast(example.word, sound.id);
+  const chivox = chivoxEnabled(__DEV__, process.env.EXPO_PUBLIC_IPA_SCORING_PROVIDER);
+  const experimental = chivox || contrastDemoEnabled(__DEV__, process.env.EXPO_PUBLIC_IPA_CONTRAST_DEMO);
+  const supported = chivox ? supportsChivox(example.word, sound.id) : supportsContrast(example.word, sound.id);
   const openResult = () => {
     if (!take?.uri || take.issue) return;
     const recordingId = recordingStore.remember(take.uri);
-    router.push({ pathname: '/ipa-result', params: { sound: sound.id, word: example.word, recordingId } });
+    // A result replaces its recording screen; retries must not accumulate history.
+    router.replace({ pathname: '/ipa-result', params: { sound: sound.id, word: example.word, recordingId } });
   };
-  return <Screen testID="screen-ipa-practice" header={<Back title="Luyện phát âm" />}
+  return <Screen testID="screen-ipa-practice" header={<Back title="Luyện phát âm" backTo={{ pathname: '/ipa-detail', params: { sound: sound.id } }} />}
     contentStyle={[styles.content, styles.practice]}>
     <Word example={example} sound={sound} audio={audio} showAudio={phase === 'idle'} />
     {experimental && !supported && <AppText size={13} color={colors.muted}>Từ này hỗ trợ nghe và ghi âm; chưa có phân tích.</AppText>}
@@ -203,8 +216,86 @@ export function IpaPracticeScreen() {
 }
 
 export function IpaResultScreen() {
+  if (chivoxEnabled(__DEV__, process.env.EXPO_PUBLIC_IPA_SCORING_PROVIDER)) return <IpaChivoxResultScreen />;
   return contrastDemoEnabled(__DEV__, process.env.EXPO_PUBLIC_IPA_CONTRAST_DEMO)
     ? <IpaContrastResultScreen /> : <IpaLegacyResultScreen />;
+}
+
+function IpaChivoxResultScreen() {
+  const { sound, example } = useLesson();
+  const { invalid, recordingId } = useLocalSearchParams<{ invalid?: string; recordingId?: string }>();
+  const uri = recordingStore.get(recordingId);
+  const audio = useIpaPlayback();
+  const session = useSession();
+  const [result, setResult] = useState<ChivoxResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [diagnostic, setDiagnostic] = useState<string | null>(null);
+  const [showInfo, setShowInfo] = useState(false);
+  const word = example?.word, soundId = sound?.id, authenticate = session.authenticated;
+  const supported = Boolean(word && soundId && supportsChivox(word, soundId));
+  useEffect(() => {
+    if (!supported || !word || !soundId || !uri || invalid === '1') return;
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      setResult(null); setError(null); setDiagnostic(null);
+      return authenticate(token => chivoxRepository.assess(token, uri, word, soundId));
+    }).then(value => { if (active && value) setResult(value); })
+      .catch(error => { if (active) { setError(ipaErrorMessage(error)); setDiagnostic(ipaErrorDiagnostic(error)); } });
+    return () => { active = false; };
+  }, [supported, word, soundId, uri, invalid, authenticate, attempt]);
+  if (!sound || !example) return <MissingLesson />;
+  const loading = supported && Boolean(uri) && invalid !== '1' && !result && !error;
+  const graded = Boolean(uri) && invalid !== '1' && result?.status === 'REFERENCE' && validChivoxResult(result, example.word);
+  const pass = result?.demoVerdict === 'PASS';
+  const flagged = result?.phones?.filter(phone => phone.issue === 'PROVIDER_FLAGGED') ?? [];
+  return <Screen testID="screen-ipa-chivox-result" header={<Back title="Kết quả phát âm" backTo={{ pathname: '/ipa-detail', params: { sound: sound.id } }} onInfo={() => setShowInfo(true)} />}
+    contentStyle={[styles.content, styles.practice]}>
+    <Word example={example} sound={sound} audio={audio} />
+    <AppCard style={styles.panel}>
+      {graded && result ? <>
+        <AppText size={54} weight="extrabold" color={colors.primary}>{String(result.score)}<AppText size={20} color={colors.muted}>/100</AppText></AppText>
+        <AppText weight="bold" color={pass ? colors.success : colors.error}>{pass ? 'PASS · Đạt' : 'FAIL · Chưa đạt'}</AppText>
+        {!pass && <AppText>Nghe mẫu và luyện lại theo gợi ý.</AppText>}
+        {flagged.map((phone, index) => <AppText key={`${phone.expected}-${index}`}>
+          {phone.suggestion || `Hệ thống gợi ý luyện thêm ${phone.notation === 'PROVIDER' ? `âm ${phone.expected} (ký hiệu nhà cung cấp)` : `âm /${phone.expected}/`} theo mẫu.`}
+          {phone.notation !== 'PROVIDER' && !phone.suggestion
+            ? ` ${ipaSounds.find(item => item.symbol === phone.expected)?.guidance ?? ''}` : ''}
+        </AppText>)}
+      </> : <>
+        <AppText weight="bold">{loading ? 'Đang chấm điểm…' : 'Chưa chấm được'}</AppText>
+        <AppText>{!supported ? 'Không tìm thấy từ luyện trong bài IPA này.' : !uri ? 'Bản ghi không còn sẵn. Hãy thu lại.'
+          : error || result?.reason || (loading ? 'Vui lòng chờ trong giây lát.' : 'Hãy thu lại bản ghi rõ tiếng.')}</AppText>
+      </>}
+    </AppCard>
+    {!loading && uri && <PrimaryButton
+      title={audio.playback?.key === 'take' && ['playing', 'loading'].includes(audio.playback.phase)
+        ? 'Dừng phát bản ghi' : 'Nghe bản ghi của tôi'}
+      onPress={() => {
+        if (audio.playback?.key === 'take' && ['playing', 'loading'].includes(audio.playback.phase)) audio.stop();
+        else void audio.play('take', uri);
+      }} />}
+    {audio.playback?.key === 'take' && audio.playback.phase === 'error' && <AppText color={colors.error}>Không phát được bản ghi. Hãy thu lại.</AppText>}
+    {!loading && <AppCard style={styles.panel}><AppText weight="bold">Cách phát âm /{sound.symbol}/</AppText>
+      <AppText>{sound.guidance}</AppText>
+      <AppText size={12} color={colors.muted}>Hướng dẫn luyện âm mục tiêu, không phải lỗi đã được xác nhận.</AppText>
+    </AppCard>}
+    {!loading && <ShipSheepPractice sound={sound} audio={audio} />}
+    <Modal visible={showInfo} transparent animationType="fade" onRequestClose={() => setShowInfo(false)}>
+      <View style={styles.modalBackdrop}><AppCard style={styles.modalCard}>
+        <AppText weight="bold">Thông tin chấm điểm</AppText>
+        {diagnostic && <AppText size={12}>Mã lỗi: {diagnostic}</AppText>}
+        <AppText>Nguồn: Chivox · Tiếng Anh Anh.</AppText>
+        <AppText size={13}>Điểm toàn từ: 0–100. Đạt từ {CHIVOX_DEMO_PASS_THRESHOLD} điểm.</AppText>
+        <AppText size={12} color={colors.muted}>Bản thử nghiệm, chưa tính tiến độ học.</AppText>
+        <PrimaryButton title="Đóng" onPress={() => setShowInfo(false)} />
+      </AppCard></View>
+    </Modal>
+    {error && <PrimaryButton title="Thử gửi lại" onPress={() => setAttempt(value => value + 1)} />}
+    <PrimaryButton title="Thu âm lại" onPress={() => { audio.stop(); router.replace({ pathname: '/ipa-practice', params: { sound: sound.id, word: example.word } }); }} />
+    <PrimaryButton title="Quay về IPA" onPress={() => { audio.stop(); router.dismissTo('/ipa'); }} />
+  </Screen>;
 }
 
 function IpaContrastResultScreen() {
@@ -314,7 +405,7 @@ function IpaLegacyResultScreen() {
   // pronunciation grade until minimal-pair validation supports that use case.
   const wordMatches = referenceWordMatches(assessment?.heardText, example.word);
   const hasReference = Boolean(audioUri) && !unassessable && assessment?.status === 'REFERENCE' && assessment.reliable === true && wordMatches;
-  return <Screen testID="screen-ipa-result" header={<Back title="Kết quả phát âm" />}
+  return <Screen testID="screen-ipa-result" header={<Back title="Kết quả phát âm" backTo={{ pathname: '/ipa-detail', params: { sound: sound.id } }} />}
     contentStyle={[styles.content, styles.practice]}>
     <Word example={example} sound={sound} audio={audio} />
     <View style={styles.center}>
@@ -337,8 +428,7 @@ function IpaLegacyResultScreen() {
         : null}
     </AppCard>
     <PrimaryButton title="Luyện lại" onPress={() => {
-      if (router.canGoBack()) router.back();
-      else router.replace({ pathname: '/ipa-practice', params: { sound: sound.id, word: example.word } });
+      router.replace({ pathname: '/ipa-practice', params: { sound: sound.id, word: example.word } });
     }} />
     <Pressable accessibilityRole="button" style={[styles.link, styles.return]} onPress={() => router.dismissTo('/ipa')}>
       <AppText weight="semibold" color={colors.primary}>Quay về IPA</AppText>
@@ -347,12 +437,13 @@ function IpaLegacyResultScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', paddingLeft: 12 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, gap: 8, minHeight: 64 },
+  headerTitle: { flex: 1, minWidth: 0 },
   icon: { minWidth: 40, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   content: { padding: 22, gap: 16 },
   practice: { flexGrow: 1, justifyContent: 'space-evenly' },
   center: { alignItems: 'center', gap: 10 },
-  info: { marginLeft: 'auto', minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  info: { flexShrink: 0, width: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   audioGroup: { alignItems: 'center' },
   credits: { gap: 4, paddingTop: 6 },
   modalBackdrop: { flex: 1, backgroundColor: '#0008', justifyContent: 'center', padding: 20 },

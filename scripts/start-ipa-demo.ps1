@@ -49,6 +49,12 @@ switch ($Mode) {
         $env:SPRING_PROFILES_ACTIVE = 'dev'
         $env:ELA_IPA_CONTRAST_ENABLED = 'true'
         if ($Chivox) {
+            $ipaEncryptedKey=Join-Path $ipaRoot '.artifacts\chivox-local\api-key.dpapi'
+            if (-not $env:CHIVOX_API_KEY -and (Test-Path -LiteralPath $ipaEncryptedKey)) {
+                $ipaSecureKey=ConvertTo-SecureString ((Get-Content -LiteralPath $ipaEncryptedKey -Raw).Trim())
+                try { $env:CHIVOX_API_KEY=[System.Net.NetworkCredential]::new('', $ipaSecureKey).Password }
+                finally { $ipaSecureKey.Dispose() }
+            }
             if (-not $env:CHIVOX_API_KEY) { $env:CHIVOX_API_KEY = Read-IpaSecret 'Chivox API key (hidden)' }
             if ([string]::IsNullOrWhiteSpace($env:CHIVOX_API_KEY)) { throw 'Chivox key is required for -Chivox mode.' }
             $env:ELA_IPA_CHIVOX_ENABLED = 'true'
@@ -88,6 +94,7 @@ switch ($Mode) {
         $ip = Get-IpaLanIp
         $env:EXPO_PUBLIC_API_BASE_URL = "http://${ip}:8080"
         $env:EXPO_PUBLIC_IPA_CONTRAST_DEMO = '1'
+        $env:EXPO_PUBLIC_IPA_SCORING_PROVIDER = if($Chivox){'chivox'}else{'contrast'}
         $env:REACT_NATIVE_PACKAGER_HOSTNAME = $ip
         Write-Host "IPA demo LAN API: $env:EXPO_PUBLIC_API_BASE_URL"
         & npx.cmd expo start --go --lan --clear --port 8081 --max-workers 1

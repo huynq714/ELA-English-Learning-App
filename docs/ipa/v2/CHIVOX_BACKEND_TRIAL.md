@@ -1,5 +1,9 @@
 # Chivox backend trial — 2026-12-05
 
+Historical trial at threshold80. The later user-requested development demo uses
+[threshold90 with an Expo result screen](CHIVOX_DEMO_90.md). The original
+measurements and accuracy limitations below remain unchanged.
+
 ## Result and product boundary
 
 Backend adapter implemented; real provider transport works. **Ship/sheep

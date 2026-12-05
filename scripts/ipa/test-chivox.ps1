@@ -19,11 +19,11 @@ try {
     Write-Host 'Running real Chivox adapter tests: up to 4 chargeable calls, no automatic retry/top-up.'
     & mvn.cmd -q '-Dtest=ChivoxClientTest,ChivoxAssessmentControllerTest,IpaAudioNormalizerTest,ChivoxLiveTest' '-DforkCount=0' test *> $ipaLog
     $ipaExit=$LASTEXITCODE
-    Write-Host "Chivox Backend tests exit=$ipaExit. Report: .artifacts/chivox-local/live-report.json"
-    $ipaReportPath=Join-Path $ipaProject '.artifacts\chivox-local\live-report.json'
+    Write-Host "Chivox Backend tests exit=$ipaExit. Report: .artifacts/chivox-local/live-report-demo85.json"
+    $ipaReportPath=Join-Path $ipaProject '.artifacts\chivox-local\live-report-demo85.json'
     if(Test-Path -LiteralPath $ipaReportPath) {
         $ipaQuality=Get-Content -LiteralPath $ipaReportPath -Raw | ConvertFrom-Json
-        Write-Host "Pronunciation quality smoke=$($ipaQuality.qualitySmoke); false PASS=$($ipaQuality.falsePassAt80), false reject=$($ipaQuality.falseRejectAt80). This is separate from transport test status."
+        Write-Host "Demo threshold=$($ipaQuality.threshold), decision smoke=$($ipaQuality.demoDecisionSmoke); false PASS=$($ipaQuality.falsePassAtThreshold), false reject=$($ipaQuality.falseRejectAtThreshold). This does not prove general pronunciation accuracy."
     }
     exit $ipaExit
 } finally {

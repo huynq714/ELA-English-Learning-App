@@ -47,20 +47,21 @@ class ChivoxLiveTest {
                 if(human && c.spoken.equals(c.target) && !(result.get("score") instanceof Number))failures++;
                 if(human) {
                     var score=result.get("score") instanceof Number n?n.doubleValue():null;
-                    if(!c.spoken.equals(c.target) && score!=null && score>=80)falsePass++;
-                    if(c.spoken.equals(c.target) && (score==null || score<80))falseReject++;
+                    if(!c.spoken.equals(c.target) && score!=null && score>=ChivoxClient.DEMO_PASS_THRESHOLD)falsePass++;
+                    if(c.spoken.equals(c.target) && (score==null || score<ChivoxClient.DEMO_PASS_THRESHOLD))falseReject++;
                     if(!c.spoken.equals(c.target) && mapper.writeValueAsString(result.get("phones")).contains("PROVIDER_FLAGGED"))providerFlagged++;
                 }
             } catch(ResponseStatusException error) {row.put("error",error.getReason());failures++;}
             row.put("seconds",(System.nanoTime()-started)/1e9);rows.add(row);
-            mapper.writerWithDefaultPrettyPrinter().writeValue(output.resolve("live-cases.json").toFile(),rows);
+            mapper.writerWithDefaultPrettyPrinter().writeValue(output.resolve("live-cases-demo85.json").toFile(),rows);
         }
-        var report=Map.of("cases",rows,"transportFailures",failures,"falsePassAt80",falsePass,"falseRejectAt80",falseReject,
-            "crossReadingsFlagged",providerFlagged,"qualitySmoke",falsePass+falseReject==0?"PASS":"FAIL",
+        var report=new LinkedHashMap<String,Object>(Map.of("cases",rows,"transportFailures",failures,"falsePassAtThreshold",falsePass,"falseRejectAtThreshold",falseReject,
+            "crossReadingsFlagged",providerFlagged,"demoDecisionSmoke",falsePass+falseReject==0?"PASS":"FAIL",
             "limitation","2 reused human lexical clips, 4 combinations; not independent expert error validation or real-user JWT/iPhone acceptance",
-            "officialPassEnabled",false,"databaseWrites",false);
-        mapper.writerWithDefaultPrettyPrinter().writeValue(output.resolve("live-report.json").toFile(),report);
-        assertEquals(0,failures,"See ignored .artifacts/chivox-local/live-report.json; no secret printed");
+            "officialPassEnabled",false,"databaseWrites",false));
+        report.put("threshold",ChivoxClient.DEMO_PASS_THRESHOLD);report.put("gradingPolicy",ChivoxClient.GRADING_POLICY);
+        mapper.writerWithDefaultPrettyPrinter().writeValue(output.resolve("live-report-demo85.json").toFile(),report);
+        assertEquals(0,failures,"See ignored .artifacts/chivox-local/live-report-demo85.json; no secret printed");
     }
     private static byte[] wav(byte[] pcm) {
         var b=ByteBuffer.allocate(44+pcm.length).order(ByteOrder.LITTLE_ENDIAN);

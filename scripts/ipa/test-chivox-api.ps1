@@ -54,11 +54,17 @@ try {
     foreach($ipaCase in @(@{spoken='ship';target='ship'},@{spoken='sheep';target='sheep'},@{spoken='ship';target='sheep'},@{spoken='sheep';target='ship'})) {
         $ipaReport+=Send-IpaClip $ipaCase.spoken $ipaCase.target $ipaToken
     }
-    $ipaDestination=Join-Path $ipaProject '.artifacts\chivox-local\api-live-report.json'
+    $ipaDestination=Join-Path $ipaProject '.artifacts\chivox-local\api-live-report-demo85.json'
     $ipaReport | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath $ipaDestination -Encoding UTF8
-    foreach($ipaRow in $ipaReport) { Write-Host "$($ipaRow.spoken) -> $($ipaRow.target): HTTP $($ipaRow.http), status=$($ipaRow.result.status), score=$($ipaRow.result.score)" }
+    foreach($ipaRow in $ipaReport) { Write-Host "$($ipaRow.spoken) -> $($ipaRow.target): HTTP $($ipaRow.http), status=$($ipaRow.result.status), score=$($ipaRow.result.score), verdict=$($ipaRow.result.demoVerdict)" }
     Write-Host 'Report saved without password/JWT/API key. This is not iPhone or independent pronunciation accuracy acceptance.'
     if (@($ipaReport | Select-Object -Skip 2 | Where-Object { $_.http -ne 200 }).Count -gt 0) {
         throw 'Authenticated IPA requests failed; inspect the saved report. Do not mark HTTP/JWT integration PASS.'
+    }
+    foreach($ipaRow in @($ipaReport | Select-Object -Skip 2)) {
+        $ipaExpected=if($ipaRow.result.score -ge 85){'PASS'}else{'FAIL'}
+        if($ipaRow.result.status -eq 'REFERENCE' -and ($ipaRow.result.demoPassThreshold -ne 85 -or $ipaRow.result.demoVerdict -ne $ipaExpected)) {
+            throw 'Backend does not return the new 85-point demo rule. Restart Backend before accepting this test.'
+        }
     }
 } finally { $ipaToken=$null;$ipaClient.Dispose() }

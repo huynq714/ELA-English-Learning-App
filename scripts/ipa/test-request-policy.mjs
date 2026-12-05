@@ -1,8 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSingleFlight, ipaErrorMessage, uploadIpa } from '../../src/features/ipa/request-policy.ts';
+import { ipaErrorDiagnostic, createSingleFlight, ipaErrorMessage, uploadIpa } from '../../src/features/ipa/request-policy.ts';
 
 const makeError = (message, status, code) => Object.assign(new Error(message), { status, code });
+
+test('Chivox upload uses its own authenticated mode without changing contrast default',async()=>{
+  let sent;
+  const response=await uploadIpa('http://example.test/',new FormData(),'unit-token',makeError,async(url,options)=>{
+    sent={url,options};return {ok:true,status:200,json:async()=>({provider:'CHIVOX'})};
+  },'chivox');
+  assert.equal(sent.url,'http://example.test/api/v1/ipa/reference?mode=chivox');
+  assert.equal(sent.options.headers.Authorization,'Bearer unit-token');
+  assert.equal(response.provider,'CHIVOX');
+  assert.match(ipaErrorMessage(makeError('failed',503,'CHIVOX_AUTH_REJECTED')),/Chivox/);
+  assert.match(ipaErrorMessage(makeError('failed',503,'CHIVOX_QUOTA_EXHAUSTED')),/hết lượt/);
+});
 
 test('multipart upload sends JWT and lets fetch set boundary; preserves engine error codes', async () => {
   let sent;
@@ -58,4 +70,11 @@ test('auth, disabled route, busy engine, decoder and network give different acti
   assert.match(ipaErrorMessage({ code: 'TIMEOUT' }), /quá lâu/);
   assert.match(ipaErrorMessage({ status: 413 }), /quá lớn/);
   assert.doesNotMatch(ipaErrorMessage(new Error('private-token')), /private-token/);
+});
+
+test('diagnostics distinguish response failures without exposing arbitrary exception text', () => {
+  assert.equal(ipaErrorDiagnostic({code:'CHIVOX_INVALID_RESPONSE',status:503}), 'CHIVOX_INVALID_RESPONSE · HTTP 503');
+  assert.equal(ipaErrorDiagnostic({code:'private-token@example.test',message:'secret',status:NaN}), 'UNKNOWN');
+  assert.match(ipaErrorMessage({code:'IPA_SCORING_VERSION_MISMATCH'}), /khác phiên bản/);
+  assert.doesNotMatch(ipaErrorMessage({code:'CHIVOX_INVALID_RESPONSE'}), /khởi động lại Backend/);
 });
