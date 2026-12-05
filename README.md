@@ -1,229 +1,312 @@
-# English Learning App
+# ELA — English Learning App
 
-README này hướng dẫn thành viên trong nhóm chạy Backend và thử Deck/Profile trên Windows. Chọn **một** cách chạy PostgreSQL bên dưới: cài PostgreSQL trực tiếp hoặc dùng Docker. Hai cách đều chạy cùng schema, migrations và bộ dữ liệu học liệu được lưu trong Git.
+Ứng dụng học tiếng Anh trên **React Native + Expo**, sử dụng **Spring Boot**, **JWT** và **PostgreSQL**. ELA kết hợp học từ vựng, ôn tập FSRS, luyện phát âm IPA và hội thoại AI trong cùng một ứng dụng.
 
-Thành viên đã clone repo cập nhật mã nguồn bằng `git pull --ff-only origin master`. Thành viên mới có thể dùng [Docker Compose](#chọn-b--docker-compose) để tự tạo database với **6 Deck chủ đề (15 từ mỗi Deck), 90 từ và 90 liên kết Deck–Word**. Tài khoản, Bookmark và tiến độ học vẫn riêng trên database của mỗi thành viên; mỗi bạn đăng ký tài khoản của mình sau khi khởi động.
+README mô tả phiên bản hiện tại trên nhánh `master`. Các báo cáo theo tuần và PoC cũ là bằng chứng theo từng thời điểm; không phải toàn bộ tính năng trong các thử nghiệm đó đều đang được bật.
 
-## Backend hiện có
+## 1. Chức năng
 
-- Danh mục Deck: đọc bằng JWT, lọc theo trình độ trong Profile. Xem [hướng dẫn sáu Deck A1/A2](docs/week4-demo/WEEK4_TOPIC_DECKS_TEST.md). Tạo, cập nhật và soft-delete Deck demo qua profile `local`.
-- Auth và Profile: đăng ký, đăng nhập bằng email, JWT và cập nhật hồ sơ của tài khoản đang đăng nhập. Xem [kịch bản demo Week 4](docs/week4-demo/WEEK4_AUTH_PROFILE_TEST.md).
-- Quên mật khẩu qua Gmail: [cài đặt SMTP và kiểm thử trên Expo Go](docs/week4-demo/WEEK4_PASSWORD_RESET.md).
-- Các API `/api/v1/dev/...` chỉ phục vụ Backend chạy native với profile `local` và yêu cầu đến từ loopback.
-- Profile chưa có API DELETE. Deck DELETE đặt `is_published=false`, không xóa hàng khỏi database.
-- Flashcards lưu vị trí học. Quiz xếp đề, chấm điểm và lưu kết quả theo tài khoản. Xem [kịch bản Flashcards và Quiz](docs/week4-demo/WEEK4_FLASHCARDS_QUIZ_TEST.md).
-- Bộ từ vựng của tôi lưu từ theo tài khoản và có chế độ ôn bằng Flashcards. Xem [hướng dẫn cài đặt và demo My Vocabulary](docs/week5-demo/MY_VOCABULARY.md).
-- FSRS, IPA và AI Conversation hiện có thiết kế database, chưa có REST API hoàn chỉnh.
+| Nhóm | Chức năng hiện có | Phạm vi và giới hạn |
+| --- | --- | --- |
+| Tài khoản | Đăng ký, đăng nhập email/JWT, đăng xuất, chỉnh sửa hồ sơ, trình độ | Google/Apple hiện là nút demo, chưa tích hợp OAuth |
+| Khôi phục mật khẩu | Gửi OTP qua Gmail SMTP, xác minh và đặt mật khẩu mới | Cần cấu hình tài khoản SMTP; mã có thời hạn |
+| Từ vựng | Sáu bộ chủ đề A1/A2, tìm kiếm, flashcard, nghe từ và ví dụ | Học liệu, phiên âm và nguồn được quản lý trong dữ liệu dự án |
+| Quiz | Điều kiện mở bài, câu hỏi, đáp án đúng/sai, kết quả và lịch sử | Tách biệt với điểm phát âm IPA |
+| Bộ từ của tôi | Lưu/bỏ lưu từ, lọc trình độ, ôn theo thư mục hoặc toàn bộ | Dữ liệu theo tài khoản |
+| Ôn tập FSRS | Again/Hard/Good/Easy, lịch ôn, thẻ đến hạn và nhật ký | Cần migration FSRS; tiến độ lưu PostgreSQL |
+| IPA | 44 âm British English, cách phát âm tiếng Việt, 88 ví dụ có audio, thu/nghe lại, nhận xét và điểm Chivox | Demo: điểm hợp lệ **≥85 đạt**, dưới 85 không đạt; không dùng để lưu hoàn thành/streak |
+| AI Conversation | Free Talk, Roleplay, chat chữ/giọng nói, góp ý, tổng kết và mở lại lịch sử | Phản hồi thật từ Gemini; cần key/quota và mạng |
 
-## Yêu cầu chung
+IPA có minh họa âm **qua từ ví dụ**; không có đủ 44 bản thu âm thuần độc lập. Audio V2 gồm bản thu người thật và Kokoro Neural UK, đã đóng gói thành file; việc có file không đồng nghĩa đã nghe duyệt toàn bộ accent/chất lượng.
 
-- Git.
-- Postman để import bộ request có sẵn; có thể dùng PowerShell thay Postman.
-- **Nếu chọn Docker:** Docker Desktop đã cài và Engine đang chạy. Không cần cài Java, Maven hoặc PostgreSQL trên máy.
-- **Nếu chọn PostgreSQL native:** PostgreSQL 18.x, pgAdmin 4, Java 21 và Maven 3.9+.
+## 2. Kiến trúc
 
-## Chọn A — PostgreSQL native
-
-### A1. Tạo database và nạp schema (làm một lần)
-
-1. Mở pgAdmin và kết nối tới server PostgreSQL tại `localhost:5432`.
-2. Tạo database `english_learning_db`, encoding UTF8, nếu database chưa có.
-3. Trong Query Tool của database mới/trống, mở và chạy [`database/week3/schema.sql`](database/week3/schema.sql). Script tạo extension `pgcrypto`, 16 bảng, FK, constraint và trigger.
-4. Không chạy lại schema trên database đã có bảng/dữ liệu; không drop database có dữ liệu cần giữ.
-5. Chạy [migration Vocabulary Week 4](database/week4/migrations/V1_2__source_vocabulary_fields.sql) để thêm provenance và metadata cho từ.
-6. Áp dụng [migration Quiz Week 4](database/week4/migrations/V1_3__quiz_question_snapshot.sql) để lưu snapshot câu hỏi.
-7. Chạy [lệnh sao lưu và nạp sáu Deck chủ đề A1/A2](docs/week4-demo/WEEK4_TOPIC_DECKS_TEST.md#nạp-vào-postgresql) trước khi khởi động Backend. Import này tạo 90 từ và 90 liên kết Deck–Word; không cần nạp ba Deck A1 Core cũ.
-8. Áp dụng [migration khôi phục mật khẩu](database/week4/migrations/V1_5__password_reset.sql) để dùng Gmail OTP.
-9. Áp dụng [bản cập nhật nguồn và phát âm](docs/week4-demo/WEEK4_VOCABULARY_SOURCES.md) sau khi đã nạp từ vựng.
-10. Chạy [bản cập nhật câu ví dụ Anh–Việt](database/week4/import/data/apply_topic_examples.sql) sau khi nạp sáu bộ chủ đề.
-11. Áp dụng [migration My Vocabulary](database/week5/migrations/V1_6__user_saved_words.sql). Database đang dùng chỉ cần chạy những migration còn thiếu.
-
-Kiểm tra:
-
-```sql
-SELECT current_database(), pg_encoding_to_char(encoding) AS encoding
-FROM pg_database WHERE datname = current_database();
-SELECT count(*) AS tables FROM information_schema.tables
-WHERE table_schema='public' AND table_type='BASE TABLE';
+```text
+Expo Go / React Native
+        │ HTTP + JWT / multipart audio
+        ▼
+Spring Boot :8080
+        ├── PostgreSQL: tài khoản, từ vựng, Quiz, FSRS, hội thoại
+        ├── Chivox: nhận xét và điểm phát âm từ
+        └── Gemini: hội thoại, xử lý giọng nói và góp ý
 ```
 
-Kết quả mong đợi là `english_learning_db`, `UTF8` và 19 bảng sau các migration (16 bảng gốc, 2 bảng khôi phục mật khẩu và 1 bảng lưu từ).
+- API key chỉ nằm phía Backend, không đưa vào bundle Expo.
+- FFmpeg phía Backend giải mã/chuẩn hóa và kiểm tra audio trước khi gửi dịch vụ.
+- Luồng Chivox/Gemini hiện tại **không cần chạy Python, OpenPronounce, E2E-GOP hoặc Kokoro runtime**.
+- Mô hình/dataset và môi trường nghiên cứu trong `.artifacts` không phải thành phần cần phát hành ứng dụng.
 
-### A2. Chạy Backend
+## 3. Công nghệ và yêu cầu
 
-Mở PowerShell tại thư mục dự án:
+| Thành phần | Phiên bản/công cụ của dự án |
+| --- | --- |
+| Frontend | Expo SDK 58, React Native 0.88.1, React 19.3, Expo Router, TypeScript |
+| Backend | Java 21, Spring Boot 4.1.2, Maven 3.9+ |
+| Database | PostgreSQL 18; pgAdmin hoặc `psql` để thiết lập schema |
+| Audio server | FFmpeg có trong `PATH` của terminal chạy Backend |
+| Thiết bị | Expo Go tương thích SDK của dự án; iPhone thật hoặc Android Emulator |
+| Công cụ | Git, Node.js/npm tương thích Expo SDK 58; Node hỗ trợ `--experimental-strip-types` để chạy các test script |
 
-```powershell
-cd "<đường-dẫn-project>\backend"
-$env:DB_USERNAME = "postgres"
-$secure = Read-Host "Mật khẩu PostgreSQL" -AsSecureString
-$env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $secure).Password
-$key = [byte[]]::new(32)
-$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
-try { $rng.GetBytes($key) } finally { $rng.Dispose() }
-$env:AUTH_JWT_SECRET = [Convert]::ToBase64String($key)
-$env:SPRING_PROFILES_ACTIVE = "local"
-mvn clean test
-mvn spring-boot:run
-```
+Ví dụ dưới đây dùng **PowerShell trên Windows**, chạy tại thư mục gốc repo. Android cần Android SDK/ADB và một máy ảo đã khởi động. Chạy native iOS bằng Xcode cần macOS; Windows có thể dùng Expo Go trên iPhone qua LAN.
 
-Nhập mật khẩu trong prompt trên máy cá nhân. Backend mặc định bind `127.0.0.1:8080`. Để dừng server nhấn `Ctrl+C`. Khi chạy lại trong cùng cửa sổ, giữ nguyên `AUTH_JWT_SECRET` để các phiên hiện có tiếp tục hoạt động.
-
-## Chọn B — Docker Compose
-
-Sau khi cài Docker Desktop và bật Docker Engine, nếu chưa clone repo thì chạy ở thư mục cha nơi bạn muốn lưu project:
+## 4. Lấy mã nguồn và cài Frontend
 
 ```powershell
 git clone https://github.com/huynq714/ELA-English-Learning-App.git
-cd ELA-English-Learning-App
+Set-Location ELA-English-Learning-App
+npm ci
 ```
 
-Mở PowerShell ở thư mục gốc repo. Khối lệnh sau tạo `.env` nếu cần và lưu khóa JWT ngẫu nhiên trên máy để dùng lại khi khởi động:
+Nếu đã có repo và nhánh `master` đồng bộ lịch sử hiện tại:
 
 ```powershell
-$envPath = Join-Path (Get-Location) '.env'
-if (-not (Test-Path $envPath)) { Copy-Item .env.example $envPath }
-$settings = [IO.File]::ReadAllText($envPath)
-if ($settings -notmatch '(?m)^AUTH_JWT_SECRET=[^\r\n]*\S[^\r\n]*\r?$') {
-  $key = [byte[]]::new(32)
-  $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
-  try { $rng.GetBytes($key) } finally { $rng.Dispose() }
-  $jwt = [Convert]::ToBase64String($key)
-  $settings = $settings -replace '(?m)^AUTH_JWT_SECRET=[^\r\n]*(\r?\n|$)', ''
-  [IO.File]::WriteAllText($envPath, $settings.TrimEnd() + "`r`nAUTH_JWT_SECRET=$jwt`r`n", [Text.UTF8Encoding]::new($false))
+git status
+git switch master
+git pull --ff-only origin master
+```
+
+Giữ/sao lưu code đang sửa trước khi cập nhật. Nếu Git báo lịch sử phân kỳ, dừng và kiểm tra; không tự merge lịch sử cũ hoặc reset làm mất thay đổi. Mỗi thành viên dùng DB và credentials local của mình; Git không đồng bộ dữ liệu tài khoản hay API key.
+
+## 5. Chuẩn bị PostgreSQL
+
+### Database đã có dữ liệu
+
+Dùng lại database hiện có. Kiểm tra schema và chỉ áp dụng những migration còn thiếu sau khi sao lưu. **Không chạy lại baseline, không drop database và không reset volume** để cập nhật app.
+
+Backend dùng `spring.jpa.hibernate.ddl-auto=validate`, không tự tạo/cập nhật schema. Dự án chưa dùng Flyway; các SQL dưới đây được áp dụng thủ công hoặc qua bootstrap hiện có.
+
+### Database mới, trống
+
+Tạo database UTF-8 tên `english_learning_db` bằng role PostgreSQL mà bạn quản lý. Trong Query Tool/`psql`, chạy tuần tự:
+
+| Thứ tự | File |
+| --- | --- |
+| 1 | [`database/week3/schema.sql`](database/week3/schema.sql) |
+| 2 | [`V1_2__source_vocabulary_fields.sql`](database/week4/migrations/V1_2__source_vocabulary_fields.sql) |
+| 3 | [`V1_3__quiz_question_snapshot.sql`](database/week4/migrations/V1_3__quiz_question_snapshot.sql) |
+| 4 | [`V1_4__topic_deck_catalog.sql`](database/week4/migrations/V1_4__topic_deck_catalog.sql) |
+| 5 | [`apply_topic_decks.sql`](database/week4/import/data/apply_topic_decks.sql) |
+| 6 | [`V1_5__password_reset.sql`](database/week4/migrations/V1_5__password_reset.sql) |
+| 7 | [`apply_pronunciations.sql`](database/week4/import/data/apply_pronunciations.sql) |
+| 8 | [`apply_topic_examples.sql`](database/week4/import/data/apply_topic_examples.sql) |
+| 9 | [`V1_6__user_saved_words.sql`](database/week5/migrations/V1_6__user_saved_words.sql) |
+| 10 | [`V1_7__fsrs_persistence.sql`](database/week5/migrations/V1_7__fsrs_persistence.sql) |
+
+Bộ import chủ đề cung cấp 6 Deck, 90 từ và 90 liên kết Deck–Word. Không cần nạp thêm bộ A1 Core cũ. AI Conversation tận dụng các bảng `conversation_*` trong baseline, không cần migration mới.
+
+Kiểm tra đang kết nối đúng database trước khi chạy SQL:
+
+```sql
+SELECT current_database(), current_user;
+SELECT to_regclass('public.users'),
+       to_regclass('public.review_sessions'),
+       to_regclass('public.conversation_sessions');
+```
+
+### Lưu ý Docker Compose
+
+[`compose.yaml`](compose.yaml) và [`.env.example`](.env.example) có cấu hình demo DB/Backend. Bootstrap Compose hiện chỉ đến **V1_6**, chưa tự áp dụng **V1_7 FSRS**, chưa truyền đầy đủ cấu hình Chivox/Gemini. Vì vậy `docker compose up` đơn thuần chưa phải luồng khởi chạy đầy đủ phiên bản hiện tại. Hướng dẫn tiếp theo ưu tiên PostgreSQL native + launcher Windows. Không dùng `docker compose down -v` với dữ liệu cần giữ.
+
+## 6. Cấu hình môi trường local
+
+| Biến | Mục đích |
+| --- | --- |
+| `DB_USERNAME`, `DB_PASSWORD` | Role và mật khẩu PostgreSQL thật; launcher hỏi nếu chưa có |
+| `AUTH_JWT_SECRET` | Secret JWT dạng Base64, ít nhất 32 byte ngẫu nhiên; dùng lại giá trị local hiện có |
+| `SPRING_DATASOURCE_URL` | JDBC URL khi chạy Maven trực tiếp; launcher đặt về `127.0.0.1:5432/<Database>` |
+| `MAIL_USERNAME`, `MAIL_APP_PASSWORD` | Gmail SMTP và App Password cho OTP; không phải Google OAuth |
+| `CHIVOX_API_KEY` | Key Chivox, chỉ phía Backend |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Key Gemini và model; launcher mặc định `gemini-3.1-flash-lite` |
+| `EXPO_PUBLIC_API_BASE_URL` | URL Backend mà thiết bị truy cập được; Expo launcher tự đặt theo LAN IP |
+
+Tên secret Backend là **`AUTH_JWT_SECRET`**, không phải `JWT_SECRET`. Spring không tự đọc file `.env` chỉ vì file nằm trong repo. `.env.example` chủ yếu dành cho Compose; không đưa key thật vào file example hoặc biến `EXPO_PUBLIC_*`.
+
+### Key dịch vụ
+
+- Gemini: lấy key tại [Google AI Studio](https://aistudio.google.com/apikey), sau đó chạy script nhập ẩn:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File '.\scripts\conversation\configure-gemini-key.ps1'
+```
+
+- Chivox: dùng key tài khoản của bạn. Backend launcher có thể hỏi key ẩn nếu chưa cấu hình. Để lưu mã hóa cho các lần chạy sau:
+
+```powershell
+$elaChivoxKey = Read-Host 'Chivox API key' -AsSecureString
+try {
+    $env:CHIVOX_API_KEY = [Net.NetworkCredential]::new('', $elaChivoxKey).Password
+    powershell -NoProfile -ExecutionPolicy Bypass -File '.\scripts\ipa\configure-chivox-key.ps1'
+} finally {
+    $elaChivoxKey.Dispose()
+    Remove-Item Env:CHIVOX_API_KEY -ErrorAction SilentlyContinue
 }
-docker compose up --build -d
-docker compose logs -f backend
 ```
 
-Docker tự build Backend, tạo PostgreSQL và nạp schema khi khởi tạo volume database lần đầu. Chờ log báo Spring Boot đã khởi động. Bộ cấu hình demo dùng database riêng trong Docker; không cần sửa `application.properties`.
+Các helper lưu ciphertext Windows DPAPI trong `.artifacts` đã Git-ignore, gắn với tài khoản Windows hiện tại. Không gửi key vào chat, không sao chép ciphertext để chia sẻ credentials; script không tự ghi đè key khác đã có.
 
-Volume Docker mới tự nạp toàn bộ schema/migrations và sáu Deck chủ đề. Với volume có sẵn từ phiên bản cũ, xem [cập nhật volume giữ dữ liệu](docs/week4-demo/WEEK4_TOPIC_DECKS_TEST.md#cập-nhật-volume-docker-đã-có-dữ-liệu) và hướng dẫn [My Vocabulary](docs/week5-demo/MY_VOCABULARY.md#cập-nhật-postgresql). Không xóa volume để đồng bộ migration.
+Chivox/Gemini là dịch vụ bên ngoài có quota. Credits dùng thử và free tier phụ thuộc tài khoản/chính sách nhà cung cấp, **không phải cam kết miễn phí vô hạn**. Khi hết quota hoặc dịch vụ lỗi, ứng dụng báo lỗi, không tự thay bằng điểm/phản hồi giả và không tự mua gói trả phí.
 
-- API: `http://127.0.0.1:8080`
-- PostgreSQL từ pgAdmin: host `127.0.0.1`, port `5433`, database/user/password xem trong file `.env` vừa tạo.
-- Mật khẩu mẫu trong `.env.example` chỉ dành cho database local demo. `.env` bị Git ignore; không dùng cấu hình này cho production.
-- Nếu port 8080 hoặc 5433 bị chiếm, đổi `API_PORT` hoặc `POSTGRES_PORT` trong `.env`.
-- `docker compose down` dừng app và giữ database. **Không dùng `docker compose down -v` nếu cần giữ dữ liệu**, vì `-v` xóa volume.
+## 7. Chạy đầy đủ Backend + Expo
 
-Compose dùng các endpoint Auth/Profile thật. Để chạy các ví dụ `/dev` Week 3, chọn Backend native ở trên.
+### Terminal 1 — Backend, IPA Chivox và AI Conversation
 
-### Chạy Expo Go trên điện thoại với Docker
-
-Kết nối laptop và điện thoại vào cùng Wi-Fi. Mở PowerShell ở thư mục gốc, chạy `ipconfig`, rồi nhập IPv4 của **laptop** khi được hỏi. Đoạn lệnh công bố riêng API trên địa chỉ Wi-Fi đó. PostgreSQL vẫn truy cập qua localhost.
+Dùng lại DB/JWT hiện có. Nếu cần OTP, cấu hình thêm SMTP trong chính terminal này:
 
 ```powershell
-$laptopIp = Read-Host 'IPv4 cua laptop tren Wi-Fi'
-$env:API_BIND_ADDRESS = $laptopIp
-docker compose up -d backend
-$env:EXPO_PUBLIC_API_BASE_URL = "http://${laptopIp}:8080"
-Invoke-RestMethod "$env:EXPO_PUBLIC_API_BASE_URL/api/v1/health"
+$env:DB_USERNAME = Read-Host 'PostgreSQL username hiện có'
+# DB_PASSWORD sẽ được launcher hỏi bằng ô nhập ẩn nếu chưa có.
+
+# Chỉ cần hai dòng này khi muốn gửi OTP thật:
+$env:MAIL_USERNAME = Read-Host 'Địa chỉ Gmail gửi OTP'
+$elaMailPassword = Read-Host 'Gmail App Password' -AsSecureString
+try {
+    $env:MAIL_APP_PASSWORD = [Net.NetworkCredential]::new('', $elaMailPassword).Password
+} finally { $elaMailPassword.Dispose() }
+
+powershell -NoProfile -ExecutionPolicy Bypass -File '.\scripts\start-ai-conversation.ps1' -Mode Backend -Chivox
 ```
 
-Khi Health trả `UP`, dùng Node.js 22 LTS từ 22.13, cài dependencies theo lockfile và mở Expo. Nếu đã đổi `API_PORT` trong `.env`, dùng cổng đó trong URL.
+Launcher dùng database `english_learning_db`; truyền `-Database 'ten_database_hien_co'` nếu tên khác. Launcher không tạo DB, tài khoản hay chạy migration. Nó có thể khởi động PostgreSQL service hiện có khi xác định được một service phù hợp.
+
+Nếu thiếu `AUTH_JWT_SECRET`, launcher tạo secret ngẫu nhiên cho phiên chạy đó. Khởi động lại với secret khác sẽ cần đăng nhập lại; dữ liệu PostgreSQL vẫn giữ nguyên. Để duy trì phiên giữa các lần chạy, cấu hình và tái sử dụng secret local hiện có. Backend launcher mở địa chỉ `0.0.0.0:8080` để thiết bị trong LAN truy cập.
+
+Kiểm tra trong terminal khác:
 
 ```powershell
-npm.cmd ci
-npx.cmd expo start --go --lan --port 0
+Invoke-RestMethod 'http://127.0.0.1:8080/api/v1/health'
 ```
 
-Quét QR trong Expo Go, đăng ký tài khoản test, chọn A1 hoặc A2 và mở **Từ vựng** để kiểm tra ba Deck của cấp đã chọn.
+Kết quả mong đợi: `status: UP`. Health UP chưa chứng minh DB, JWT, Chivox hoặc Gemini đã vượt kiểm thử E2E.
 
-## Kiểm tra Backend
+### Terminal 2 — Một Expo cho iPhone và Android
 
-Với cả hai cách trên, mở PowerShell thứ hai:
+Xem IPv4 Wi-Fi bằng `ipconfig`. Thay IP minh họa dưới đây bằng IP thật của máy:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8080/api/v1/health
+powershell -NoProfile -ExecutionPolicy Bypass -File '.\scripts\start-ai-conversation.ps1' -Mode Expo -Chivox -LanIp '192.168.1.100'
 ```
 
-Health trả `UP`. Để kiểm tra danh mục từ PostgreSQL, đăng nhập và gửi Bearer token khi gọi `GET /api/v1/decks`. Profile đã lưu A1 hoặc A2 sẽ nhận ba Deck của cấp tương ứng. [Kịch bản API](docs/week4-demo/WEEK4_TOPIC_DECKS_TEST.md#kiểm-thử-api-và-app)
+- **iPhone:** cùng Wi-Fi với máy tính; Safari mở `http://<LAN-IP>:8080/api/v1/health`, sau đó quét QR bằng Camera và mở trong Expo Go.
+- **Android Emulator:** mở máy ảo, kiểm tra `adb devices`, nhấn `a` trong terminal Expo. Cả hai thiết bị có thể dùng cùng Metro/API LAN.
+- Giữ terminal Backend và Expo mở. Nếu có Metro cũ ở 8081, dừng đúng terminal cũ bằng `Ctrl+C` trước; không mở nhiều server khác cấu hình.
+- iPhone không dùng `localhost` hoặc `10.0.2.2` làm Backend URL. Đổi Wi-Fi/IP thì chạy lại Expo launcher và mở lại QR mới.
+- Nếu dùng Firewall, chỉ cho phép cổng phát triển cần thiết trên mạng riêng; không mở PostgreSQL ra LAN.
 
-## Thử Deck CRUD bằng Postman
+Chỉ muốn chạy IPA, không cần Gemini: dùng `scripts/start-ipa-demo.ps1` với cùng `-Mode Backend/Expo -Chivox`. Không cần bật `-Mode Engine` cho Chivox.
 
-Import [`docs/week3-demo/POSTMAN_COLLECTION.json`](docs/week3-demo/POSTMAN_COLLECTION.json) và [`docs/week3-demo/POSTMAN_ENVIRONMENT.json`](docs/week3-demo/POSTMAN_ENVIRONMENT.json). Chọn environment **English Learning App - Local Demo**, đặt `baseUrl` là `http://127.0.0.1:8080`. Backend cần chạy với profile `local`.
+## 8. Luồng demo
 
-1. **Create:** `POST {{baseUrl}}/api/v1/dev/decks`
+### Từ vựng và ôn tập
 
-   ```json
-   {
-     "title": "Deck demo của nhóm",
-     "description": "Dùng thử API Week 3",
-     "level": "A1",
-     "isPublished": true
-   }
-   ```
+Đăng ký/đăng nhập → chọn trình độ → mở Deck → học/lật thẻ → nghe audio → đánh giá Again/Hard/Good/Easy → thực hiện Quiz khi đủ điều kiện. Lưu từ vào bộ cá nhân và kiểm tra chế độ ôn theo thư mục/trình độ.
 
-   Kỳ vọng `201 Created`. Request trong collection tự lưu `id` vào biến `deckId`.
-2. **Read:** Xem Deck demo vừa tạo bằng truy vấn SQL bên dưới. Các request GET trong collection Tuần 3 phục vụ ca đọc cũ. API hiện tại đọc danh mục theo trình độ và yêu cầu Bearer token.
-3. **Update:** `PATCH {{baseUrl}}/api/v1/dev/decks/{{deckId}}` với body `{"title":"Deck demo đã sửa"}` → `200 OK`.
-4. **Delete:** `DELETE {{baseUrl}}/api/v1/dev/decks/{{deckId}}` → `204 No Content`. Truy vấn SQL xác nhận hàng vẫn còn với `is_published=false`.
+### IPA
 
-Xác minh trong pgAdmin/Query Tool:
+Chọn âm → xem **Cách phát âm** → nghe từ mẫu → chọn từ luyện → cấp quyền microphone → thu âm → nghe lại → gửi phân tích → xem điểm/nhận xét hoặc thu lại khi không đánh giá được.
 
-```sql
-SELECT id, title, is_published, created_at
-FROM decks ORDER BY created_at DESC LIMIT 10;
+- Nút ⓘ hiển thị nguồn và thông tin chẩn đoán cần thiết.
+- Điểm lấy từ Chivox, không suy ra từ độ giống waveform hay confidence ASR.
+- Phân loại demo dùng điểm gốc: **≥85 đạt**, dưới 85 không đạt; không làm tròn để đổi kết quả.
+- Audio không hợp lệ/không đánh giá được không có điểm. Điểm demo không ghi vào `pronunciation_attempts`, không tăng streak hay hoàn thành bài.
+- Ngưỡng demo là quy tắc hiển thị, không chứng minh engine phát hiện đúng mọi lỗi minimal pair; nhận xét/điểm vẫn có thể nhầm.
+
+### AI Conversation
+
+Mở AI chat → chọn Free Talk/Roleplay → chat chữ hoặc thu âm → nhận trả lời thật và góp ý → xem tổng kết → mở lại lịch sử.
+
+- Chat liên tục, có dấu “…” khi chờ, không bắt xác nhận tiếp tục sau từng tin.
+- Thoát/kết thúc có xác nhận; phiên chưa kết thúc có thể mở lại.
+- Từ 5 lượt hợp lệ mới đủ điều kiện tổng kết hoàn thành; ít hơn hiển thị chưa hoàn thành.
+- Chat/góp ý/lịch sử lưu PostgreSQL theo người dùng; raw audio không lưu vào DB. Audio gửi tới Gemini để xử lý.
+- Loa đọc trả lời dùng `expo-speech`; trên iPhone cần tắt Silent Mode. Đây là TTS hội thoại, khác audio file IPA V2.
+
+## 9. Kiểm thử
+
+Chạy tại root repo sau `npm ci`:
+
+```powershell
+npx tsc --noEmit
+npm run lint
+node --experimental-strip-types --test scripts/test-ipa.mjs scripts/ipa/test-chivox-policy.mjs scripts/ipa/test-request-policy.mjs scripts/ipa/test-recording-store.mjs scripts/ipa/test-learning-content.mjs scripts/ipa/test-demo-audio.mjs
+node --experimental-strip-types --test scripts/conversation/test-contracts.mjs
+npx expo export --platform ios --output-dir .artifacts/readme-ios-export
+Push-Location backend
+try { mvn test } finally { Pop-Location }
 ```
 
-Nếu endpoint `/api/v1/dev/decks` trả `404`, kiểm tra Backend được chạy với `SPRING_PROFILES_ACTIVE=local` rồi khởi động lại.
+Test AI Conversation với PostgreSQL **cô lập**, không trỏ vào DB phát triển:
 
-## Thử Profile bằng Postman
-
-Các request Profile demo bên dưới cần `userId` của một hàng có thật trong bảng `users`. Thành viên có thể tạo tài khoản qua app hoặc dùng User test có sẵn.
-
-### Tạo/chọn User test
-
-- **PostgreSQL native:** chạy SQL trong pgAdmin Query Tool của `english_learning_db`.
-- **Docker:** chạy `docker compose exec db psql -U english_learning_dev -d english_learning_db`, rồi dán SQL tại dấu nhắc `psql`. Hoặc kết nối pgAdmin tới `127.0.0.1:5433` bằng thông tin trong `.env`.
-
-Tìm User có thể dùng lại:
-
-```sql
-SELECT id, email, display_name, status FROM users ORDER BY created_at DESC;
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File '.\scripts\conversation\test-isolated.ps1'
 ```
 
-Nếu database chưa có User test, tạo User giả (không dùng email/mật khẩu thật):
+Script mặc định tìm PostgreSQL tại `C:\Program Files\PostgreSQL\18\bin`; truyền `-PgBin` nếu khác. Nó tạo/tái sử dụng cluster kiểm thử riêng dưới `.artifacts`, bind loopback cổng 55439 và kiểm tra đúng data directory trước khi thao tác.
 
-```sql
-INSERT INTO users (email, password_hash, display_name)
-VALUES (
-  'demo.' || replace(gen_random_uuid()::text, '-', '') || '@example.test',
-  crypt(encode(gen_random_bytes(32), 'hex'), gen_salt('bf')),
-  'Week 3 Demo User'
-)
-RETURNING id, email;
+Bộ kiểm thử Tuần 5, có thể kèm máy ảo Android đang chạy:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File '.\scripts\run-week5-tests.ps1' -IncludeAndroid
 ```
 
-Sao chép `id` trả về và đặt vào biến `userId` trong Postman environment. `password_hash` ở đây là hash ngẫu nhiên chỉ để thỏa schema; không phải tài khoản đăng nhập.
+Runner Android tạo tài khoản/fixture kiểm thử và lịch sử học riêng qua API; đọc [hướng dẫn chạy](docs/week5-testing/RUN_WEEK5.md) trước khi thực hiện. Không cần bật `-IncludeIpaAdapter` cho luồng Chivox hiện tại; tùy chọn đó dành cho adapter Python cũ.
 
-### Gọi Profile API
+Phân biệt bằng chứng:
 
-Base URL: `{{baseUrl}}/api/v1/dev/users/{{userId}}/profile`.
+| Loại kiểm tra | Chứng minh được |
+| --- | --- |
+| Unit/contract/fixture | Logic, ngưỡng, validate, lỗi và định dạng dữ liệu; không chứng minh độ chính xác phát âm |
+| PostgreSQL integration | Persistence, transaction, ownership, idempotency trên DB kiểm thử thật |
+| Live provider/JWT API | Kết nối dịch vụ, upload và phản hồi thật; tiêu thụ quota, cần credentials |
+| Expo export | Khả năng bundle, không phải build native/App Store hoặc nghiệm thu thiết bị |
+| iPhone/Android thủ công | Microphone, nghe thực tế, bàn phím, LAN, retry và giao diện thiết bị |
 
-1. **Create/replace:** `PUT` với body:
+Test DB có thể SKIP nếu thiếu môi trường. Không tính SKIPPED/NOT TESTED là PASS. Xem [AI validation](docs/conversation/VALIDATION.md), [IPA Chivox](docs/ipa/v2/CHIVOX_DEMO_85.md) và [báo cáo Tuần 5](docs/week5-testing/TEST_EXECUTION_REPORT.md) để biết phạm vi từng lần chạy. Các helper live API chỉ chạy khi chủ động nghiệm thu và có quota; không nằm trong test offline thông thường.
 
-   ```json
-   { "englishLevel": "A2", "dailyGoalMinutes": 20, "avatarUrl": "https://example.test/avatar.png" }
-   ```
+## 10. Xử lý lỗi thường gặp
 
-   Kỳ vọng `200 OK`. PUT tạo Profile nếu chưa có hoặc thay các trường cho phép nếu đã có.
-2. **Read:** `GET` cùng URL → `200 OK`.
-3. **Update:** `PATCH` cùng URL với body `{"dailyGoalMinutes":45}` → `200 OK`; GET lại để xem kết quả.
-4. Giới hạn hợp lệ: `dailyGoalMinutes` 5–240; `englishLevel`: A1, A2, B1, B2, C1 hoặc C2. User không tồn tại bị từ chối.
+| Hiện tượng | Kiểm tra |
+| --- | --- |
+| Backend không lên | Đọc lỗi gốc trước dòng Maven BUILD FAILURE; kiểm tra DB/role/password, schema và cổng 8080 |
+| Lỗi JWT/401 sau restart | Đăng nhập lại; xác nhận Backend dùng đúng `AUTH_JWT_SECRET` |
+| iPhone không gọi được API | Kiểm tra Safari health, cùng LAN, IP hiện tại, Firewall và quyền Local Network |
+| Nghe được bản ghi nhưng gửi lỗi | Xem mã lỗi trong ⓘ; phân biệt upload/Backend/provider/quota thay vì tự nới validation |
+| Chivox/Gemini không hoạt động | Kiểm tra key phía Backend, feature flag, quota, mạng và log đã che secrets |
+| Thu âm/voice lỗi | Kiểm tra quyền microphone, FFmpeg trong PATH, thời lượng/kích thước và âm thanh thực |
+| AI đọc không ra tiếng trên iPhone | Tắt Silent Mode, tăng âm lượng, kiểm tra voice của thiết bị |
+| History/FSRS lỗi schema | Kiểm tra migration còn thiếu; không chạy lại baseline hoặc reset DB |
+| Metro báo trùng cổng | Dừng Metro cũ; mở lại dự án bằng QR của server hiện tại |
 
-Xác minh trong Query Tool:
+## 11. Cấu trúc chính
 
-```sql
-SELECT user_id, english_level, daily_goal_minutes, avatar_url, updated_at
-FROM user_profiles WHERE user_id = '<dán userId của bạn>';
+```text
+src/app/                    Expo Router
+src/screens/                Giao diện ứng dụng
+src/features/               Auth, từ vựng, IPA, conversation và các tính năng
+assets/ipa-v2/              Audio IPA đóng gói và attribution
+backend/                    Spring Boot REST API
+database/                  Baseline, migrations, dữ liệu import
+scripts/                    Launcher và kiểm thử
+docs/                      Hướng dẫn, nguồn, bằng chứng kiểm thử và PoC
+.artifacts/                 Cache/key mã hóa/model/test output local, Git-ignore
 ```
 
-Profile API hiện không có DELETE. Các endpoint dev không xác thực `userId`, chỉ dùng local trên laptop, không mở ra LAN/production.
+## 12. Nguồn và giấy phép
 
-## Tài liệu khác
+- **IPA audio:** metadata từng asset tại [`assets/ipa-v2/ATTRIBUTION.json`](assets/ipa-v2/ATTRIBUTION.json), gồm nguồn, tác giả/provider, license và các chỉnh sửa. Không áp một giấy phép chung cho mọi bản thu.
+- **Bản thu người thật:** [Wikimedia Commons](https://commons.wikimedia.org/), gồm nguồn Shtooka; giữ attribution và điều kiện CC BY/CC BY-SA theo từng file.
+- **Neural UK audio:** [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), weights Apache-2.0; chỉ file audio xuất cuối được đóng gói, không kèm model/runtime. Giấy phép model không biến clip tổng hợp thành bản thu CC của người thật.
+- **Chấm phát âm:** Chivox, cấu hình English Word Pronunciation Correction/British English; dịch vụ bên ngoài, không phải engine mã nguồn mở của ELA. Xem [nhật ký tích hợp](docs/ipa/v2/CHIVOX_BACKEND_TRIAL.md) và [chính sách hiện tại](docs/ipa/v2/CHIVOX_DEMO_85.md).
+- **AI Conversation:** [Gemini API](https://ai.google.dev/gemini-api/docs); nguồn demo và attribution trong [`SOURCE.md`](docs/conversation/SOURCE.md), [`THIRD_PARTY_NOTICES.md`](docs/conversation/THIRD_PARTY_NOTICES.md).
+- **Từ vựng:** [nguồn học liệu và phát âm](docs/week4-demo/WEEK4_VOCABULARY_SOURCES.md).
 
-- Hướng dẫn cài đặt, truy vấn kiểm chứng và xử lý lỗi: [`docs/week3-demo/README.md`](docs/week3-demo/README.md).
-- ERD: [`database/week3/English_Learning_ERD.dbml`](database/week3/English_Learning_ERD.dbml); schema PostgreSQL: [`database/week3/schema.sql`](database/week3/schema.sql).
-- Kịch bản demo, kiến trúc và câu hỏi bảo vệ: thư mục [`docs/week3-demo/`](docs/week3-demo/).
-- Ứng dụng Expo tùy chọn: cài Node.js, chạy `npm install` rồi `npx expo start`. Không cần Expo để kiểm thử CRUD bằng Postman.
+Các thư viện/tài nguyên giữ giấy phép riêng. Các PoC OpenPronounce/E2E-GOP/CTC cũ là nghiên cứu, không phải engine mặc định; xem tài liệu tương ứng trước khi tái sử dụng hoặc phân phối, bao gồm nghĩa vụ AGPL của OpenPronounce.
+
+## 13. Tài liệu liên quan và phạm vi nghiệm thu
+
+- [AI Conversation: khởi động, API, lưu lịch sử, checklist iPhone](docs/conversation/README.md)
+- [IPA Chivox: ngưỡng 85 và chẩn đoán](docs/ipa/v2/CHIVOX_DEMO_85.md)
+- [Kiểm thử Tuần 5: kế hoạch](docs/week5-testing/TEST_PLAN.md), [test case](docs/week5-testing/TEST_CASES.csv), [bảng lỗi](docs/week5-testing/BUG_REPORT.md), [chạy kiểm thử](docs/week5-testing/RUN_WEEK5.md)
+- [Khôi phục mật khẩu và SMTP](docs/week4-demo/WEEK4_PASSWORD_RESET.md)
+- [Bộ từ của tôi](docs/week5-demo/MY_VOCABULARY.md)
+
+Ứng dụng đã có các luồng demo tích hợp, nhưng không coi toàn bộ tính năng là đã nghiệm thu production. Khi bàn giao, kiểm tra lại credentials/quota, audio IPA bằng nghe thực tế và voice/LAN/network trên thiết bị đích. Không tạo điểm giả hoặc ghi nhận tính năng chưa chạy thật là E2E PASS.
