@@ -1,11 +1,16 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useEffect, useState } from 'react';
 
 import { AppCard, AppHeader, AppText, Asset, PrimaryButton, Screen } from '@/components/ui';
 import { findIpaSound, type IpaExample, type IpaSound } from '@/features/ipa/catalogue';
-import { ipaAudioSource } from '@/features/ipa/audio-source';
-import { ipaWordAudio } from '@/features/ipa/word-audio';
+import { demoAudio, demoExamples } from '@/features/ipa/demo-audio';
+import { referenceWordMatches } from '@/features/ipa/reference-display';
+import { learningSources, shipSheepLesson } from '@/features/ipa/learning-content';
+import { contrastDemoEnabled, supportsContrast, validRawComparison, validWordObservation, wordObservationTip } from '@/features/ipa/contrast-demo-policy';
+import { contrastDemoRepository, type ContrastResult } from '@/features/ipa/contrast-demo-repository';
+import { ipaErrorMessage } from '@/features/ipa/request-policy';
+import { recordingStore } from '@/features/ipa/recording-store';
 import { useIpaPlayback } from '@/features/ipa/use-ipa-playback';
 import { useIpaRecording } from '@/features/ipa/use-ipa-recording';
 import { ipaReferenceRepository, type IpaReferenceResult } from '@/features/ipa/ipa-reference-repository';
@@ -29,7 +34,8 @@ function Back({ title, onInfo }: { title: string; onInfo?: () => void }) {
 
 function useLesson() {
   const params = useLocalSearchParams<{ sound?: string; word?: string }>();
-  const sound = findIpaSound(params.sound);
+  const original = findIpaSound(params.sound);
+  const sound = original ? { ...original, examples: demoExamples[original.id] ?? original.examples } : undefined;
   const example = params.word === undefined ? sound?.examples[0] : sound?.examples.find(item => item.word === params.word);
   return { sound, example };
 }
@@ -37,27 +43,22 @@ function useLesson() {
 type AudioController = ReturnType<typeof useIpaPlayback>;
 
 function SampleAudio({ word, audio, label }: { word: string; audio: AudioController; label?: string }) {
-  const recording = ipaWordAudio[word];
-  const source = ipaAudioSource(word, recording?.url);
+  const recording = demoAudio[word];
   const loading = audio.playback?.key === word && audio.playback.phase === 'loading';
   const playing = audio.playback?.key === word && audio.playback.phase === 'playing';
   return <View style={styles.audioGroup}>
-    <Pressable accessibilityRole="button" accessibilityLabel={label ?? `Nghe phát âm ${word} (${source === 'tts' ? 'giọng máy TTS' : source === 'recorded' ? 'bản ghi' : 'không khả dụng'})`}
-      disabled={source === 'unavailable'} style={[styles.audioButton, source === 'unavailable' && styles.disabled]}
+    <Pressable accessibilityRole="button" accessibilityLabel={label ?? `Nghe phát âm ${word}`}
+      disabled={!recording} style={[styles.audioButton, !recording && styles.disabled]}
       onPress={() => {
         if (playing || loading) audio.stop();
-        else if (source === 'recorded' && recording) void audio.play(word, recording.url);
-        else if (source === 'tts') void audio.speak(word, word);
+        else if (recording) void audio.play(word, recording.source);
       }}>
       {loading || playing ? <AppText color={colors.primary} size={18}>{loading ? '…' : '■'}</AppText>
         : <Asset source={figmaAssets.flashcard.volume2} width={20} style={{ tintColor: colors.primary }} />}
     </Pressable>
-    <AppText size={10} color={colors.muted}>{source === 'tts' ? Platform.OS === 'ios' ? 'Giọng máy (TTS) · tắt im lặng' : 'Giọng máy (TTS)' : source === 'unavailable' ? 'Không có audio' : recording?.accent === 'en-GB' ? 'Bản ghi · en-GB' : recording?.accent === 'unknown' ? 'Bản ghi · chưa rõ giọng' : `Bản ghi · ${recording?.accent}`}</AppText>
     {audio.playback?.key === word && audio.playback.phase === 'error'
       && <AppText accessibilityRole="alert" size={12} color={colors.error}>
-        {source === 'tts' && Platform.OS === 'ios'
-          ? 'Không phát được TTS. Hãy tắt chế độ im lặng trên iPhone rồi thử lại.'
-          : 'Không phát được audio. Hãy thử lại.'}
+        Không phát được audio. Hãy thử lại.
       </AppText>}
   </View>;
 }
@@ -76,6 +77,20 @@ function Word({ example, sound, audio, showAudio = true }: { example: IpaExample
     <AppText size={13} style={styles.ipa} color={colors.muted}>Âm mục tiêu /{sound.symbol}/</AppText>
     {showAudio && <SampleAudio word={example.word} audio={audio} />}
   </View>;
+}
+
+function ShipSheepPractice({ sound, audio }: { sound: IpaSound; audio: AudioController }) {
+  if (sound.id !== 'kit' && sound.id !== 'fleece') return null;
+  return <AppCard style={styles.panel}>
+    <AppText weight="bold">Nghe và thử lại</AppText>
+    {shipSheepLesson.words.map(word => <View key={word} style={styles.example}>
+      <View style={styles.exampleText}><AppText>{word} /{word === 'ship' ? 'ʃɪp' : 'ʃiːp'}/</AppText></View>
+      <SampleAudio word={word} audio={audio} />
+    </View>)}
+    <AppText>{sound.id === 'kit'
+      ? '/ɪ/: thả lỏng môi, hạ lưỡi nhẹ so với /iː/ và đọc gọn.'
+      : '/iː/: nâng phần trước lưỡi, môi hơi bè và giữ âm dài hơn /ɪ/.'}</AppText>
+  </AppCard>;
 }
 
 export function IpaDetailScreen() {
@@ -112,14 +127,17 @@ export function IpaDetailScreen() {
           <ScrollView contentContainerStyle={styles.credits}>
             <AppText size={18} weight="bold">Nguồn học liệu</AppText>
             <AppText size={12}>Bảng âm tham chiếu British Council Sounds Right. Hướng dẫn tiếng Việt do ứng dụng biên soạn; phiên âm ví dụ theo tiếng Anh Anh.</AppText>
-            <Pressable accessibilityRole="link" onPress={() => void Linking.openURL('https://www.britishcouncil.org/english/business/apps/sounds-right').catch(() => {})}>
-              <AppText size={12} color={colors.primary}>British Council Sounds Right ↗</AppText>
-            </Pressable>
-            {sound.examples.filter(item => ipaWordAudio[item.word]).map(item => {
-              const source = ipaWordAudio[item.word];
+            {learningSources.map(source => <Pressable key={source.url} accessibilityRole="link" onPress={() => void Linking.openURL(source.url).catch(() => {})}>
+              <AppText size={12} color={colors.primary}>{source.title} ↗</AppText>
+            </Pressable>)}
+            <AppText size={12}>Các ghi chú tiếng Việt là nội dung biên soạn của ứng dụng để tự luyện, chưa được chuyên gia nghe duyệt. Nguồn trên dùng để đối chiếu; không sao chép audio hoặc hình ảnh của BBC, British Council hay Cambridge.</AppText>
+            <AppText size={12}>Demo V2: audio chờ nghe kiểm chứng. Âm được minh họa qua từ ví dụ, không phải bản thu âm độc lập.</AppText>
+            {sound.examples.filter(item => demoAudio[item.word]).map(item => {
+              const source = demoAudio[item.word];
               return <View key={item.word} style={styles.credits}>
                 <AppText weight="semibold">Audio: {item.word}</AppText>
-                <AppText size={12}>{source.author} · {source.license} · {source.accent}</AppText>
+                <AppText size={12}>{source.author} · {source.license} · {source.accent} · {source.type}</AppText>
+                <AppText size={12}>{source.modifications}</AppText>
                 <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(source.credit).catch(() => {})}>
                   <AppText size={11} color={colors.primary}>{source.credit} ↗</AppText>
                 </Pressable>
@@ -128,8 +146,6 @@ export function IpaDetailScreen() {
                 </Pressable>
               </View>;
             })}
-            {sound.examples.some(item => ipaAudioSource(item.word, ipaWordAudio[item.word]?.url) === 'tts')
-              && <AppText size={12}>Các từ chưa có bản ghi dùng giọng máy TTS của thiết bị. TTS không phải bản ghi từ điển và giọng thực tế phụ thuộc thiết bị.</AppText>}
           </ScrollView>
           <Pressable accessibilityRole="button" style={styles.link} onPress={() => setShowSources(false)}>
             <AppText weight="semibold" color={colors.primary}>Đóng</AppText>
@@ -149,12 +165,17 @@ export function IpaPracticeScreen() {
   const { take, phase, error } = recording;
   const busy = phase === 'starting' || phase === 'stopping';
   if (!sound || !example) return <MissingLesson />;
-  const openResult = () => router.push({
-    pathname: '/ipa-result', params: { sound: sound.id, word: example.word, invalid: take?.issue ? '1' : '0', audioUri: take?.uri ?? '' },
-  });
+  const experimental = contrastDemoEnabled(__DEV__, process.env.EXPO_PUBLIC_IPA_CONTRAST_DEMO);
+  const supported = supportsContrast(example.word, sound.id);
+  const openResult = () => {
+    if (!take?.uri || take.issue) return;
+    const recordingId = recordingStore.remember(take.uri);
+    router.push({ pathname: '/ipa-result', params: { sound: sound.id, word: example.word, recordingId } });
+  };
   return <Screen testID="screen-ipa-practice" header={<Back title="Luyện phát âm" />}
     contentStyle={[styles.content, styles.practice]}>
     <Word example={example} sound={sound} audio={audio} showAudio={phase === 'idle'} />
+    {experimental && !supported && <AppText size={13} color={colors.muted}>Từ này hỗ trợ nghe và ghi âm; chưa có phân tích.</AppText>}
     <View style={styles.center}>
       <Pressable accessibilityRole="button" accessibilityLabel={phase === 'recording' ? 'Dừng ghi âm' : 'Bắt đầu ghi âm'}
         disabled={busy} style={[styles.mic, busy && styles.disabled]} onPress={() =>
@@ -176,13 +197,101 @@ export function IpaPracticeScreen() {
           ? 'Dừng phát' : 'Nghe lại bản ghi'}</AppText>
       </Pressable>}
     </View>
-    {take && phase === 'idle' && <PrimaryButton title="Xem kết quả bản ghi" onPress={openResult} />}
+    {take?.uri && !take.issue && phase === 'idle' && (!experimental || supported)
+      && <PrimaryButton title="Gửi phân tích" onPress={() => { audio.stop(); openResult(); }} />}
   </Screen>;
 }
 
 export function IpaResultScreen() {
+  return contrastDemoEnabled(__DEV__, process.env.EXPO_PUBLIC_IPA_CONTRAST_DEMO)
+    ? <IpaContrastResultScreen /> : <IpaLegacyResultScreen />;
+}
+
+function IpaContrastResultScreen() {
   const { sound, example } = useLesson();
-  const { invalid, audioUri } = useLocalSearchParams<{ invalid?: string; audioUri?: string }>();
+  const { invalid, recordingId } = useLocalSearchParams<{ invalid?: string; recordingId?: string }>();
+  const audioUri = recordingStore.get(recordingId);
+  const audio = useIpaPlayback();
+  const session = useSession();
+  const [result, setResult] = useState<ContrastResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [showSources, setShowSources] = useState(false);
+  const word = example?.word, soundId = sound?.id, authenticate = session.authenticated;
+  const supported = Boolean(word && soundId && supportsContrast(word, soundId));
+  useEffect(() => {
+    if (!supported || !word || !soundId || !audioUri || invalid === '1') return;
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      setResult(null); setError(null);
+      return authenticate(token => contrastDemoRepository.assess(token, audioUri, word, soundId));
+    }).then(value => { if (active && value) setResult(value); })
+      .catch(error => { if (active) setError(ipaErrorMessage(error)); });
+    return () => { active = false; };
+  }, [supported, word, soundId, audioUri, invalid, authenticate, attempt]);
+  if (!sound || !example) return <MissingLesson />;
+  const loading = supported && Boolean(audioUri) && invalid !== '1' && !result && !error;
+  const reference = Boolean(audioUri) && invalid !== '1' && validRawComparison(result, example.word);
+  const observation = Boolean(audioUri) && invalid !== '1' && validWordObservation(result, example.word);
+  const shipSheep = (sound.id === 'kit' && example.word === 'ship') || (sound.id === 'fleece' && example.word === 'sheep');
+  return <Screen testID="screen-ipa-contrast-result" header={<Back title="Phản hồi thử nghiệm" onInfo={() => setShowSources(true)} />} contentStyle={[styles.content, styles.practice]}>
+    <Word example={example} sound={sound} audio={audio} />
+    <AppCard style={styles.panel}>
+      <AppText weight="bold">Nhận xét</AppText>
+      <AppText>{!supported ? 'Từ này chưa hỗ trợ phân tích.' : !audioUri ? 'Bản ghi không còn sẵn. Hãy thu lại.' : loading ? 'Đang phân tích…'
+        : observation && result ? `Máy nghe thành “${result.heardWord}” /${result.heardIPA}/.`
+        : reference && result ? shipSheep
+          ? 'Bộ nhận diện /ɪ–iː/ chưa đủ tin cậy. Đây không phải kết luận bạn đọc sai.'
+          : result.preferredPhoneme && result.otherPhoneme
+          ? `Mô hình nghiêng về âm /${result.preferredPhoneme}/ hơn âm /${result.otherPhoneme}/.`
+          : 'Hai giả thuyết có điểm bằng nhau.'
+          : error || result?.reason || 'Chưa đánh giá được bản ghi. Hãy thu lại.'}</AppText>
+      {reference && <AppText size={12} color={colors.muted}>Phản hồi tham khảo, chưa dùng để xét đạt.</AppText>}
+      {observation && result && <>
+        <AppText>{wordObservationTip(result.heardWord!, example.word)}</AppText>
+        <AppText size={12} color={colors.muted}>Dự đoán có thể nhầm; chưa đánh giá phát âm đúng/sai.</AppText>
+      </>}
+    </AppCard>
+    {!loading && audioUri && invalid !== '1' && <Pressable accessibilityRole="button" style={styles.link}
+      onPress={() => {
+        if (audio.playback?.key === 'take' && (audio.playback.phase === 'playing' || audio.playback.phase === 'loading')) audio.stop();
+        else void audio.play('take', audioUri);
+      }}>
+      <AppText color={colors.primary}>{audio.playback?.key === 'take' && (audio.playback.phase === 'playing' || audio.playback.phase === 'loading')
+        ? 'Dừng phát bản ghi' : 'Nghe bản ghi của tôi'}</AppText>
+    </Pressable>}
+    {audio.playback?.key === 'take' && audio.playback.phase === 'error'
+      && <AppText accessibilityRole="alert" color={colors.error}>Không phát được bản ghi. Hãy thu lại.</AppText>}
+    {!loading && <ShipSheepPractice sound={sound} audio={audio} />}
+    <Modal visible={showSources} transparent animationType="fade" onRequestClose={() => setShowSources(false)}>
+      <View style={styles.modalBackdrop}><AppCard style={styles.modalCard}>
+        <ScrollView contentContainerStyle={styles.credits}>
+          <AppText weight="bold">Nguồn phân tích thử nghiệm</AppText>
+          {__DEV__ && <AppText size={12}>Backend: {process.env.EXPO_PUBLIC_API_BASE_URL || 'Chưa cấu hình'}</AppText>}
+          <AppText size={13}>E2E-GOP · MIT · chạy CPU local, không phí dịch vụ. Model học điểm âm vị 0–2 từ SpeechOcean762. Chấm cùng bản ghi theo hai giả thuyết; không so giọng người học với audio mẫu.</AppText>
+          <AppText size={13}>Riêng ship/sheep dùng nhánh nhận diện CTC từ audio, không đưa từ mong đợi vào mô hình. “Máy nghe thành” là dự đoán từ, không phải điểm hay kết luận lỗi âm vị. Gợi ý chỉ áp dụng nếu dự đoán đúng.</AppText>
+          <Pressable accessibilityRole="link" onPress={() => void Linking.openURL('https://huggingface.co/anonym-coling2027/E2E-GOP-SpeechOcean762').catch(() => {})}>
+            <AppText color={colors.primary}>Model, tác giả và giấy phép ↗</AppText>
+          </Pressable>
+          <Pressable accessibilityRole="link" onPress={() => void Linking.openURL('https://www.openslr.org/101/').catch(() => {})}>
+            <AppText color={colors.primary}>SpeechOcean762 · CC BY 4.0 ↗</AppText>
+          </Pressable>
+          <AppText size={13}>Kiểm thử hiện có chưa chứng minh được điểm phát âm 0–100 cho từ đơn hoặc đủ 44 âm. Demo không xác minh độc lập từ được nói, không xét đạt/trượt, không lưu điểm hay tăng streak.</AppText>
+        </ScrollView>
+        <PrimaryButton title="Đóng" onPress={() => setShowSources(false)} />
+      </AppCard></View>
+    </Modal>
+    {error && <PrimaryButton title="Thử gửi lại" onPress={() => setAttempt(value => value + 1)} />}
+    <PrimaryButton title="Thu âm lại" onPress={() => router.replace({ pathname: '/ipa-practice', params: { sound: sound.id, word: example.word } })} />
+    <PrimaryButton title="Quay về IPA" onPress={() => router.dismissTo('/ipa')} />
+  </Screen>;
+}
+
+function IpaLegacyResultScreen() {
+  const { sound, example } = useLesson();
+  const { invalid, recordingId } = useLocalSearchParams<{ invalid?: string; recordingId?: string }>();
+  const audioUri = recordingStore.get(recordingId);
   const audio = useIpaPlayback();
   const session = useSession();
   const soundId = sound?.id;
@@ -195,34 +304,35 @@ export function IpaResultScreen() {
     let active = true;
     void authenticate(token => ipaReferenceRepository.assess(token, audioUri, targetWord))
       .then(result => { if (active) setAssessment(result); })
-      .catch(() => { if (active) setError('Không kết nối được dịch vụ chấm tham khảo. Hãy thử lại.'); });
+      .catch(error => { if (active) setError(ipaErrorMessage(error)); });
     return () => { active = false; };
   }, [soundId, targetWord, invalid, audioUri, authenticate]);
   if (!sound || !example) return <MissingLesson />;
   const unassessable = invalid === '1';
   const loading = Boolean(audioUri && !unassessable && !assessment && !error);
-  const hasReference = !unassessable && assessment?.status === 'REFERENCE' && assessment.reliable === true
-    && typeof assessment.score === 'number' && Number.isFinite(assessment.score)
-    && assessment.score >= 0 && assessment.score <= 100;
+  // Sentence benchmark does not calibrate isolated-word scores. No numeric
+  // pronunciation grade until minimal-pair validation supports that use case.
+  const wordMatches = referenceWordMatches(assessment?.heardText, example.word);
+  const hasReference = Boolean(audioUri) && !unassessable && assessment?.status === 'REFERENCE' && assessment.reliable === true && wordMatches;
   return <Screen testID="screen-ipa-result" header={<Back title="Kết quả phát âm" />}
     contentStyle={[styles.content, styles.practice]}>
     <Word example={example} sound={sound} audio={audio} />
     <View style={styles.center}>
       {hasReference ? <>
-        <AppText size={42} weight="extrabold" color={colors.primary}>{Math.round(assessment.score!)}/100</AppText>
-        <AppText color={colors.muted}>Điểm tham khảo, chưa dùng để xét hoàn thành</AppText>
+        <AppText size={26} weight="extrabold" color={colors.primary}>REFERENCE</AppText>
+        <AppText color={colors.muted}>Phản hồi thử nghiệm; chưa có điểm phát âm được kiểm chứng</AppText>
       </> : <>
         <AppText size={42} weight="extrabold" color={colors.muted}>—</AppText>
-        <AppText color={colors.muted}>{loading ? 'Đang phân tích bản ghi…' : `UNASSESSABLE · ${unassessable ? 'Bản ghi không hợp lệ' : assessment?.reasons?.join(', ') || error || 'Kết quả chưa đáng tin cậy'}`}</AppText>
+        <AppText color={colors.muted}>{loading ? 'Đang phân tích bản ghi…' : `UNASSESSABLE · ${unassessable ? 'Bản ghi không hợp lệ' : assessment && !wordMatches ? 'Engine chưa xác nhận đúng từ mục tiêu. Hãy nghe mẫu và thu lại.' : assessment?.reasons?.join(', ') || error || 'Kết quả chưa đáng tin cậy'}`}</AppText>
       </>}
     </View>
     <AppCard style={styles.panel}>
       <AppText weight="bold">Nhận xét</AppText>
       <AppText>{hasReference
-        ? `Hệ thống nghe được: ${assessment.heardText || example.word}. Đây chỉ là phản hồi tham khảo, không ảnh hưởng tiến độ học.`
+        ? `Engine nhận dạng: ${assessment.heardText || 'chưa xác định được từ'}. Phản hồi có thể sai, không ảnh hưởng tiến độ học.`
         : 'Bản ghi không được lưu hoặc tính là hoàn thành. Hãy kiểm tra âm thanh rồi thu lại.'}</AppText>
       {hasReference && assessment.differences?.errors?.flatMap(error => error.phones ?? []).length
-        ? <AppText size={13} color={colors.muted}>Âm cần nghe lại: {assessment.differences.errors
+        ? <AppText size={13} color={colors.muted}>Gợi ý đối chiếu âm vị từ engine, chưa xác nhận là lỗi phát âm: {assessment.differences.errors
           .flatMap(error => error.phones ?? []).map(phone => `${phone.expected ?? '?'} → ${phone.heard ?? '?'}`).join(' · ')}</AppText>
         : null}
     </AppCard>

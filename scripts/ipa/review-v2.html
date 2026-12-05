@@ -1,0 +1,65 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<title>IPA V2 — nghe và duyệt audio</title>
+<style>body{font:16px system-ui;max-width:960px;margin:30px auto;padding:16px;background:#f8fafc;color:#182239}article{background:white;padding:18px;margin:16px 0;border:1px solid #ddd;border-radius:12px}button,input,select,textarea{font:inherit;padding:8px;margin:6px}textarea{width:85%}.missing{opacity:.65}audio{display:block;width:100%}</style>
+<h1>IPA V2 — kiểm duyệt từng vị trí</h1>
+<p>Nghe và xác nhận đúng nội dung, âm mục tiêu, giọng Anh, độ tự nhiên, không rè/cắt âm và khoảng lặng phù hợp. Tải thành công không đồng nghĩa đạt.</p>
+<label>Người duyệt <input id="reviewer" autocomplete="name"></label>
+<button id="export">Xuất manifest đã duyệt</button><label>Nhập bản duyệt trước <input id="import" type="file" accept="application/json"></label>
+<p><label>Lọc âm <select id="filter"><option value="">Tất cả</option></select></label>
+<button id="sequence">Nghe liên tiếp nhóm đang lọc</button><button id="stop">Dừng</button></p>
+<p><label><input type="checkbox" id="group-confirm">Tôi đã kiểm tra chất lượng từng file đã nghe trong nhóm</label>
+<input id="group-reason" placeholder="Nhận xét / lý do chung"><button id="approve-group">Duyệt nhóm đã nghe</button><button id="reject-group">Từ chối nhóm</button></p>
+<p id="summary"></p><main id="items"></main>
+<p><button id="previous">Nhóm trước</button><button id="next">Nhóm tiếp</button><span id="page"></span></p>
+<script type="application/json" id="data">__MANIFEST_JSON__</script>
+<script>
+const manifest=JSON.parse(document.querySelector('#data').textContent);
+const reviews=new Map(); const heard=new Set();
+const controls=new Map();let queue=[],queueIndex=0;
+let offset=0;const groupSize=6;const storageKey='ela-ipa-v2-review-progress';
+const filter=document.querySelector('#filter');for(const id of new Set(manifest.slots.map(s=>s.soundId))){const o=document.createElement('option');o.value=id;o.textContent=id;filter.append(o)}
+function reviewError(candidate,status,reviewer,reason,heard,confirmed){
+ if(!reviewer.trim())return 'Nhập tên người duyệt.';
+ if(!['APPROVED','REJECTED','NEEDS_LISTENING'].includes(status))return 'Trạng thái không hợp lệ.';
+ if(!candidate?.localFile||!/^[a-f0-9]{64}$/.test(candidate.sha256||''))return 'Thiếu file hoặc SHA-256.';
+ if(status==='APPROVED'&&candidate.accent==='GENERAL_PHONETICS'&&(!candidate.britishSuitable||!['PURE_PHONEME','CONTEXTUAL_DEMONSTRATION'].includes(candidate.representation)))return 'Cần phân loại và xác nhận phù hợp ngữ âm British; không yêu cầu quốc tịch người đọc.';
+ if(status==='APPROVED'&&(!heard||!confirmed||!candidate.rightsVerified))return 'Cần nghe hết, xác nhận chất lượng và có giấy phép xác minh.';
+ if(status==='REJECTED'&&!reason.trim())return 'Cần ghi lý do từ chối.';
+ return '';
+}
+const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
+function summary(){document.querySelector('#summary').textContent=`${manifest.slots.length} vị trí; ${[...reviews.values()].filter(r=>r.status==='APPROVED').length} duyệt, ${[...reviews.values()].filter(r=>r.status==='REJECTED').length} từ chối. Xuất file để sao lưu.`;try{localStorage.setItem(storageKey,JSON.stringify({reviews:[...reviews],reviewer:document.querySelector('#reviewer').value,filter:filter.value,offset}))}catch{document.querySelector('#summary').textContent+=' Trình duyệt không lưu được tiến độ; hãy xuất JSON.'}}
+function render(){controls.clear();document.querySelector('#items').replaceChildren();for(const slot of manifest.slots){
+ if(filter.value&&slot.soundId!==filter.value)continue;
+ const visible=manifest.slots.filter(s=>!filter.value||s.soundId===filter.value);if(!visible.slice(offset,offset+groupSize).includes(slot))continue;
+ const c=slot.candidate||slot.referenceCandidate, box=el('article');box.append(el('h2',`${slot.id} — /${slot.ipa}/ ${slot.text||'Âm độc lập'}`));
+ if(!c?.localFile){box.className='missing';box.append(el('p','Chưa có file phù hợp để duyệt'));document.querySelector('#items').append(box);continue}
+ const audio=el('audio');audio.controls=true;audio.preload='none';audio.src=c.localFile.split('/').pop();
+ audio.addEventListener('ended',()=>{heard.add(slot.id);if(queue[queueIndex]===audio){queueIndex++;queue[queueIndex]?.play().catch(()=>{queue=[]})}});box.append(audio);
+ const representation=el('select');for(const value of ['UNCLASSIFIED','PURE_PHONEME','CONTEXTUAL_DEMONSTRATION']){const o=el('option',value);o.value=value;representation.append(o)}
+ if(slot.kind==='isolated'){box.append(el('p',c.caveat||''),representation)}
+ const source=el('a','Nguồn và giấy phép');source.href=c.credit;source.target='_blank';source.rel='noopener';box.append(source,el('p',`${c.author} · ${c.license} · ${c.type} · ${c.accent}`));
+ if(c.phonemes)box.append(el('p',`Phiên âm đầu vào engine: ${c.phonemes} — cần đối chiếu khi nghe, chưa được xác minh tự động.`));
+ const status=el('select');for(const value of ['NEEDS_LISTENING','APPROVED','REJECTED']){const o=el('option',value);o.value=value;status.append(o)}
+ const note=el('textarea');note.placeholder='Lý do / nhận xét (bắt buộc nếu từ chối)';
+ const confirm=el('input');confirm.type='checkbox';const label=el('label',' Đã nghe: nội dung, âm mục tiêu, chất lượng và sự phù hợp ngữ âm British (không phải quốc tịch người đọc)');label.prepend(confirm);
+ const saved=reviews.get(slot.id);if(saved){status.value=saved.status;note.value=saved.reason;confirm.checked=saved.status==='APPROVED';representation.value=saved.representation||'UNCLASSIFIED'}
+ const save=el('button','Lưu nhận xét');const message=el('span');save.onclick=()=>{
+ const reviewer=document.querySelector('#reviewer').value.trim();
+ if(slot.kind==='isolated'&&representation.value!=='UNCLASSIFIED'&&!heard.has(slot.id)){message.textContent='Cần nghe hết trước khi phân loại PURE/CONTEXTUAL.';return}
+ const error=reviewError({...c,britishSuitable:confirm.checked,representation:representation.value},status.value,reviewer,note.value,heard.has(slot.id),confirm.checked);
+ if(error){message.textContent=error;return}
+ reviews.set(slot.id,{status:status.value,britishSuitable:confirm.checked,representation:slot.kind==='isolated'?representation.value:undefined,reason:note.value.trim(),reviewer,reviewedAt:new Date().toISOString(),sha256:c.sha256});message.textContent='Đã lưu trong trang; hãy xuất file.';summary()};
+ controls.set(slot.id,{audio,status,note,confirm,save,c});
+ box.append(status,note,label,save,message);document.querySelector('#items').append(box)}summary()}
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()}),true);
+document.querySelector('#export').onclick=()=>{const copy=structuredClone(manifest);for(const slot of copy.slots){const r=reviews.get(slot.id),c=slot.candidate||slot.referenceCandidate;if(r&&c?.sha256===r.sha256){slot.review=r;c.status=r.status;c.contentVerified=r.status==='APPROVED';if(slot.referenceCandidate&&r.representation)slot.referenceCandidate.representation=r.representation}}const url=URL.createObjectURL(new Blob([JSON.stringify(copy,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='reviewed-manifest.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+document.querySelector('#import').onchange=async e=>{try{const imported=JSON.parse(await e.target.files[0].text());for(const s of imported.slots||[]){const current=manifest.slots.find(x=>x.id===s.id),c=current?.candidate||current?.referenceCandidate,r=s.review;if(r&&c?.sha256===r.sha256&&['APPROVED','REJECTED','NEEDS_LISTENING'].includes(r.status)&&r.reviewer&&r.reviewedAt&&!(c.accent==='GENERAL_PHONETICS'&&r.status==='APPROVED'&&(!r.britishSuitable||!['PURE_PHONEME','CONTEXTUAL_DEMONSTRATION'].includes(r.representation)))){reviews.set(s.id,r)}}render()}catch{document.querySelector('#summary').textContent='Không đọc được file duyệt.'}};
+function stopQueue(){queue=[];document.querySelectorAll('audio').forEach(a=>a.pause())}
+filter.onchange=()=>{stopQueue();offset=0;document.getElementById('group-confirm').checked=false;render()};document.querySelector('#stop').onclick=stopQueue;
+for(const [id,delta] of [['previous',-groupSize],['next',groupSize]])document.getElementById(id).onclick=()=>{stopQueue();const count=manifest.slots.filter(s=>!filter.value||s.soundId===filter.value).length;offset=Math.max(0,Math.min(Math.max(0,Math.floor((count-1)/groupSize)*groupSize),offset+delta));document.getElementById('group-confirm').checked=false;render();document.getElementById('page').textContent=`Nhóm ${Math.floor(offset/groupSize)+1}`};
+document.querySelector('#sequence').onclick=()=>{stopQueue();queue=[...controls.values()].map(c=>c.audio);queueIndex=0;queue[0]?.play().catch(()=>{queue=[]})};
+for(const [button,status] of [['approve-group','APPROVED'],['reject-group','REJECTED']])document.getElementById(button).onclick=()=>{const confirmed=document.getElementById('group-confirm').checked,reason=document.getElementById('group-reason').value;if(status==='APPROVED'&&!confirmed){document.getElementById('summary').textContent='Cần xác nhận chất lượng nhóm.';return}for(const [id,c] of controls){if(status==='APPROVED'&&(!heard.has(id)||c.c.accent==='GENERAL_PHONETICS'))continue;c.status.value=status;c.note.value=reason;c.confirm.checked=confirmed;c.save.click()}};
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved){for(const [id,r] of saved.reviews||[]){const s=manifest.slots.find(s=>s.id===id),c=s?.candidate||s?.referenceCandidate;if(c?.sha256===r.sha256&&['APPROVED','REJECTED','NEEDS_LISTENING'].includes(r.status)&&!(c.accent==='GENERAL_PHONETICS'&&r.status==='APPROVED'&&(!r.britishSuitable||!['PURE_PHONEME','CONTEXTUAL_DEMONSTRATION'].includes(r.representation))))reviews.set(id,r)}document.querySelector('#reviewer').value=saved.reviewer||'';if([...filter.options].some(o=>o.value===saved.filter))filter.value=saved.filter;const count=manifest.slots.filter(s=>!filter.value||s.soundId===filter.value).length;offset=Number.isInteger(saved.offset)&&saved.offset>=0&&saved.offset<count?saved.offset:0}}catch{}
+render();
+</script></html>

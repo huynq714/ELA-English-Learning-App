@@ -55,6 +55,7 @@ class IpaReferenceControllerTest {
                     () -> controller.assess(TEST_JWT, audio, "day"));
 
             assertEquals(503, error.getStatusCode().value());
+            assertEquals("IPA_ENGINE_UNAVAILABLE",error.getReason());
         } finally {
             engine.stop(0);
         }
@@ -69,6 +70,21 @@ class IpaReferenceControllerTest {
                 () -> controller.assess(TEST_JWT, audio, "day"));
 
         assertEquals(503, error.getStatusCode().value());
+        assertEquals("IPA_ENGINE_OFFLINE",error.getReason());
+    }
+
+    @Test void engineBusyIsNotReportedAsNetworkFailure() throws Exception {
+        var engine=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
+        engine.createContext("/assess",exchange->{
+            var body="{\"code\":\"IPA_ENGINE_BUSY\"}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(503,body.length);exchange.getResponseBody().write(body);exchange.close();
+        });
+        engine.start();
+        try {
+            var error=assertThrows(ResponseStatusException.class,()->controller("http://127.0.0.1:"+engine.getAddress().getPort()+"/assess")
+                .assess(TEST_JWT,new MockMultipartFile("audio",new byte[]{1}),"ship"));
+            assertEquals("IPA_ENGINE_BUSY",error.getReason());
+        } finally {engine.stop(0);}
     }
 
     private static IpaReferenceController controller(String engineUrl) {

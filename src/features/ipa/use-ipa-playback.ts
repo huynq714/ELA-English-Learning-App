@@ -21,7 +21,7 @@ export function useIpaPlayback() {
   useFocusEffect(useCallback(() => () => stop(), [stop]));
   useEffect(() => () => stop(), [stop]);
 
-  async function play(key: string, uri: string) {
+  async function play(key: string, uri: string | number) {
     stop();
     const current = generation.current;
     const active = () => generation.current === current;
@@ -33,7 +33,7 @@ export function useIpaPlayback() {
       if (!active()) return;
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true, shouldPlayInBackground: false });
       if (!active()) return;
-      player = createAudioPlayer({ uri });
+      player = createAudioPlayer(typeof uri === 'number' ? uri : { uri });
       const owned = player;
       const listener = owned.addListener('playbackStatusUpdate', status => {
         if (!active()) return;

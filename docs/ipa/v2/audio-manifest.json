@@ -1,0 +1,2149 @@
+{
+  "version": 2,
+  "accent": "en-GB",
+  "enabled": false,
+  "scoring": "UNAVAILABLE",
+  "approvalPolicy": "License, exact content, British accent and human listening review required for each file hash.",
+  "slots": [
+    {
+      "id": "fleece:sound",
+      "soundId": "fleece",
+      "symbol": "iː",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "iː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "fleece:example:1",
+      "soundId": "fleece",
+      "symbol": "iː",
+      "kind": "word",
+      "text": "sheep",
+      "ipa": "ʃiːp",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/En-us-sheep.ogg/En-us-sheep.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-us-sheep.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "fleece:example:2",
+      "soundId": "fleece",
+      "symbol": "iː",
+      "kind": "word",
+      "text": "green",
+      "ipa": "ɡriːn",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/18/En-uk-green.ogg/En-uk-green.ogg.mp3",
+        "accent": "en-GB",
+        "ipa": "/ɡɹiːn/",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-uk-green.ogg",
+        "author": "Association Shtooka, Judith Franck",
+        "license": "CC BY 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "kit:sound",
+      "soundId": "kit",
+      "symbol": "ɪ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ɪ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "kit:example:1",
+      "soundId": "kit",
+      "symbol": "ɪ",
+      "kind": "word",
+      "text": "ship",
+      "ipa": "ʃɪp",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a9/En-us-ship.ogg/En-us-ship.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/ʃɪp/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=720486",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "kit:example:2",
+      "soundId": "kit",
+      "symbol": "ɪ",
+      "kind": "word",
+      "text": "fish",
+      "ipa": "fɪʃ",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/En-uk-fish.ogg/En-uk-fish.ogg.mp3",
+        "accent": "en-GB",
+        "ipa": "/fɪʃ/",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-uk-fish.ogg",
+        "author": "Association Shtooka, Judith Franck",
+        "license": "CC BY 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "foot:sound",
+      "soundId": "foot",
+      "symbol": "ʊ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ʊ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "foot:example:1",
+      "soundId": "foot",
+      "symbol": "ʊ",
+      "kind": "word",
+      "text": "good",
+      "ipa": "ɡʊd",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/En-good.ogg/En-good.ogg.mp3",
+        "accent": "unknown",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-good.ogg",
+        "author": "Aren Elliott",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "foot:example:2",
+      "soundId": "foot",
+      "symbol": "ʊ",
+      "kind": "word",
+      "text": "book",
+      "ipa": "bʊk",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "goose:sound",
+      "soundId": "goose",
+      "symbol": "uː",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "uː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "goose:example:1",
+      "soundId": "goose",
+      "symbol": "uː",
+      "kind": "word",
+      "text": "moon",
+      "ipa": "muːn",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/75/En-us-moon.ogg/En-us-moon.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/muːn/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=1113593",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "goose:example:2",
+      "soundId": "goose",
+      "symbol": "uː",
+      "kind": "word",
+      "text": "food",
+      "ipa": "fuːd",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/En-uk-food.ogg/En-uk-food.ogg.mp3",
+        "accent": "en-GB",
+        "ipa": "/fuːd/",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-uk-food.ogg",
+        "author": "Association Shtooka, Judith Franck",
+        "license": "CC BY 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "dress:sound",
+      "soundId": "dress",
+      "symbol": "e",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "e",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "dress:example:1",
+      "soundId": "dress",
+      "symbol": "e",
+      "kind": "word",
+      "text": "bed",
+      "ipa": "bed",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "dress:example:2",
+      "soundId": "dress",
+      "symbol": "e",
+      "kind": "word",
+      "text": "pen",
+      "ipa": "pen",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "schwa:sound",
+      "soundId": "schwa",
+      "symbol": "ə",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ə",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "schwa:example:1",
+      "soundId": "schwa",
+      "symbol": "ə",
+      "kind": "word",
+      "text": "about",
+      "ipa": "əˈbaʊt",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/En-us-about.ogg/En-us-about.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/əˈbaʊt/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=191960",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "schwa:example:2",
+      "soundId": "schwa",
+      "symbol": "ə",
+      "kind": "word",
+      "text": "banana",
+      "ipa": "bəˈnɑːnə",
+      "targetOffsets": [
+        1,
+        7
+      ],
+      "candidate": null
+    },
+    {
+      "id": "nurse:sound",
+      "soundId": "nurse",
+      "symbol": "ɜː",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ɜː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "nurse:example:1",
+      "soundId": "nurse",
+      "symbol": "ɜː",
+      "kind": "word",
+      "text": "bird",
+      "ipa": "bɜːd",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "nurse:example:2",
+      "soundId": "nurse",
+      "symbol": "ɜː",
+      "kind": "word",
+      "text": "word",
+      "ipa": "wɜːd",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "thought:sound",
+      "soundId": "thought",
+      "symbol": "ɔː",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ɔː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "thought:example:1",
+      "soundId": "thought",
+      "symbol": "ɔː",
+      "kind": "word",
+      "text": "saw",
+      "ipa": "sɔː",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "thought:example:2",
+      "soundId": "thought",
+      "symbol": "ɔː",
+      "kind": "word",
+      "text": "law",
+      "ipa": "lɔː",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/17/En-us-law.ogg/En-us-law.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-us-law.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "trap:sound",
+      "soundId": "trap",
+      "symbol": "æ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "æ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "trap:example:1",
+      "soundId": "trap",
+      "symbol": "æ",
+      "kind": "word",
+      "text": "cat",
+      "ipa": "kæt",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/En-us-cat.ogg/En-us-cat.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/kæt/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=187316",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "trap:example:2",
+      "soundId": "trap",
+      "symbol": "æ",
+      "kind": "word",
+      "text": "mat",
+      "ipa": "mæt",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/En-us-mat.ogg/En-us-mat.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/mæt/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=631220",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "strut:sound",
+      "soundId": "strut",
+      "symbol": "ʌ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ʌ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "strut:example:1",
+      "soundId": "strut",
+      "symbol": "ʌ",
+      "kind": "word",
+      "text": "cup",
+      "ipa": "kʌp",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/En-us-cup.ogg/En-us-cup.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-us-cup.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "strut:example:2",
+      "soundId": "strut",
+      "symbol": "ʌ",
+      "kind": "word",
+      "text": "cut",
+      "ipa": "kʌt",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "palm:sound",
+      "soundId": "palm",
+      "symbol": "ɑː",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ɑː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "palm:example:1",
+      "soundId": "palm",
+      "symbol": "ɑː",
+      "kind": "word",
+      "text": "car",
+      "ipa": "kɑː",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "palm:example:2",
+      "soundId": "palm",
+      "symbol": "ɑː",
+      "kind": "word",
+      "text": "start",
+      "ipa": "stɑːt",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "lot:sound",
+      "soundId": "lot",
+      "symbol": "ɒ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ɒ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "lot:example:1",
+      "soundId": "lot",
+      "symbol": "ɒ",
+      "kind": "word",
+      "text": "hot",
+      "ipa": "hɒt",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "lot:example:2",
+      "soundId": "lot",
+      "symbol": "ɒ",
+      "kind": "word",
+      "text": "not",
+      "ipa": "nɒt",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "face:sound",
+      "soundId": "face",
+      "symbol": "eɪ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "eɪ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "face:example:1",
+      "soundId": "face",
+      "symbol": "eɪ",
+      "kind": "word",
+      "text": "day",
+      "ipa": "deɪ",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/de/En-day.ogg/En-day.ogg.mp3",
+        "accent": "unknown",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-day.ogg",
+        "author": "Aren Elliott",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "face:example:2",
+      "soundId": "face",
+      "symbol": "eɪ",
+      "kind": "word",
+      "text": "train",
+      "ipa": "treɪn",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "price:sound",
+      "soundId": "price",
+      "symbol": "aɪ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "aɪ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "price:example:1",
+      "soundId": "price",
+      "symbol": "aɪ",
+      "kind": "word",
+      "text": "time",
+      "ipa": "taɪm",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1b/En-us-time.ogg/En-us-time.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/taɪm/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=1197439",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "price:example:2",
+      "soundId": "price",
+      "symbol": "aɪ",
+      "kind": "word",
+      "text": "fine",
+      "ipa": "faɪn",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7e/En-us-fine.ogg/En-us-fine.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-us-fine.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "choice:sound",
+      "soundId": "choice",
+      "symbol": "ɔɪ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ɔɪ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "choice:example:1",
+      "soundId": "choice",
+      "symbol": "ɔɪ",
+      "kind": "word",
+      "text": "boy",
+      "ipa": "bɔɪ",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "choice:example:2",
+      "soundId": "choice",
+      "symbol": "ɔɪ",
+      "kind": "word",
+      "text": "coin",
+      "ipa": "kɔɪn",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b5/En-us-coin.ogg/En-us-coin.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/kɔɪn/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=667301",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "goat:sound",
+      "soundId": "goat",
+      "symbol": "əʊ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "əʊ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "goat:example:1",
+      "soundId": "goat",
+      "symbol": "əʊ",
+      "kind": "word",
+      "text": "go",
+      "ipa": "ɡəʊ",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/En-go.ogg/En-go.ogg.mp3",
+        "accent": "unknown",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-go.ogg",
+        "author": "Aren Elliott",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "goat:example:2",
+      "soundId": "goat",
+      "symbol": "əʊ",
+      "kind": "word",
+      "text": "coat",
+      "ipa": "kəʊt",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7e/En-uk-coat.ogg/En-uk-coat.ogg.mp3",
+        "accent": "en-GB",
+        "ipa": "/kəʊt/",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-uk-coat.ogg",
+        "author": "Association Shtooka, Judith Franck",
+        "license": "CC BY 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "mouth:sound",
+      "soundId": "mouth",
+      "symbol": "aʊ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "aʊ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "mouth:example:1",
+      "soundId": "mouth",
+      "symbol": "aʊ",
+      "kind": "word",
+      "text": "now",
+      "ipa": "naʊ",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/En-us-now.ogg/En-us-now.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-us-now.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "mouth:example:2",
+      "soundId": "mouth",
+      "symbol": "aʊ",
+      "kind": "word",
+      "text": "house",
+      "ipa": "haʊs",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "near:sound",
+      "soundId": "near",
+      "symbol": "ɪə",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ɪə",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "near:example:1",
+      "soundId": "near",
+      "symbol": "ɪə",
+      "kind": "word",
+      "text": "ear",
+      "ipa": "ɪə",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "near:example:2",
+      "soundId": "near",
+      "symbol": "ɪə",
+      "kind": "word",
+      "text": "near",
+      "ipa": "nɪə",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/En-us-near.ogg/En-us-near.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-us-near.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "square:sound",
+      "soundId": "square",
+      "symbol": "eə",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "eə",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "square:example:1",
+      "soundId": "square",
+      "symbol": "eə",
+      "kind": "word",
+      "text": "hair",
+      "ipa": "heə",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "square:example:2",
+      "soundId": "square",
+      "symbol": "eə",
+      "kind": "word",
+      "text": "there",
+      "ipa": "ðeə",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "cure:sound",
+      "soundId": "cure",
+      "symbol": "ʊə",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ʊə",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "cure:example:1",
+      "soundId": "cure",
+      "symbol": "ʊə",
+      "kind": "word",
+      "text": "tourist",
+      "ipa": "ˈtʊərɪst",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "cure:example:2",
+      "soundId": "cure",
+      "symbol": "ʊə",
+      "kind": "word",
+      "text": "cure",
+      "ipa": "kjʊə",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "p:sound",
+      "soundId": "p",
+      "symbol": "p",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "p",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "p:example:1",
+      "soundId": "p",
+      "symbol": "p",
+      "kind": "word",
+      "text": "pen",
+      "ipa": "pen",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "p:example:2",
+      "soundId": "p",
+      "symbol": "p",
+      "kind": "word",
+      "text": "cap",
+      "ipa": "kæp",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/En-us-cap.ogg/En-us-cap.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/kæp/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=424726",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "b:sound",
+      "soundId": "b",
+      "symbol": "b",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "b",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "b:example:1",
+      "soundId": "b",
+      "symbol": "b",
+      "kind": "word",
+      "text": "ball",
+      "ipa": "bɔːl",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a8/En-us-ball.ogg/En-us-ball.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/bɔːl/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=837155",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "b:example:2",
+      "soundId": "b",
+      "symbol": "b",
+      "kind": "word",
+      "text": "cab",
+      "ipa": "kæb",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/En-us-cab.ogg/En-us-cab.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/kæb/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=1212366",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "t:sound",
+      "soundId": "t",
+      "symbol": "t",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "t",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "t:example:1",
+      "soundId": "t",
+      "symbol": "t",
+      "kind": "word",
+      "text": "tea",
+      "ipa": "tiː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "t:example:2",
+      "soundId": "t",
+      "symbol": "t",
+      "kind": "word",
+      "text": "cat",
+      "ipa": "kæt",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/En-us-cat.ogg/En-us-cat.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/kæt/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=187316",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "d:sound",
+      "soundId": "d",
+      "symbol": "d",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "d",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "d:example:1",
+      "soundId": "d",
+      "symbol": "d",
+      "kind": "word",
+      "text": "day",
+      "ipa": "deɪ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/de/En-day.ogg/En-day.ogg.mp3",
+        "accent": "unknown",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-day.ogg",
+        "author": "Aren Elliott",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "d:example:2",
+      "soundId": "d",
+      "symbol": "d",
+      "kind": "word",
+      "text": "bed",
+      "ipa": "bed",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "k:sound",
+      "soundId": "k",
+      "symbol": "k",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "k",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "k:example:1",
+      "soundId": "k",
+      "symbol": "k",
+      "kind": "word",
+      "text": "key",
+      "ipa": "kiː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/25/En-uk-key.ogg/En-uk-key.ogg.mp3",
+        "accent": "en-GB",
+        "ipa": "/kiː/",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-uk-key.ogg",
+        "author": "Association Shtooka, Judith Franck",
+        "license": "CC BY 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "k:example:2",
+      "soundId": "k",
+      "symbol": "k",
+      "kind": "word",
+      "text": "back",
+      "ipa": "bæk",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ec/En-us-back.ogg/En-us-back.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/bæk/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=709474",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "g:sound",
+      "soundId": "g",
+      "symbol": "ɡ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ɡ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "g:example:1",
+      "soundId": "g",
+      "symbol": "ɡ",
+      "kind": "word",
+      "text": "go",
+      "ipa": "ɡəʊ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/En-go.ogg/En-go.ogg.mp3",
+        "accent": "unknown",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-go.ogg",
+        "author": "Aren Elliott",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "g:example:2",
+      "soundId": "g",
+      "symbol": "ɡ",
+      "kind": "word",
+      "text": "bag",
+      "ipa": "bæɡ",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "ch:sound",
+      "soundId": "ch",
+      "symbol": "tʃ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "tʃ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "ch:example:1",
+      "soundId": "ch",
+      "symbol": "tʃ",
+      "kind": "word",
+      "text": "chair",
+      "ipa": "tʃeə",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "ch:example:2",
+      "soundId": "ch",
+      "symbol": "tʃ",
+      "kind": "word",
+      "text": "watch",
+      "ipa": "wɒtʃ",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "j-affricate:sound",
+      "soundId": "j-affricate",
+      "symbol": "dʒ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "dʒ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "j-affricate:example:1",
+      "soundId": "j-affricate",
+      "symbol": "dʒ",
+      "kind": "word",
+      "text": "jam",
+      "ipa": "dʒæm",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "j-affricate:example:2",
+      "soundId": "j-affricate",
+      "symbol": "dʒ",
+      "kind": "word",
+      "text": "edge",
+      "ipa": "edʒ",
+      "targetOffsets": [
+        1
+      ],
+      "candidate": null
+    },
+    {
+      "id": "f:sound",
+      "soundId": "f",
+      "symbol": "f",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "f",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "f:example:1",
+      "soundId": "f",
+      "symbol": "f",
+      "kind": "word",
+      "text": "fish",
+      "ipa": "fɪʃ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/En-uk-fish.ogg/En-uk-fish.ogg.mp3",
+        "accent": "en-GB",
+        "ipa": "/fɪʃ/",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-uk-fish.ogg",
+        "author": "Association Shtooka, Judith Franck",
+        "license": "CC BY 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "f:example:2",
+      "soundId": "f",
+      "symbol": "f",
+      "kind": "word",
+      "text": "leaf",
+      "ipa": "liːf",
+      "targetOffsets": [
+        3
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d3/En-us-leaf.ogg/En-us-leaf.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/liːf/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=876675",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "v:sound",
+      "soundId": "v",
+      "symbol": "v",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "v",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "v:example:1",
+      "soundId": "v",
+      "symbol": "v",
+      "kind": "word",
+      "text": "van",
+      "ipa": "væn",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "v:example:2",
+      "soundId": "v",
+      "symbol": "v",
+      "kind": "word",
+      "text": "leave",
+      "ipa": "liːv",
+      "targetOffsets": [
+        3
+      ],
+      "candidate": null
+    },
+    {
+      "id": "th:sound",
+      "soundId": "th",
+      "symbol": "θ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "θ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "th:example:1",
+      "soundId": "th",
+      "symbol": "θ",
+      "kind": "word",
+      "text": "thin",
+      "ipa": "θɪn",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "th:example:2",
+      "soundId": "th",
+      "symbol": "θ",
+      "kind": "word",
+      "text": "teeth",
+      "ipa": "tiːθ",
+      "targetOffsets": [
+        3
+      ],
+      "candidate": null
+    },
+    {
+      "id": "dh:sound",
+      "soundId": "dh",
+      "symbol": "ð",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ð",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "dh:example:1",
+      "soundId": "dh",
+      "symbol": "ð",
+      "kind": "word",
+      "text": "this",
+      "ipa": "ðɪs",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "dh:example:2",
+      "soundId": "dh",
+      "symbol": "ð",
+      "kind": "word",
+      "text": "mother",
+      "ipa": "ˈmʌðə",
+      "targetOffsets": [
+        3
+      ],
+      "candidate": null
+    },
+    {
+      "id": "s:sound",
+      "soundId": "s",
+      "symbol": "s",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "s",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "s:example:1",
+      "soundId": "s",
+      "symbol": "s",
+      "kind": "word",
+      "text": "see",
+      "ipa": "siː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a2/En-us-see.ogg/En-us-see.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/siː/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=545616",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "s:example:2",
+      "soundId": "s",
+      "symbol": "s",
+      "kind": "word",
+      "text": "bus",
+      "ipa": "bʌs",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/En-us-bus.ogg/En-us-bus.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/bʌs/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=1762882",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "z:sound",
+      "soundId": "z",
+      "symbol": "z",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "z",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "z:example:1",
+      "soundId": "z",
+      "symbol": "z",
+      "kind": "word",
+      "text": "zoo",
+      "ipa": "zuː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "z:example:2",
+      "soundId": "z",
+      "symbol": "z",
+      "kind": "word",
+      "text": "nose",
+      "ipa": "nəʊz",
+      "targetOffsets": [
+        3
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/En-uk-nose.ogg/En-uk-nose.ogg.mp3",
+        "accent": "en-GB",
+        "ipa": "/nəʊz/",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-uk-nose.ogg",
+        "author": "Association Shtooka, Judith Franck",
+        "license": "CC BY 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "sh:sound",
+      "soundId": "sh",
+      "symbol": "ʃ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ʃ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "sh:example:1",
+      "soundId": "sh",
+      "symbol": "ʃ",
+      "kind": "word",
+      "text": "ship",
+      "ipa": "ʃɪp",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a9/En-us-ship.ogg/En-us-ship.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/ʃɪp/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=720486",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "sh:example:2",
+      "soundId": "sh",
+      "symbol": "ʃ",
+      "kind": "word",
+      "text": "wash",
+      "ipa": "wɒʃ",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "zh:sound",
+      "soundId": "zh",
+      "symbol": "ʒ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ʒ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "zh:example:1",
+      "soundId": "zh",
+      "symbol": "ʒ",
+      "kind": "word",
+      "text": "vision",
+      "ipa": "ˈvɪʒən",
+      "targetOffsets": [
+        3
+      ],
+      "candidate": null
+    },
+    {
+      "id": "zh:example:2",
+      "soundId": "zh",
+      "symbol": "ʒ",
+      "kind": "word",
+      "text": "treasure",
+      "ipa": "ˈtreʒə",
+      "targetOffsets": [
+        4
+      ],
+      "candidate": null
+    },
+    {
+      "id": "m:sound",
+      "soundId": "m",
+      "symbol": "m",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "m",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "m:example:1",
+      "soundId": "m",
+      "symbol": "m",
+      "kind": "word",
+      "text": "moon",
+      "ipa": "muːn",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/75/En-us-moon.ogg/En-us-moon.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/muːn/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=1113593",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "m:example:2",
+      "soundId": "m",
+      "symbol": "m",
+      "kind": "word",
+      "text": "time",
+      "ipa": "taɪm",
+      "targetOffsets": [
+        3
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1b/En-us-time.ogg/En-us-time.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "/taɪm/",
+        "credit": "https://commons.wikimedia.org/w/index.php?curid=1197439",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    },
+    {
+      "id": "n:sound",
+      "soundId": "n",
+      "symbol": "n",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "n",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "n:example:1",
+      "soundId": "n",
+      "symbol": "n",
+      "kind": "word",
+      "text": "no",
+      "ipa": "nəʊ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "n:example:2",
+      "soundId": "n",
+      "symbol": "n",
+      "kind": "word",
+      "text": "pen",
+      "ipa": "pen",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "ng:sound",
+      "soundId": "ng",
+      "symbol": "ŋ",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "ŋ",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "ng:example:1",
+      "soundId": "ng",
+      "symbol": "ŋ",
+      "kind": "word",
+      "text": "sing",
+      "ipa": "sɪŋ",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "ng:example:2",
+      "soundId": "ng",
+      "symbol": "ŋ",
+      "kind": "word",
+      "text": "ring",
+      "ipa": "rɪŋ",
+      "targetOffsets": [
+        2
+      ],
+      "candidate": null
+    },
+    {
+      "id": "h:sound",
+      "soundId": "h",
+      "symbol": "h",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "h",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "h:example:1",
+      "soundId": "h",
+      "symbol": "h",
+      "kind": "word",
+      "text": "hat",
+      "ipa": "hæt",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "h:example:2",
+      "soundId": "h",
+      "symbol": "h",
+      "kind": "word",
+      "text": "house",
+      "ipa": "haʊs",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "l:sound",
+      "soundId": "l",
+      "symbol": "l",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "l",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "l:example:1",
+      "soundId": "l",
+      "symbol": "l",
+      "kind": "word",
+      "text": "light",
+      "ipa": "laɪt",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "l:example:2",
+      "soundId": "l",
+      "symbol": "l",
+      "kind": "word",
+      "text": "feel",
+      "ipa": "fiːl",
+      "targetOffsets": [
+        3
+      ],
+      "candidate": null
+    },
+    {
+      "id": "r:sound",
+      "soundId": "r",
+      "symbol": "r",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "r",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "r:example:1",
+      "soundId": "r",
+      "symbol": "r",
+      "kind": "word",
+      "text": "right",
+      "ipa": "raɪt",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "r:example:2",
+      "soundId": "r",
+      "symbol": "r",
+      "kind": "word",
+      "text": "rain",
+      "ipa": "reɪn",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "w:sound",
+      "soundId": "w",
+      "symbol": "w",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "w",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "w:example:1",
+      "soundId": "w",
+      "symbol": "w",
+      "kind": "word",
+      "text": "win",
+      "ipa": "wɪn",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "w:example:2",
+      "soundId": "w",
+      "symbol": "w",
+      "kind": "word",
+      "text": "wet",
+      "ipa": "wet",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "y:sound",
+      "soundId": "y",
+      "symbol": "j",
+      "kind": "isolated",
+      "text": null,
+      "ipa": "j",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "y:example:1",
+      "soundId": "y",
+      "symbol": "j",
+      "kind": "word",
+      "text": "yes",
+      "ipa": "jes",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": null
+    },
+    {
+      "id": "y:example:2",
+      "soundId": "y",
+      "symbol": "j",
+      "kind": "word",
+      "text": "you",
+      "ipa": "juː",
+      "targetOffsets": [
+        0
+      ],
+      "candidate": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/En-us-you.ogg/En-us-you.ogg.mp3",
+        "accent": "en-US",
+        "ipa": "",
+        "credit": "https://commons.wikimedia.org/wiki/File:En-us-you.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "type": "human",
+        "evidence": "legacy-metadata; pronunciation not reviewed for V2",
+        "rightsVerified": false,
+        "contentVerified": false,
+        "localFile": null,
+        "sha256": null,
+        "status": "NEEDS_REVIEW"
+      }
+    }
+  ]
+}

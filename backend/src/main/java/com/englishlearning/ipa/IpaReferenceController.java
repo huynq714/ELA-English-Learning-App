@@ -16,6 +16,8 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
+import java.net.ConnectException;
 import java.time.Duration;
 import java.util.Base64;
 import java.util.Map;
@@ -35,7 +37,7 @@ public class IpaReferenceController {
         this.engineUri = engineUri;
     }
 
-    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE, params = "!mode")
     public Map<String, Object> assess(@AuthenticationPrincipal Jwt jwt,
             @RequestPart("audio") MultipartFile audio,
             @RequestPart("targetText") @NotBlank @Pattern(regexp = "[A-Za-z][A-Za-z '-]{0,39}") String targetText) {
@@ -50,10 +52,21 @@ public class IpaReferenceController {
             var request = HttpRequest.newBuilder(engineUri).timeout(Duration.ofSeconds(110))
                     .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofByteArray(payload)).build();
             var response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
-            if (response.statusCode() != 200) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "IPA reference service unavailable");
+            if (response.statusCode() != 200) {
+                String code = response.statusCode() == 504 ? "IPA_ENGINE_TIMEOUT" : "IPA_ENGINE_UNAVAILABLE";
+                try {
+                    var upstream = mapper.readValue(response.body(), Map.class);
+                    var upstreamCode = upstream.get("code");
+                    if ("IPA_ENGINE_BUSY".equals(upstreamCode) || "IPA_DECODER_UNAVAILABLE".equals(upstreamCode)) code = upstreamCode.toString();
+                } catch (Exception ignored) { /* Keep the safe status-based code. */ }
+                throw new ResponseStatusException(response.statusCode() == 504 ? HttpStatus.GATEWAY_TIMEOUT : HttpStatus.SERVICE_UNAVAILABLE, code);
+            }
             @SuppressWarnings("unchecked") Map<String, Object> result = mapper.readValue(response.body(), Map.class);
             return result;
         } catch (ResponseStatusException e) { throw e; }
-        catch (Exception e) { throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "IPA reference assessment failed"); }
+        catch (HttpTimeoutException e) { throw new ResponseStatusException(HttpStatus.GATEWAY_TIMEOUT, "IPA_ENGINE_TIMEOUT"); }
+        catch (ConnectException e) { throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "IPA_ENGINE_OFFLINE"); }
+        catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "IPA_ENGINE_UNAVAILABLE"); }
+        catch (Exception e) { throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "IPA_ENGINE_UNAVAILABLE"); }
     }
 }
