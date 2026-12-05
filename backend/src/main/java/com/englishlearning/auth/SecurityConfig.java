@@ -72,6 +72,7 @@ public class SecurityConfig {
                                 "/api/v1/auth/reset-password").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/ipa/reference").authenticated()
+                        .requestMatchers("/api/v1/conversation/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/decks", "/api/v1/decks/{id}",
                                 "/api/v1/decks/{id}/words").authenticated()
                         .requestMatchers("/api/v1/users/me", "/api/v1/users/me/profile", "/api/v1/users/me/password").authenticated()
