@@ -1,18 +1,17 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { AppHeader, AppText, Asset, PrimaryButton, Screen } from '@/components/ui';
-import { ratings, type Rating } from '@/features/review/models';
+import { AppHeader, AppText, PrimaryButton, Screen } from '@/components/ui';
+import { type Rating } from '@/features/review/models';
+import { LearningRatings } from '@/components/learning-ratings';
+import { LearningScene } from '@/components/learning-scene';
 import { useReviewSession } from '@/features/review/use-review-session';
 import { StudyFlashcard } from '@/features/vocabulary/components/study-flashcard';
 import { useFlashcardAudio } from '@/features/vocabulary/hooks/use-flashcard-audio';
 import type { Word } from '@/features/vocabulary/models/word';
-import { figmaAssets } from '@/theme/figma-assets';
-import { colors } from '@/theme/tokens';
+import { colors, spacing, radii } from '@/theme/tokens';
 
-const ratingLabels: Record<Rating, string> = { AGAIN: 'Again', HARD: 'Hard', GOOD: 'Good', EASY: 'Easy' };
-const ratingColors: Record<Rating, string> = { AGAIN: colors.error, HARD: '#8B4C09', GOOD: colors.primary, EASY: '#166653' };
 
 function ReviewCard({ word, disabled, onRate }: { word: Word; disabled: boolean; onRate: (rating: Rating) => void }) {
   const audio = useFlashcardAudio(word.id);
@@ -20,13 +19,9 @@ function ReviewCard({ word, disabled, onRate }: { word: Word; disabled: boolean;
   return <>
     <StudyFlashcard word={word} audio={audio} onReveal={setRevealed} />
     <View style={styles.ratings}>
-      {ratings.map(rating => <Pressable key={rating} accessibilityRole="button"
-        accessibilityLabel={ratingLabels[rating]} accessibilityState={{ disabled: disabled || !revealed }}
-        disabled={disabled || !revealed} onPress={() => onRate(rating)}
-        style={({ pressed }) => [styles.rating, { borderColor: ratingColors[rating] },
-          (pressed || disabled || !revealed) && styles.dimmed]} testID={`review-rating-${rating}`}>
-        <AppText size={14} weight="bold" color={ratingColors[rating]}>{ratingLabels[rating]}</AppText>
-      </Pressable>)}
+      <AppText variant="caption" color={colors.muted}>{revealed ? 'Bạn nhớ từ này ở mức nào?' : 'Lật thẻ để đánh giá mức độ ghi nhớ'}</AppText>
+      <LearningRatings disabled={disabled || !revealed} testIDPrefix="review-rating"
+        onRate={label => onRate(label.toUpperCase() as Rating)} />
     </View>
   </>;
 }
@@ -44,9 +39,7 @@ export default function ReviewSessionScreen({ sessionId }: { sessionId: string }
 
   return <Screen testID="screen-review-session" contentStyle={styles.content}
     header={<AppHeader title={session?.type === 'CRAM' ? 'Ôn tập tự nguyện' : 'Phiên ôn tập'}
-      trailing={<Pressable accessibilityRole="button" accessibilityLabel="Về Ôn tập hôm nay" onPress={back} style={styles.back}>
-        <Asset source={figmaAssets.home.chevronRight} width={16} style={styles.backIcon} />
-      </Pressable>} />}>
+      onBack={back} backLabel="Về Ôn tập hôm nay" />}>
     {loading && <ActivityIndicator color={colors.primary} accessibilityLabel="Đang đồng bộ phiên ôn" />}
     {error && <AppText accessibilityRole="alert" color={colors.error}>{error}</AppText>}
     {pending && <PrimaryButton title="Gửi lại đánh giá" testID="review-retry-rating" disabled={loading} onPress={retryRating} />}
@@ -60,6 +53,7 @@ export default function ReviewSessionScreen({ sessionId }: { sessionId: string }
         </View>
       </View>
       {session.status === 'COMPLETED' && <View style={styles.summary} testID="review-complete">
+        <LearningScene scene="review" width={144} height={112} />
         <AppText size={24} weight="bold" accessibilityRole="header">Đã hoàn thành phiên ôn</AppText>
         <AppText color={colors.muted}>Bạn đã ôn xong {session.completedCount} từ.</AppText>
         {!pending && <PrimaryButton title="Về Ôn tập hôm nay" onPress={back} />}
@@ -67,7 +61,7 @@ export default function ReviewSessionScreen({ sessionId }: { sessionId: string }
       {session.status === 'ABANDONED' && <PrimaryButton title="Về Ôn tập hôm nay" onPress={back} />}
       {session.status === 'IN_PROGRESS' && (session.waiting
         ? <View style={styles.summary} testID="review-waiting">
-          <AppText size={21} weight="bold">Đang chờ lượt ôn tiếp theo</AppText>
+          <AppText size={20} weight="bold">Đang chờ lượt ôn tiếp theo</AppText>
           {waitingAt && <AppText color={colors.muted}>Có thể tiếp tục lúc {waitingAt}.</AppText>}
           {!error && <PrimaryButton title="Kiểm tra lại" disabled={loading} onPress={reload} />}
         </View>
@@ -79,15 +73,15 @@ export default function ReviewSessionScreen({ sessionId }: { sessionId: string }
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 22, paddingVertical: 18, gap: 16 },
+  content: { paddingHorizontal: spacing.screen, paddingTop: spacing.md, paddingBottom: spacing.xl, gap: spacing.xl },
   back: { width: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   backIcon: { transform: [{ rotate: '180deg' }] },
-  progress: { gap: 8 },
-  track: { height: 8, borderRadius: 4, backgroundColor: colors.screenBorder, overflow: 'hidden' },
-  fill: { height: 8, backgroundColor: colors.primary },
-  summary: { gap: 12, paddingVertical: 14 },
-  ratings: { flexDirection: 'row', gap: 8, paddingBottom: 12 },
+  progress: { gap: spacing.sm },
+  track: { height: 4, borderRadius: radii.xs, backgroundColor: colors.border, overflow: 'hidden' },
+  fill: { height: 4, backgroundColor: colors.primary },
+  summary: { gap: spacing.md, paddingVertical: spacing.lg },
+  ratings: { gap: spacing.md, paddingBottom: spacing.md },
   rating: { flex: 1, minHeight: 48, justifyContent: 'center', alignItems: 'center', borderWidth: 1,
-    borderRadius: 8, backgroundColor: colors.surface },
-  dimmed: { opacity: 0.5 },
+    borderRadius: radii.sm, backgroundColor: colors.surface },
+  dimmed: { backgroundColor: colors.disabledSurface, borderColor: colors.border },
 });

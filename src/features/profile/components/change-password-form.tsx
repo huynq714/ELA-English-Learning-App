@@ -1,10 +1,10 @@
-import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, AppTextInput } from '@/components/ui';
 import { type useChangePassword } from '@/features/profile/view-model/use-change-password';
-import { colors } from '@/theme/tokens';
+import { colors, spacing } from '@/theme/tokens';
+import { Icon } from '@/components/icon';
 
 export function ChangePasswordForm({ form }: { form: ReturnType<typeof useChangePassword> }) {
   const fields = [
@@ -15,7 +15,7 @@ export function ChangePasswordForm({ form }: { form: ReturnType<typeof useChange
   return <View style={styles.form}>
     {fields.map(field => <PasswordField key={field.title} label={field.title} value={field.value}
       onChangeText={field.set} contentType={field.contentType} disabled={form.pending} />)}
-    <AppText size={13} color={colors.textSecondary}>Mật khẩu mới cần ít nhất 8 ký tự, có chữ và số.</AppText>
+    <AppText size={14} color={colors.textSupporting}>Mật khẩu mới cần ít nhất 8 ký tự, có chữ và số.</AppText>
     {form.error && <AppText accessibilityRole="alert" color={colors.error}>{form.error}</AppText>}
   </View>;
 }
@@ -41,17 +41,14 @@ function PasswordField({ label, value, onChangeText, contentType, disabled }: {
         accessibilityLabel={`${effectiveVisibility ? 'Ẩn' : 'Hiện'} ${label.toLowerCase()}`}
         accessibilityState={{ disabled: disabled || !value }} disabled={disabled || !value}
         onPress={() => setVisible(shown => !shown)} style={styles.visibilityButton}>
-        <SymbolView name={effectiveVisibility
-          ? { ios: 'eye', android: 'visibility', web: 'visibility' }
-          : { ios: 'eye.slash', android: 'visibility_off', web: 'visibility_off' }}
-          tintColor={value ? colors.primary : colors.textSecondary} size={22} />
+        <Icon name={effectiveVisibility ? 'eye' : 'eyeOff'} color={value ? colors.primary : colors.textSupporting} size={24} />
       </Pressable>} />
   </View>;
 }
 
 const styles = StyleSheet.create({
-  form: { gap: 18 },
-  field: { gap: 8 },
-  input: { paddingVertical: 4, paddingRight: 7 },
-  visibilityButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  form: { gap: spacing.xl },
+  field: { gap: spacing.sm },
+  input: { paddingVertical: spacing.xs, paddingRight: spacing.sm },
+  visibilityButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
 });

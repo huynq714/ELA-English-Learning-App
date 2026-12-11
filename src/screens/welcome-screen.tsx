@@ -1,30 +1,34 @@
 import { router } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { AppText, Asset, PrimaryButton, Screen } from '@/components/ui';
-import { figmaAssets } from '@/theme/figma-assets';
-import { colors } from '@/theme/tokens';
+import { AppText, PrimaryButton, Screen } from '@/components/ui';
+import { Entrance } from '@/components/entrance';
+import { WelcomeComposition } from '@/components/welcome-composition';
+import { colors, layout, spacing, typography } from '@/theme/tokens';
 
 export default function WelcomeScreen() {
-  const { width } = useWindowDimensions();
-  const illustrationWidth = Math.min(305, width - 48);
-  return <Screen testID="screen-welcome" contentStyle={styles.content}>
-    <Asset source={figmaAssets.welcome.learningIllustration} width={illustrationWidth}
-      height={illustrationWidth * 320 / 305} label="Minh họa người học đang đọc sách" />
+  const { width, height, fontScale } = useWindowDimensions();
+  const illustrationWidth = Math.min(264, width - spacing.screen * 2, height * 0.31);
+  const balancedTitle = (Math.min(width, layout.maxWidth) - spacing.screen * 2) / fontScale < typography.display.fontSize * 9.4;
+  return <Screen testID="screen-welcome" contentStyle={styles.content} footer={<View style={styles.footer}>
+    <PrimaryButton title="Bắt đầu" icon="arrowRight" testID="welcome-start" onPress={() => router.push('/login')} />
+  </View>}>
+    <Entrance style={styles.illustration}><WelcomeComposition size={illustrationWidth} /></Entrance>
     <View style={styles.introduction}>
-      <AppText accessibilityRole="header" size={31} weight="extrabold" style={styles.center}>English Learning App</AppText>
-      <AppText size={16} color={colors.muted} style={[styles.center, { lineHeight: 25.6 }]}>
+      <AppText variant="sectionLabel" color={colors.primary}>Từ vựng · Phát âm · Giao tiếp</AppText>
+      <AppText accessibilityRole="header" variant="display" style={styles.center}>English{balancedTitle ? '\n' : ' '}Learning App</AppText>
+      <AppText variant="bodyLarge" color={colors.textSupporting} style={styles.center}>
         Học từ vựng, luyện phát âm và giao tiếp với AI mỗi ngày.
       </AppText>
     </View>
-    <Asset source={figmaAssets.welcome.pagination} width={40} height={8} label="Trang giới thiệu 1 trên 3" />
-    <PrimaryButton title="Bắt đầu" testID="welcome-start" onPress={() => router.push('/login')} />
   </Screen>;
 }
 
 const styles = StyleSheet.create({
-  content: { minHeight: 650, paddingTop: 46, paddingBottom: 25, paddingHorizontal: 24,
-    alignItems: 'center', justifyContent: 'space-between', gap: 24 },
-  introduction: { width: '100%', alignItems: 'center', gap: 17 },
-  center: { textAlign: 'center' },
+  content: { paddingVertical: spacing.xl, paddingHorizontal: spacing.screen,
+    alignItems: 'stretch', justifyContent: 'center', gap: spacing.xl },
+  footer: { paddingHorizontal: spacing.screen, paddingVertical: spacing.lg },
+  illustration: { alignSelf: 'center' },
+  introduction: { width: '100%', alignItems: 'flex-start', gap: spacing.lg },
+  center: { textAlign: 'left' },
 });

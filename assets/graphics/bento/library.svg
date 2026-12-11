@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 145" fill="none">
+  <path d="M12 119h216" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/>
+  <g transform="rotate(-8 57 74)"><rect x="27" y="34" width="61" height="82" rx="7" fill="white" stroke="#3730A3" stroke-width="2"/><path d="m40 48 16-5 18 6v47l-18-6-16 5V48Z" fill="#E8E7FF" stroke="#4F46E5" stroke-width="2"/><path d="M56 44v46m2-29 9 3" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/></g>
+  <rect x="88" y="22" width="67" height="96" rx="7" fill="#4F46E5"/><path d="M99 39h22m-22 7h15" stroke="#E8E7FF" stroke-width="2" stroke-linecap="round"/>
+  <path d="M102 63c7-3 12-2 19 2 7-4 12-5 19-2v34c-7-3-12-2-19 2-7-4-12-5-19-2V63Z" fill="white" stroke="#E8E7FF" stroke-width="1.5"/><path d="M121 66v32" stroke="#4F46E5" stroke-width="2"/>
+  <g transform="rotate(9 184 85)"><rect x="157" y="45" width="57" height="72" rx="7" fill="#E8E7FF" stroke="#3730A3" stroke-width="2"/><path d="M170 66h30v25h-30z" fill="white" stroke="#4F46E5" stroke-width="2"/><path d="m168 65 4-10h26l4 10m-21 11v15" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/></g>
+</svg>

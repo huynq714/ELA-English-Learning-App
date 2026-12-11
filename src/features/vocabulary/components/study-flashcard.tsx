@@ -1,26 +1,30 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Animated, Easing, Platform, Pressable, StyleSheet, View } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
+import { ActivityIndicator, Animated, Easing, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
-import { AppText, Asset } from '@/components/ui';
-import { figmaAssets } from '@/theme/figma-assets';
-import { colors } from '@/theme/tokens';
+import { AppText } from '@/components/ui';
+import { Icon } from '@/components/icon';
+import { colors, elevation, motion, spacing, radii } from '@/theme/tokens';
 import type { useFlashcardAudio } from '../hooks/use-flashcard-audio';
 import { verifiedVietnamese, type Word } from '../models/word';
 import { dictionaryRecording } from '../models/word-provenance';
 
-export function StudyFlashcard({ word, audio, bookmark, onReveal }: {
+export function StudyFlashcard({ word, audio, bookmark, onReveal, appearance = 'bento' }: {
   word: Word; audio: ReturnType<typeof useFlashcardAudio>; bookmark?: ReactNode; onReveal?: (revealed: boolean) => void;
+  appearance?: 'standard' | 'bento';
 }) {
   const [revealed, setRevealed] = useState(false);
   const [turning, setTurning] = useState(false);
   const turnInProgress = useRef(false);
   const [angle] = useState(() => new Animated.Value(0));
   const reduceMotion = useReducedMotion();
+  const { height, fontScale } = useWindowDimensions();
   const meaningVi = verifiedVietnamese(word);
   const meaning = meaningVi ?? word.definitionEn ?? 'Thẻ này chưa có định nghĩa.';
   const example = word.exampleEn;
   const recording = dictionaryRecording(word);
+  const wordPlaying = audio.playback?.phase === 'playing' && audio.playback.target === 'word';
+  const examplePlaying = audio.playback?.phase === 'playing' && audio.playback.target === 'example';
 
   useEffect(() => () => angle.stopAnimation(), [angle]);
 
@@ -33,7 +37,7 @@ export function StudyFlashcard({ word, audio, bookmark, onReveal }: {
     }
 
     const animateTo = (toValue: number) => Animated.timing(angle, {
-      toValue, duration: 140, easing: Easing.inOut(Easing.quad), useNativeDriver: Platform.OS !== 'web',
+      toValue, duration: motion.feedback / 2, easing: Easing.inOut(Easing.quad), useNativeDriver: Platform.OS !== 'web',
     });
     turnInProgress.current = true;
     setTurning(true);
@@ -50,50 +54,58 @@ export function StudyFlashcard({ word, audio, bookmark, onReveal }: {
     });
   };
 
-  return <View style={[styles.layout, !example && styles.withoutExample]} testID="flashcard-content">
+  return <View style={[styles.layout, appearance === 'bento' && styles.bentoLayout, !example && styles.withoutExample]} testID="flashcard-content">
+    <CardStack enabled={appearance === 'bento'}>
     <Animated.View style={[
       styles.surface,
       revealed && styles.backSurface,
+      appearance === 'bento' && styles.bentoSurface,
       { transform: [{ perspective: 1000 }, { rotateY: angle.interpolate({
         inputRange: [-90, 90], outputRange: ['-90deg', '90deg'],
       }) }] },
     ]} testID="flashcard-surface">
-      {bookmark && <View style={styles.bookmark}>{bookmark}</View>}
+      <View style={styles.cardToolbar}>
+        <AppText variant="sectionLabel" color={colors.primary}>{revealed ? 'Hiểu nghĩa' : 'Flashcard'}</AppText>
+        <View style={styles.toolbarActions}>{bookmark}
+          <AudioButton label={wordPlaying ? 'Dừng phát âm từ' : 'Nghe phát âm từ'} detail={recording ? recording.accent ?? 'Từ điển' : 'Giọng máy'}
+            playing={wordPlaying}
+            loading={audio.playback?.phase === 'loading' && audio.playback.target === 'word'}
+            onPress={() => wordPlaying ? audio.stopPlayback() : void audio.play('word', recording ?? { text: word.headword })} />
+        </View>
+      </View>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: revealed, disabled: turning }}
         accessibilityLabel={revealed ? `${word.headword}. ${meaning}` : word.headword}
         accessibilityHint={revealed ? 'Chạm để xem mặt trước' : 'Chạm để xem nghĩa'}
-        disabled={turning} onPress={flip} style={styles.face} testID="flashcard-flip">
+        disabled={turning} onPress={flip} style={[styles.face, appearance === 'bento' && styles.bentoFace,
+          appearance === 'bento' && { minHeight: height / fontScale < 700 ? 208 : 232 }]} testID="flashcard-flip">
         {revealed ? <>
-          <AppText size={14} weight="semibold" color={colors.primaryDark}>
+          <AppText variant="caption" color={colors.muted}>
             {meaningVi ? 'Nghĩa tiếng Việt' : 'Định nghĩa'}
           </AppText>
-          <AppText size={27} weight="bold" style={styles.center} testID="flashcard-meaning">
+          <AppText size={meaning.length > 45 ? 24 : 30} weight="semibold" color={colors.ink} style={styles.center} testID="flashcard-meaning">
             {meaning}
           </AppText>
         </> : <>
-          <AppText size={44} weight="extrabold" style={styles.center} testID="flashcard-headword">{word.headword}</AppText>
-          {word.ipa && <AppText size={21} color={colors.muted} style={styles.center}>{word.ipa}</AppText>}
+          <AppText variant={word.headword.length > 16 ? 'flashcardWordLong' : 'flashcardWord'} color={colors.ink} style={styles.center} testID="flashcard-headword">{word.headword}</AppText>
+          {word.ipa && <AppText size={28} color={colors.primaryStrong} style={[styles.center, { fontFamily: undefined }]}>{word.ipa}</AppText>}
         </>}
-        <AppText size={13} color={colors.textSecondary} style={styles.hint}>
+        <View style={styles.hint}><Icon name="repeat" size={16} color={colors.muted} /><AppText variant="caption" color={colors.muted}>
           {revealed ? 'Chạm để xem mặt trước' : 'Chạm để lật thẻ'}
-        </AppText>
+        </AppText></View>
       </Pressable>
-      <View style={styles.wordAudio}>
-        <AudioButton label="Nghe phát âm từ" detail={recording ? recording.accent ?? 'Từ điển' : 'Giọng máy'}
-          loading={audio.playback?.phase === 'loading' && audio.playback.target === 'word'}
-          onPress={() => void audio.play('word', recording ?? { text: word.headword })} />
-      </View>
     </Animated.View>
-    {example && <View style={styles.example}>
+    </CardStack>
+    {example && <View style={[styles.example, appearance === 'bento' && styles.bentoExample]}>
+      <AppText variant="sectionLabel" color={colors.muted}>Trong ngữ cảnh</AppText>
       <View style={styles.exampleRow}>
-        <AppText size={19} style={styles.exampleText}>{example}</AppText>
-        <AudioButton label="Nghe câu ví dụ" detail="Giọng máy"
+        <AppText variant="studyExample" style={styles.exampleText}>{example}</AppText>
+        <AudioButton label={examplePlaying ? 'Dừng câu ví dụ' : 'Nghe câu ví dụ'} detail="Giọng máy" playing={examplePlaying}
           loading={audio.playback?.phase === 'loading' && audio.playback.target === 'example'}
-          onPress={() => void audio.play('example', { text: example })} />
+          onPress={() => examplePlaying ? audio.stopPlayback() : void audio.play('example', { text: example })} />
       </View>
-      {revealed && word.exampleVi && <AppText color={colors.textSecondary}>{word.exampleVi}</AppText>}
+      {revealed && word.exampleVi && <AppText color={colors.textSupporting}>{word.exampleVi}</AppText>}
     </View>}
-    {audio.playback?.phase === 'error' && <AppText accessibilityRole="alert" color={colors.textSecondary}>
+    {audio.playback?.phase === 'error' && <AppText accessibilityRole="alert" color={colors.textSupporting}>
       {audio.playback.target === 'word' && recording
         ? 'Chưa phát được bản ghi từ điển. Kiểm tra mạng rồi thử lại.'
         : 'Chưa phát được âm thanh. Hãy thử lại.'}
@@ -101,33 +113,54 @@ export function StudyFlashcard({ word, audio, bookmark, onReveal }: {
   </View>;
 }
 
-function AudioButton({ label, detail, loading, onPress }: {
-  label: string; detail: string; loading: boolean; onPress: () => void;
+function CardStack({ enabled, children }: { enabled: boolean; children: ReactNode }) {
+  if (!enabled) return <>{children}</>;
+  return <View style={styles.stack}>
+    <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.backPage} />
+    <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.middlePage} />
+    {children}
+  </View>;
+}
+
+function AudioButton({ label, detail, loading, playing, onPress }: {
+  label: string; detail: string; loading: boolean; playing: boolean; onPress: () => void;
 }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={detail}
-    accessibilityState={{ busy: loading }} onPress={onPress}
-    style={({ pressed }) => [styles.audio, pressed && styles.pressed]}>
-    {loading ? <ActivityIndicator color={colors.primary} /> : <Asset source={figmaAssets.flashcard.volume2} width={23} />}
+    accessibilityState={{ busy: loading, selected: playing }} onPress={onPress}
+    style={({ pressed }) => [styles.audio, playing && styles.audioPlaying, pressed && styles.pressed]}>
+    {loading ? <ActivityIndicator color={colors.primary} /> : <Icon name={playing ? 'stop' : 'volume'} size={24}
+      color={playing ? colors.onPrimary : colors.primary} />}
   </Pressable>;
 }
 
 const styles = StyleSheet.create({
-  layout: { flexGrow: 1, justifyContent: 'space-evenly', gap: 30, paddingVertical: 18 },
-  withoutExample: { justifyContent: 'center' },
+  layout: { flex: 1, gap: spacing['2xl'], paddingVertical: spacing.md },
+  bentoLayout: { gap: spacing.xl },
+  stack: { paddingHorizontal: spacing.xs, paddingVertical: spacing.sm },
+  backPage: { position: 'absolute', top: spacing.sm, bottom: spacing.xs, left: spacing.md, right: spacing.sm,
+    borderRadius: radii['2xl'], borderWidth: 1, borderColor: colors.accentSurface, backgroundColor: colors.accentSurface, transform: [{ rotate: '1.25deg' }] },
+  middlePage: { position: 'absolute', top: spacing.xs, bottom: spacing.sm, left: spacing.sm, right: spacing.md,
+    borderRadius: radii['2xl'], borderWidth: 1, borderColor: colors.primarySurface, backgroundColor: colors.primarySurface, transform: [{ rotate: '-0.75deg' }] },
+  bentoSurface: { ...elevation.study, flexGrow: 0, backgroundColor: colors.surface, borderColor: colors.border },
+  bentoFace: { flexGrow: 0, minHeight: 248, paddingHorizontal: spacing.lg },
+  bentoExample: { padding: spacing.md, borderLeftWidth: 2, borderColor: colors.accentStrong, gap: spacing.md },
+  withoutExample: { justifyContent: 'flex-start' },
   surface: {
-    borderWidth: 2, borderColor: colors.border, borderRadius: 24, backgroundColor: colors.surface,
-    boxShadow: '0 7px 18px rgba(24, 33, 62, 0.10)', backfaceVisibility: 'hidden',
+    ...elevation.raised,
+    flexGrow: 1, borderRadius: radii['2xl'], backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.primarySurface,
+    backfaceVisibility: 'hidden',
   },
-  backSurface: { borderColor: colors.primary, backgroundColor: colors.lavender },
-  face: { minHeight: 238, paddingTop: 42, paddingHorizontal: 20, paddingBottom: 22,
-    gap: 12, justifyContent: 'center', alignItems: 'center' },
-  center: { textAlign: 'center' },
-  hint: { marginTop: 12, textAlign: 'center' },
-  bookmark: { position: 'absolute', top: 8, left: 10, zIndex: 2 },
-  wordAudio: { position: 'absolute', top: 8, right: 10, zIndex: 2 },
-  audio: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.lavender },
+  backSurface: { backgroundColor: colors.primarySurface },
+  cardToolbar: { paddingTop: spacing.md, paddingHorizontal: spacing.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+  toolbarActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  face: { flexGrow: 1, minHeight: 208, paddingTop: spacing.xl, paddingHorizontal: spacing.xl, paddingBottom: spacing['2xl'],
+    gap: spacing.md, justifyContent: 'center', alignItems: 'center' },
+  center: { textAlign: 'center', maxWidth: '100%' },
+  hint: { marginTop: spacing.xl, flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
+  audio: { width: 48, height: 48, borderRadius: radii.full, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySurface },
+  audioPlaying: { backgroundColor: colors.primary },
   pressed: { opacity: 0.72 },
-  example: { gap: 10, paddingHorizontal: 10 },
-  exampleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  exampleText: { lineHeight: 28, flex: 1 },
+  example: { gap: spacing.md, paddingHorizontal: spacing.xs },
+  exampleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  exampleText: { flex: 1 },
 });

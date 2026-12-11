@@ -1,22 +1,25 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { type PropsWithChildren, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { AppText, Asset, PrimaryButton, Screen } from '@/components/ui';
+import { AppText, AppTextInput, PrimaryButton, Screen, SectionHeading } from '@/components/ui';
 import { useSession } from '@/features/auth/view-model/session-context';
 import { ProfileHeader } from '@/features/profile/components/profile-header';
 import { SuccessDialog } from '@/features/profile/components/success-dialog';
 import { levelLabels, levels } from '@/features/profile/models/english-level';
 import { useProfileViewModel } from '@/features/profile/view-model/use-profile-view-model';
-import { figmaAssets } from '@/theme/figma-assets';
-import { colors, fonts } from '@/theme/tokens';
+import { colors, fonts, spacing, radii } from '@/theme/tokens';
+import { Icon } from '@/components/icon';
+import { BottomNavigation } from '@/components/bottom-navigation';
+import { PressSurface } from '@/components/press-surface';
 
 export default function ProfileScreen() {
   const { state } = useSession();
   const profile = useProfileViewModel();
   const [editingLevel, setEditingLevel] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
+  const { width, fontScale } = useWindowDimensions();
   if (state.status !== 'signed-in') return null;
   const disabled = !!profile.busy;
 
@@ -26,7 +29,8 @@ export default function ProfileScreen() {
     if (await profile.save()) setShowSaved(true);
   };
 
-  return <Screen testID="screen-profile" keyboard header={<ProfileHeader title="Chỉnh sửa hồ sơ" disabled={disabled} />}
+  return <Screen testID="screen-profile" keyboard header={<ProfileHeader title="Hồ sơ của bạn" disabled={disabled} />}
+    footer={<BottomNavigation active="profile" />}
     contentStyle={styles.content}>
     {profile.loading && <AppText color={colors.muted}>Đang tải hồ sơ…</AppText>}
     {profile.loadError && <>
@@ -34,23 +38,26 @@ export default function ProfileScreen() {
       <PrimaryButton title="Thử lại" onPress={profile.retry} />
     </>}
     {!profile.loading && !profile.loadError && <>
-      <Pressable accessibilityRole="button" accessibilityLabel="Thay đổi ảnh đại diện" disabled={disabled}
+      <View style={[styles.identity, width / fontScale < 280 && styles.identityStacked]}><Pressable accessibilityRole="button" accessibilityLabel="Thay đổi ảnh đại diện" disabled={disabled}
         onPress={() => void profile.selectAvatar()} style={styles.avatarAction} testID="profile-avatar">
         <View style={styles.avatar}>
-          <Asset source={figmaAssets.home.userRound} width={40} style={{ tintColor: colors.primary }} />
+          <Icon name="user" size={32} color={colors.primary} />
           {profile.avatar && <Image source={profile.avatar} contentFit="cover" cachePolicy="none" style={styles.photo} />}
         </View>
-        <AppText weight="semibold" color={colors.primary}>{profile.busy === 'avatar' ? 'Đang mở ảnh…' : 'Thay đổi ảnh'}</AppText>
+        <AppText variant="caption" color={colors.primary}>{profile.busy === 'avatar' ? 'Đang mở ảnh…' : 'Thay đổi ảnh'}</AppText>
       </Pressable>
+      <View style={styles.identityCopy}><AppText variant="sectionLabel" color={colors.primary}>Tài khoản ELA</AppText>
+        <AppText variant="heading2">{state.user.displayName}</AppText><AppText variant="bodySmall" color={colors.muted}>Hồ sơ học tập của bạn</AppText></View></View>
 
+      <SectionHeading title="Thông tin cá nhân" />
       <Field label="Tên hiển thị">
-        <TextInput accessibilityLabel="Tên hiển thị" maxLength={100} editable={!disabled}
-          value={profile.displayName} onChangeText={profile.setDisplayName} style={[styles.field, styles.input]} />
+        <AppTextInput accessibilityLabel="Tên hiển thị" maxLength={100} editable={!disabled}
+          value={profile.displayName} onChangeText={profile.setDisplayName} inputStyle={styles.input} />
       </Field>
       <Field label="Email tài khoản">
-        <View style={styles.field}>
-          <Asset source={figmaAssets.login.mail} width={20} />
-          <AppText color={colors.textSecondary} style={styles.fieldText}>{state.user.email}</AppText>
+        <View style={styles.readOnly}>
+          <Icon name="lock" size={18} color={colors.muted} />
+          <AppText color={colors.textSupporting} style={styles.fieldText}>{state.user.email}</AppText>
         </View>
       </Field>
       <Field label="Trình độ tiếng Anh">
@@ -65,18 +72,19 @@ export default function ProfileScreen() {
           </Pressable>)}
         </View>}
       </Field>
-      <AppText size={13} color={colors.textSecondary}>Cập nhật thông tin để việc học phù hợp hơn với bạn.</AppText>
+      <AppText size={14} color={colors.textSupporting}>Cập nhật thông tin để việc học phù hợp hơn với bạn.</AppText>
+      <PrimaryButton title={profile.busy === 'save' ? 'Đang lưu…' : 'Lưu thay đổi'} testID="profile-save"
+        disabled={disabled} loading={profile.busy === 'save'} onPress={() => void saveProfile()} />
+      <View style={styles.accountSection}><SectionHeading title="Tài khoản" /></View>
       <SelectRow label="Đổi mật khẩu" value="Đổi mật khẩu" disabled={disabled} onPress={() => {
         Keyboard.dismiss();
         setEditingLevel(false);
         router.push('/change-password');
       }} />
-      <PrimaryButton title={profile.busy === 'save' ? 'Đang lưu…' : 'Lưu thay đổi'} testID="profile-save"
-        disabled={disabled} onPress={() => void saveProfile()} />
     </>}
     {profile.actionError && <AppText accessibilityRole="alert" color={colors.error}>{profile.actionError}</AppText>}
     <PrimaryButton title={profile.busy === 'logout' ? 'Đang đăng xuất…' : 'Đăng xuất'} testID="profile-logout"
-      disabled={disabled} onPress={() => void profile.signOut()} />
+      variant="ghost" icon="logout" disabled={disabled} loading={profile.busy === 'logout'} onPress={() => void profile.signOut()} />
     <SuccessDialog visible={showSaved} title="Thay đổi thành công" message="Hồ sơ của bạn đã được cập nhật."
       testID="profile-save-success" onClose={() => setShowSaved(false)} />
   </Screen>;
@@ -92,26 +100,35 @@ function Field({ label, children }: PropsWithChildren<{ label: string }>) {
 function SelectRow({ label, value, expanded, disabled, onPress }: {
   label: string; value: string; expanded?: boolean; disabled: boolean; onPress: () => void;
 }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={label === value ? label : `${label}, ${value}`}
-    accessibilityState={{ expanded, disabled }} disabled={disabled} onPress={onPress} style={styles.field}>
+  const [focused, setFocused] = useState(false);
+  return <PressSurface accessibilityRole="button" accessibilityLabel={label === value ? label : `${label}, ${value}`}
+    onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+    accessibilityState={{ expanded, disabled }} disabled={disabled} onPress={onPress}
+    contentStyle={[styles.field, focused && styles.fieldFocused]} pressedStyle={styles.selected}>
     <AppText color={colors.textPrimary} style={styles.fieldText}>{value}</AppText>
-    <Asset source={figmaAssets.home.chevronRight} width={15}
+    <Icon name="chevronRight" size={20}
       style={expanded ? { transform: [{ rotate: '90deg' }] } : undefined} />
-  </Pressable>;
+  </PressSurface>;
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 22, paddingTop: 20, paddingBottom: 24, gap: 18 },
-  avatarAction: { alignSelf: 'center', alignItems: 'center', gap: 10, paddingTop: 6, paddingBottom: 10 },
-  avatar: { backgroundColor: colors.primarySurface, width: 88, height: 88, borderRadius: 44,
+  content: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing['2xl'], gap: spacing.xl },
+  identity: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, paddingTop: spacing.xs, borderBottomWidth: 1, borderColor: colors.border, paddingBottom: spacing.xl },
+  identityCopy: { flex: 1, minWidth: 0, gap: spacing.sm },
+  identityStacked: { flexDirection: 'column', alignItems: 'stretch' },
+  accountSection: { borderTopWidth: 1, borderColor: colors.border, paddingTop: spacing['2xl'] },
+  avatarAction: { alignItems: 'center', gap: spacing.sm },
+  avatar: { backgroundColor: colors.primarySurface, width: 80, height: 80, borderRadius: 40,
     overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
-  photo: { position: 'absolute', width: 88, height: 88 },
-  group: { gap: 7 },
-  field: { minHeight: 52, paddingHorizontal: 14, borderRadius: 10, borderWidth: 1, borderColor: colors.border,
-    backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  photo: { position: 'absolute', width: 80, height: 80 },
+  group: { gap: spacing.sm },
+  field: { minHeight: 56, paddingVertical: spacing.md, borderBottomWidth: 1, borderColor: colors.border,
+    flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  fieldFocused: { borderColor: colors.primary, backgroundColor: colors.primarySurface },
+  readOnly: { minHeight: 56, padding: spacing.md, borderRadius: radii.md, backgroundColor: colors.surfaceSecondary, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   input: { fontSize: 15, fontFamily: fonts.regular, color: colors.textPrimary },
-  fieldText: { flex: 1 },
-  options: { borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 4, backgroundColor: colors.surface },
-  option: { minHeight: 44, paddingHorizontal: 10, borderRadius: 7, justifyContent: 'center' },
-  selected: { backgroundColor: colors.lavender },
+  fieldText: { flex: 1, minWidth: 0, flexShrink: 1 },
+  options: { borderWidth: 1, borderColor: colors.border, borderRadius: radii.md, padding: spacing.xs, backgroundColor: colors.surface },
+  option: { minHeight: 48, padding: spacing.md, borderRadius: radii.sm, justifyContent: 'center' },
+  selected: { backgroundColor: colors.primarySurface },
 });

@@ -1,15 +1,16 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppHeader, AppText, PrimaryButton, ProgressBar, Screen } from '@/components/ui';
+import { EmptyState } from '@/components/empty-state';
 import { FlashcardSources } from '@/features/vocabulary/components/flashcard-sources';
 import { BookmarkWord } from '@/features/vocabulary/components/bookmark-word';
 import { StudyFlashcard } from '@/features/vocabulary/components/study-flashcard';
 import { useFlashcardAudio } from '@/features/vocabulary/hooks/use-flashcard-audio';
 import { useVocabularyQuery } from '@/features/vocabulary/hooks/use-vocabulary-query';
 import { savedWordRepository } from '@/features/vocabulary/repositories/saved-word-repository';
-import { colors } from '@/theme/tokens';
+import { colors, spacing } from '@/theme/tokens';
 
 export default function SavedFlashcardsScreen() {
   const params = useLocalSearchParams<{ groupId?: string; level?: string; wordId?: string }>();
@@ -37,9 +38,7 @@ export default function SavedFlashcardsScreen() {
 
   return <Screen testID="screen-saved-flashcards" contentStyle={styles.content}
     header={<View>
-      <AppHeader title="Ôn từ đã lưu" trailing={<Pressable accessibilityRole="button" style={styles.back} onPress={back}>
-        <AppText color={colors.primary} weight="semibold">Quay lại</AppText>
-      </Pressable>} />
+      <AppHeader title="Ôn từ đã lưu" onBack={back} />
       {word && <View style={styles.progressRow}>
         <View style={styles.progress}><ProgressBar value={(index + 1) / words.length} /></View>
         <FlashcardSources key={word.id} word={word} />
@@ -54,18 +53,17 @@ export default function SavedFlashcardsScreen() {
       <PrimaryButton title="Thử lại" onPress={request.refresh} />
     </View>}
     {word && <StudyFlashcard key={word.id} word={word} audio={audio}
-      bookmark={<BookmarkWord wordId={word.id} />} />}
-    {!!request.data && !word && <View style={styles.controls}>
-      <AppText weight="bold">{words.length ? 'Đã xem hết từ đã lưu' : 'Chưa có từ đã lưu'}</AppText>
-      <PrimaryButton title="Về bộ từ của tôi" onPress={back} />
-    </View>}
+      bookmark={<BookmarkWord wordId={word.id} tone="light" />} />}
+    {!!request.data && !word && <EmptyState scene="library" title={words.length ? 'Đã xem hết từ đã lưu' : 'Chưa có từ đã lưu'}
+      description={words.length ? 'Bạn có thể trở lại bộ sưu tập để chọn từ khác.' : 'Đánh dấu từ trong Flashcards để thêm vào đây.'}
+      action={{ title: 'Về bộ từ của tôi', onPress: back }} />}
   </Screen>;
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 22, gap: 14 },
-  progressRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 22, gap: 8 },
+  content: { padding: spacing.screen, gap: spacing.lg },
+  progressRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.screen, gap: spacing.sm },
   progress: { flex: 1 },
-  back: { minHeight: 44, justifyContent: 'center' },
-  controls: { padding: 14, gap: 12 },
+  back: { minHeight: 48, minWidth: 48, justifyContent: 'center' },
+  controls: { padding: spacing.lg, gap: spacing.md },
 });

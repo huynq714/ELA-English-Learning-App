@@ -1,11 +1,15 @@
 import { router } from 'expo-router';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { BottomNavigation } from '@/components/bottom-navigation';
-import { AppText, AppTextInput, Asset, PrimaryButton, Screen } from '@/components/ui';
+import { AppHeader, AppText, AppTextInput, Badge, PrimaryButton, Screen, SegmentedControl } from '@/components/ui';
+import { Icon } from '@/components/icon';
+import { collectionMotif } from '@/components/learning-graphic';
+import { LearningScene } from '@/components/learning-scene';
+import { PressSurface } from '@/components/press-surface';
+import { EmptyState } from '@/components/empty-state';
 import { useMyVocabulary } from '@/features/vocabulary/hooks/use-my-vocabulary';
-import { figmaAssets } from '@/theme/figma-assets';
-import { colors } from '@/theme/tokens';
+import { colors, spacing } from '@/theme/tokens';
 
 export default function MyVocabularyScreen() {
   const model = useMyVocabulary();
@@ -13,55 +17,41 @@ export default function MyVocabularyScreen() {
   const visibleGroups = model.groups.filter(group => !model.level || group.level === model.level);
 
   return <Screen testID="screen-my-vocabulary" contentStyle={styles.content}
-    header={<View style={styles.header}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Quay lại Từ vựng"
-        onPress={() => router.dismissTo('/vocabulary')} style={styles.back}>
-        <AppText size={22} color={colors.primary}>‹</AppText>
-      </Pressable>
-      <AppText accessibilityRole="header" size={18} weight="semibold">Bộ từ vựng của tôi</AppText>
-    </View>}
+    header={<AppHeader title="Bộ từ vựng của tôi" backLabel="Quay lại Từ vựng" onBack={() => router.dismissTo('/vocabulary')} />}
     footer={<BottomNavigation active="vocabulary" />}>
     <View style={styles.summary}>
       <View style={styles.summaryText}>
-        <AppText size={16} weight="semibold" color={colors.primary}>Tất cả từ đã lưu</AppText>
+        <AppText variant="sectionLabel" color={colors.primary}>Bộ sưu tập cá nhân</AppText>
+        <AppText variant="heading2">Tất cả từ đã lưu</AppText>
         <AppText size={12} color={colors.muted}>Từ được đánh dấu trong Flashcards</AppText>
       </View>
-      <AppText size={24} weight="bold" color={colors.primary}>{model.totalSaved ?? '—'}</AppText>
+      <AppText variant="display" color={colors.primary}>{model.totalSaved ?? '—'}</AppText>
     </View>
     <AppTextInput value={model.search} onChangeText={model.setSearch} maxLength={200} autoCapitalize="none"
       accessibilityLabel="Tìm trong bộ từ của tôi" placeholder="Tìm trong bộ từ của tôi"
-      icon={<Asset source={figmaAssets.vocabulary.search} width={19} />} />
-    <View style={styles.filters} accessibilityRole="tablist">
-      {(['', 'A1', 'A2'] as const).map(level => <Pressable key={level || 'all'} accessibilityRole="tab"
-        accessibilityState={{ selected: model.level === level }} onPress={() => model.setLevel(level)}
-        style={[styles.filter, model.level === level && styles.filterSelected]}>
-        <AppText size={13} weight="semibold" color={model.level === level ? colors.surface : colors.muted}>
-          {level || 'Tất cả'}
-        </AppText>
-      </Pressable>)}
-    </View>
+      icon={<Icon name="search" size={24} />} />
+    <SegmentedControl labels={['Tất cả', 'A1', 'A2']} selected={['', 'A1', 'A2'].indexOf(model.level)}
+      onPress={index => model.setLevel((['', 'A1', 'A2'] as const)[index])} />
     {busy && <ActivityIndicator color={colors.primary} />}
     {model.error && <View style={styles.state}>
       <AppText accessibilityRole="alert" color={colors.error}>Chưa tải được bộ từ đã lưu.</AppText>
       <PrimaryButton title="Thử lại" onPress={model.refresh} />
     </View>}
-    {!busy && !model.error && visibleGroups.length === 0 && <View style={styles.empty}>
-      <AppText weight="semibold">Chưa có từ đã lưu</AppText>
-      <AppText color={colors.muted}>{model.level
-        ? `Không có từ đã lưu ở trình độ ${model.level}.`
-        : 'Đánh dấu từ trong Flashcards để thêm vào đây.'}</AppText>
-    </View>}
-    {!model.error && visibleGroups.map(group => <Pressable key={group.groupId}
+    {!busy && !model.error && visibleGroups.length === 0 && <EmptyState scene="library" title="Chưa có từ đã lưu"
+      description={model.level ? `Không có từ đã lưu ở trình độ ${model.level}.` : 'Đánh dấu từ trong Flashcards để thêm vào đây.'}
+      action={model.level ? { title: 'Xem tất cả trình độ', onPress: () => model.setLevel('') } : { title: 'Khám phá từ vựng', onPress: () => router.dismissTo('/vocabulary') }} />}
+    {!model.error && visibleGroups.map(group => <PressSurface key={group.groupId}
       accessibilityRole="button" accessibilityLabel={`${group.title}, ${group.wordCount} từ`}
       onPress={() => router.push({ pathname: '/my-vocabulary/[groupId]', params: { groupId: group.groupId } })}
-      style={styles.group}>
-      <Asset source={figmaAssets.vocabulary.folderIllustration} width={30} height={26} />
+      contentStyle={styles.group}>
+      <LearningScene scene={collectionMotif(group.topic)} width={88} height={80} />
       <View style={styles.groupText}>
-        <AppText weight="semibold" numberOfLines={1}>{group.title}</AppText>
-        <AppText size={12} color={colors.muted}>{group.wordCount} từ</AppText>
+        <AppText variant="title">{group.title}</AppText>
+        <AppText variant="bodySmall" color={colors.muted}>{group.wordCount} từ</AppText>
       </View>
-      <Asset source={figmaAssets.vocabulary.chevronRight} width={16} />
-    </Pressable>)}
+      <Badge tone="neutral">{group.level}</Badge>
+      <Icon name="chevronRight" size={18} />
+    </PressSurface>)}
     {!model.error && (model.totalSaved ?? 0) > 0 && <PrimaryButton
       title={model.level ? `Học tất cả từ ${model.level}` : 'Học tất cả từ đã lưu'} disabled={busy}
       onPress={() => router.push({ pathname: '/saved-flashcards', params: { level: model.level || undefined } })} />}
@@ -69,19 +59,13 @@ export default function MyVocabularyScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 16, paddingVertical: 12, gap: 12 },
-  header: { minHeight: 54, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  back: { width: 40, height: 44, justifyContent: 'center' },
-  summary: { padding: 16, borderRadius: 14, backgroundColor: colors.lavender,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  summaryText: { gap: 4 },
-  filters: { minHeight: 43, padding: 4, gap: 4, flexDirection: 'row',
-    backgroundColor: colors.tabs, borderRadius: 10 },
-  filter: { flex: 1, minHeight: 35, paddingVertical: 8, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  filterSelected: { backgroundColor: colors.primary },
-  group: { minHeight: 76, padding: 12, borderRadius: 12, backgroundColor: colors.surface,
-    borderWidth: 1, borderColor: colors.screenBorder, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  groupText: { flex: 1, minWidth: 0, gap: 3 },
-  empty: { paddingVertical: 22, gap: 8 },
-  state: { gap: 10 },
+  content: { paddingHorizontal: spacing.xl, paddingVertical: spacing.md, gap: spacing.lg },
+  summary: { paddingVertical: spacing.lg, borderBottomWidth: 1, borderColor: colors.border,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  summaryText: { gap: spacing.sm, flex: 1, minWidth: 0 },
+  group: { minHeight: 112, paddingVertical: spacing.md,
+    borderBottomWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  groupText: { flex: 1, minWidth: 0, gap: spacing.xs },
+  empty: { paddingVertical: spacing['2xl'], gap: spacing.md },
+  state: { gap: spacing.md },
 });

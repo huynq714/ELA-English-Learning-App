@@ -3,10 +3,11 @@ import { useEffect, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, AppTextInput, Asset, PrimaryButton, Screen } from '@/components/ui';
+import { Icon } from '@/components/icon';
 import { usePasswordRecovery } from '@/features/auth/view-model/password-recovery';
 import { validateNewPassword } from '@/features/auth/view-model/password-validation';
 import { figmaAssets } from '@/theme/figma-assets';
-import { colors } from '@/theme/tokens';
+import { colors, spacing, radii } from '@/theme/tokens';
 
 const assets = figmaAssets.login;
 const titles = { email: 'Quên mật khẩu', otp: 'Xác minh mã OTP', password: 'Đặt mật khẩu mới' };
@@ -77,7 +78,8 @@ export function PasswordRecoveryScreen({ step }: { step: keyof typeof titles }) 
 
   return <Screen keyboard="scroll-insets" testID={`password-recovery-${step}`} contentStyle={styles.form}>
     <View style={styles.logo}><Asset source={assets.bookOpen} width={30} /></View>
-    <AppText size={28} weight="bold" accessibilityRole="header" style={styles.center}>
+    <AppText variant="sectionLabel" color={colors.primary}>Khôi phục tài khoản</AppText>
+    <AppText variant="heading1" accessibilityRole="header" style={styles.center}>
       {complete ? 'Đổi mật khẩu thành công' : titles[step]}
     </AppText>
     <AppText size={14} color={colors.muted} style={styles.center}>
@@ -88,40 +90,40 @@ export function PasswordRecoveryScreen({ step }: { step: keyof typeof titles }) 
     </AppText>
     {complete ? <PrimaryButton title="Đăng nhập" onPress={backToLogin} /> : <>
       <View style={styles.fields}>
-        {step === 'email' && <AppTextInput accessibilityLabel="Email" placeholder="Email" keyboardType="email-address"
+        {step === 'email' && <AppTextInput label="Email" accessibilityLabel="Email" placeholder="Email" keyboardType="email-address"
           autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" maxLength={255} value={email}
-          editable={!pending} onChangeText={setEmail} icon={<Asset source={assets.mail} width={22} />} />}
-        {step === 'otp' && <AppTextInput accessibilityLabel="Mã OTP" placeholder="Mã OTP" keyboardType="number-pad"
+          editable={!pending} onChangeText={setEmail} icon={<Icon name="mail" size={22} />} />}
+        {step === 'otp' && <AppTextInput label="Mã OTP" accessibilityLabel="Mã OTP" placeholder="Mã OTP" keyboardType="number-pad"
           textContentType="oneTimeCode" maxLength={6} value={otp} editable={!pending}
-          icon={<Asset source={assets.lockKeyhole} width={22} />}
+          icon={<Icon name="lock" size={22} />}
           onChangeText={value => setOtp(value.replace(/[^0-9]/g, ''))} />}
         {step === 'password' && <>
-          <AppTextInput accessibilityLabel="Mật khẩu mới" placeholder="Mật khẩu mới" textContentType="newPassword"
+          <AppTextInput label="Mật khẩu mới" accessibilityLabel="Mật khẩu mới" placeholder="Mật khẩu mới" textContentType="newPassword"
             autoCapitalize="none" autoCorrect={false} secureTextEntry={!showPasswords} maxLength={72} value={password}
-            editable={!pending} onChangeText={setPassword} icon={<Asset source={assets.lockKeyhole} width={22} />}
+            editable={!pending} onChangeText={setPassword} icon={<Icon name="lock" size={22} />}
             trailing={<Pressable accessibilityRole="button" accessibilityLabel={showPasswords ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              hitSlop={8} onPress={() => setShowPasswords(value => !value)}>
-              <Asset source={assets.eyeOff} width={19} />
+              style={styles.visibility} onPress={() => setShowPasswords(value => !value)}>
+              <Icon name={showPasswords ? 'eye' : 'eyeOff'} size={20} />
             </Pressable>} />
-          <AppTextInput accessibilityLabel="Xác nhận mật khẩu" placeholder="Xác nhận mật khẩu"
+          <AppTextInput label="Xác nhận mật khẩu" accessibilityLabel="Xác nhận mật khẩu" placeholder="Xác nhận mật khẩu"
             textContentType="newPassword" autoCapitalize="none" autoCorrect={false} secureTextEntry={!showPasswords}
             maxLength={72} value={confirmation} editable={!pending} onChangeText={setConfirmation}
-            icon={<Asset source={assets.lockKeyhole} width={22} />} />
+            icon={<Icon name="lock" size={22} />} />
         </>}
         {(fieldError || error) && <AppText accessibilityRole="alert" color={colors.error}>{fieldError || error}</AppText>}
       </View>
       <PrimaryButton title={pending ? 'Đang xử lý…' : step === 'email' ? 'Gửi mã OTP' : step === 'otp' ? 'Xác minh' : 'Lưu mật khẩu'}
-        disabled={pending} onPress={() => void submit()} />
-      {step === 'otp' && <Pressable accessibilityRole="button" disabled={pending || seconds > 0} onPress={() => void resend()}>
+        disabled={pending} loading={pending} onPress={() => void submit()} />
+      {step === 'otp' && <Pressable accessibilityRole="button" style={styles.link} disabled={pending || seconds > 0} onPress={() => void resend()}>
         <AppText size={14} color={seconds > 0 ? colors.muted : colors.primary}>
           {seconds > 0 ? `Gửi lại mã sau ${seconds} giây` : 'Gửi lại mã'}
         </AppText>
       </Pressable>}
-      {step !== 'email' && <Pressable accessibilityRole="link" disabled={pending} onPress={() => {
+      {step !== 'email' && <Pressable accessibilityRole="link" style={styles.link} disabled={pending} onPress={() => {
         recovery.clearError();
         router.dismissTo('/forgot-password');
       }}><AppText size={14} color={colors.primary}>{step === 'otp' ? 'Dùng email khác' : 'Yêu cầu mã mới'}</AppText></Pressable>}
-      <Pressable accessibilityRole="link" disabled={pending} onPress={backToLogin}>
+      <Pressable accessibilityRole="link" style={styles.link} disabled={pending} onPress={backToLogin}>
         <AppText size={14} weight="semibold" color={colors.primary}>Quay lại đăng nhập</AppText>
       </Pressable>
     </>}
@@ -129,8 +131,10 @@ export function PasswordRecoveryScreen({ step }: { step: keyof typeof titles }) 
 }
 
 const styles = StyleSheet.create({
-  form: { alignItems: 'center', gap: 22, paddingTop: 48, paddingHorizontal: 24, paddingBottom: 22 },
-  logo: { width: 50, height: 50, backgroundColor: colors.primary, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  center: { textAlign: 'center' },
-  fields: { width: '100%', gap: 16 },
+  visibility: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  link: { minHeight: 48, justifyContent: 'center' },
+  form: { alignItems: 'stretch', gap: spacing.xl, paddingTop: spacing.xl, paddingHorizontal: spacing.screen, paddingBottom: spacing['2xl'] },
+  logo: { width: 48, height: 48, backgroundColor: colors.primary, borderRadius: radii.md, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.md },
+  center: { textAlign: 'left' },
+  fields: { width: '100%', gap: spacing.lg },
 });

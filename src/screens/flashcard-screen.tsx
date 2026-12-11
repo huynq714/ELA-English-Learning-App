@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Asset, PrimaryButton, ProgressBar, Screen } from '@/components/ui';
+import { AppHeader, AppText, PrimaryButton, ProgressBar, Screen } from '@/components/ui';
 import { StudyFlashcard } from '@/features/vocabulary/components/study-flashcard';
 import { BookmarkWord } from '@/features/vocabulary/components/bookmark-word';
 import { FlashcardSources } from '@/features/vocabulary/components/flashcard-sources';
@@ -10,18 +10,10 @@ import { useDeckWordsViewModel } from '@/features/vocabulary/hooks/use-deck-word
 import { useFlashcardAudio } from '@/features/vocabulary/hooks/use-flashcard-audio';
 import { useStudyProgress } from '@/features/vocabulary/hooks/use-study-progress';
 import { verifiedVietnamese } from '@/features/vocabulary/models/word';
-import { figmaAssets } from '@/theme/figma-assets';
-import { colors } from '@/theme/tokens';
+import { LearningRatings, type LearningRating } from '@/components/learning-ratings';
+import { colors, spacing } from '@/theme/tokens';
 
-const assets = figmaAssets.flashcard;
-const ratings = [
-  { label: 'Again', icon: assets.rotateCcw, background: colors.errorSurface, color: colors.error },
-  { label: 'Hard', icon: assets.clock3, background: colors.warningSurface, color: colors.warning },
-  { label: 'Good', icon: assets.checkCheck, background: colors.successSurface, color: colors.success },
-  { label: 'Easy', icon: assets.calendarCheck, background: colors.lavender, color: colors.primary },
-] as const;
-
-type Rating = typeof ratings[number]['label'];
+type Rating = LearningRating;
 
 export default function FlashcardScreen() {
   const params = useLocalSearchParams<{ deckId?: string; deckTitle?: string }>();
@@ -72,8 +64,9 @@ export default function FlashcardScreen() {
   const backToVocabulary = () => router.dismissTo('/vocabulary');
 
   return <Screen testID="screen-flashcard" contentStyle={styles.content}
-    header={(card || done) && <View style={styles.header}>
-      <View style={styles.progressBlock}>
+    header={<View style={styles.header}>
+      <AppHeader title={deckTitle || 'Flashcards'} onBack={backToVocabulary} />
+      {(card || done) && <View style={styles.progressBlock}>
         {card && <AppText size={12} weight="semibold" color={colors.muted}>
           {words.length - remaining.length + 1}/{words.length}
         </AppText>}
@@ -81,15 +74,11 @@ export default function FlashcardScreen() {
           <ProgressBar value={done ? 1 : (words.length - remaining.length + 1) / words.length} />
         </View>
         {card && <FlashcardSources key={cardKey} word={card} />}
-      </View>
+      </View>}
     </View>}
     footer={card && <View style={styles.ratings}>
-      {ratings.map(({ label, icon, background, color }) => <Pressable key={label} accessibilityRole="button"
-        disabled={learning.pending || !!learning.unsavedWordId} onPress={() => rate(label)}
-        style={({ pressed }) => [styles.rating, { backgroundColor: background }, pressed && styles.pressed]}>
-        <Asset source={icon} width={24} />
-        <AppText size={14} weight="bold" color={color}>{label}</AppText>
-      </Pressable>)}
+      <AppText variant="caption" color={colors.muted} style={styles.ratingHint}>Bạn nhớ từ này ở mức nào?</AppText>
+      <LearningRatings appearance="bento" disabled={learning.pending || !!learning.unsavedWordId} onRate={rate} />
     </View>}>
     {loading && <AppText color={colors.muted}>Đang tải bộ thẻ…</AppText>}
     {unavailable && <View style={styles.state}>
@@ -105,7 +94,7 @@ export default function FlashcardScreen() {
       <PrimaryButton title={isRefreshing ? 'Đang tải lại…' : 'Tải lại'} disabled={isRefreshing} onPress={() => void refresh()} />
     </View>}
     {card && <View key={cardKey} style={styles.study}>
-      <StudyFlashcard word={card} audio={audio} bookmark={<BookmarkWord wordId={card.id} />} />
+      <StudyFlashcard appearance="bento" word={card} audio={audio} bookmark={<BookmarkWord wordId={card.id} tone="light" />} />
     </View>}
     {learning.unsavedWordId && <View style={styles.state}>
       <AppText accessibilityRole="alert" color={colors.error}>Chưa lưu được lượt học.</AppText>
@@ -113,8 +102,8 @@ export default function FlashcardScreen() {
         onPress={() => void saveRating(learning.unsavedWordId!)} />
     </View>}
     {done && !loading && !unavailable && <View style={styles.completed} testID="flashcards-completed">
-      <AppText size={27} weight="bold">Đã học xong</AppText>
-      {deckTitle && <AppText color={colors.textSecondary} style={styles.center}>{deckTitle}</AppText>}
+      <AppText size={28} weight="bold">Đã học xong</AppText>
+      {deckTitle && <AppText color={colors.textSupporting} style={styles.center}>{deckTitle}</AppText>}
       {deckId && words.filter(verifiedVietnamese).length >= 5 && <PrimaryButton title="Làm Quiz"
         testID="flashcard-start-quiz"
         onPress={() => router.push({ pathname: '/quiz', params: { deckId, deckTitle: deckTitle ?? '' } })} />}
@@ -126,17 +115,15 @@ export default function FlashcardScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 22, paddingVertical: 14, gap: 14 },
-  header: { paddingHorizontal: 8 },
-  progressBlock: { alignItems: 'flex-end', gap: 2 },
-  progress: { width: '100%', minHeight: 16, justifyContent: 'center' },
-  study: { flexGrow: 1, justifyContent: 'center' },
-  state: { gap: 12, paddingVertical: 12 },
+  content: { paddingHorizontal: spacing.screen, paddingVertical: spacing.md, gap: spacing.md },
+  header: { gap: spacing.xs },
+  progressBlock: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.screen },
+  progress: { flex: 1, minHeight: 16, justifyContent: 'center' },
+  study: { flexGrow: 1, justifyContent: 'flex-start' },
+  state: { gap: spacing.md, paddingVertical: spacing.md },
   center: { textAlign: 'center' },
-  ratings: { flexDirection: 'row', gap: 8, paddingHorizontal: 22, paddingBottom: 12 },
-  rating: { flex: 1, minWidth: 0, minHeight: 90, paddingVertical: 12, gap: 9, borderRadius: 14,
-    alignItems: 'center', justifyContent: 'center' },
-  pressed: { opacity: 0.72 },
-  completed: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 17, paddingBottom: 28 },
+  ratings: { gap: spacing.sm, paddingHorizontal: spacing.screen, paddingVertical: spacing.md, borderTopWidth: 1, borderColor: colors.border },
+  ratingHint: { textAlign: 'center' },
+  completed: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: spacing.lg, paddingBottom: spacing['3xl'] },
   back: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });

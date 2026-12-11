@@ -1,0 +1,784 @@
+{
+  "web": [
+    {
+      "id": "ipa-detail",
+      "title": "IPA Detail · Phonetic Folio",
+      "category": "ipa",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-detail-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-detail-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-detail-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-detail-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-detail-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-detail-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-detail-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-detail-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "ipa-practice",
+      "title": "Pronunciation Practice · Studio",
+      "category": "ipa",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-practice-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-practice-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-practice-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-practice-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-practice-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-practice-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-practice-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-practice-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "quiz-pass",
+      "title": "Quiz Result · 5/5 Đạt",
+      "category": "quiz",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/quiz-pass-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/quiz-pass-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/quiz-pass-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/quiz-pass-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/quiz-pass-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/quiz-pass-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/quiz-pass-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/quiz-pass-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "quiz-fail",
+      "title": "Quiz Result · 0/5 Chưa đạt",
+      "category": "quiz",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/quiz-fail-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/quiz-fail-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/quiz-fail-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/quiz-fail-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/quiz-fail-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/quiz-fail-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/quiz-fail-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/quiz-fail-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "ai-chat",
+      "title": "AI Chat · phiên Roleplay thật",
+      "category": "chat",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-chat-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-chat-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-chat-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-chat-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-chat-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-chat-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-chat-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-chat-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "ai-failed",
+      "title": "AI Chat · failed turn (HTTP 503 QA fixture)",
+      "category": "chat",
+      "note": "Runtime web · 503 được intercept chỉ trong browser QA; before có Unexpected text node, after không suppression",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-failed-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-failed-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-failed-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-failed-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-failed-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-failed-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-failed-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-failed-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "search-focused",
+      "title": "Search · keyboard focus",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/search-focused-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/search-focused-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/search-focused-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/search-focused-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/search-focused-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/search-focused-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/search-focused-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/search-focused-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "library-empty",
+      "title": "Vocabulary search · no results",
+      "category": "empty",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/library-empty-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/library-empty-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/library-empty-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/library-empty-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/library-empty-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/library-empty-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/library-empty-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/library-empty-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "saved-empty",
+      "title": "Saved vocabulary · empty",
+      "category": "empty",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/saved-empty-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/saved-empty-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/saved-empty-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/saved-empty-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/saved-empty-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/saved-empty-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/saved-empty-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/saved-empty-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "ai-history-empty",
+      "title": "Conversation history · empty",
+      "category": "empty",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-history-empty-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-history-empty-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-history-empty-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-history-empty-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-history-empty-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-history-empty-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/ai-history-empty-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/ai-history-empty-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "review-empty",
+      "title": "SRS · chưa có thẻ",
+      "category": "empty",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-targeted-v61/before/review-empty-320.png",
+          "after": ".artifacts/ui-targeted-v61/after/review-empty-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-targeted-v61/before/review-empty-360.png",
+          "after": ".artifacts/ui-targeted-v61/after/review-empty-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/review-empty-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/review-empty-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-targeted-v61/before/review-empty-430.png",
+          "after": ".artifacts/ui-targeted-v61/after/review-empty-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "home-bottom",
+      "title": "Home · cuối vùng cuộn",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/home-bottom-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/home-bottom-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "ipa-consonants-bottom",
+      "title": "IPA · phụ âm cuối",
+      "category": "ipa",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-consonants-bottom-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-consonants-bottom-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "ipa-vowels-bottom",
+      "title": "IPA · nguyên âm cuối",
+      "category": "ipa",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/ipa-vowels-bottom-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/ipa-vowels-bottom-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "library-bottom",
+      "title": "Library · collection cuối",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/library-bottom-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/library-bottom-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "personal-bottom",
+      "title": "Personal vocabulary · cuối vùng cuộn",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/personal-bottom-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/personal-bottom-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "profile-bottom",
+      "title": "Profile · cuối vùng cuộn",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "390": {
+          "before": ".artifacts/ui-targeted-v61/before/profile-bottom-390.png",
+          "after": ".artifacts/ui-targeted-v61/after/profile-bottom-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "change-password",
+      "title": "Change password · spacing",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-premium-v61/after/change-password-320.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/change-password-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-premium-v61/after/change-password-360.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/change-password-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-premium-v61/after/change-password-390.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/change-password-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-premium-v61/after/change-password-430.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/change-password-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "login",
+      "title": "Login · assets/focus",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-premium-v61/after/login-320.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/login-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-premium-v61/after/login-360.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/login-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-premium-v61/after/login-390.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/login-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-premium-v61/after/login-430.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/login-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "title": "Profile · shared input consistency",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-premium-v61/after/profile-320.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/profile-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-premium-v61/after/profile-360.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/profile-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-premium-v61/after/profile-390.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/profile-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-premium-v61/after/profile-430.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/profile-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "saved-flashcards",
+      "title": "Saved Flashcards",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "390": {
+          "before": ".artifacts/ui-premium-v61/after/saved-flashcards-390.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/saved-flashcards-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "saved-folder",
+      "title": "Saved folder",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "390": {
+          "before": ".artifacts/ui-premium-v61/after/saved-folder-390.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/saved-folder-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "welcome",
+      "title": "Onboarding · typography cân bằng",
+      "category": "other",
+      "note": "Runtime web · tài khoản QA riêng, dữ liệu tương đương",
+      "views": {
+        "320": {
+          "before": ".artifacts/ui-premium-v61/after/welcome-320.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/welcome-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "before": ".artifacts/ui-premium-v61/after/welcome-360.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/welcome-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "before": ".artifacts/ui-premium-v61/after/welcome-390.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/welcome-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "before": ".artifacts/ui-premium-v61/after/welcome-430.png",
+          "after": ".artifacts/ui-targeted-v61/main/after/welcome-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    }
+  ],
+  "android": [
+    {
+      "id": "android-ipa",
+      "title": "IPA Chart 100%",
+      "note": "Cùng Android emulator/font scale; audio/recording chạy thật, không chứng nhận chất lượng nghe bằng tai",
+      "views": {
+        "native": {
+          "before": ".artifacts/ui-premium-v61/after/android-ipa.png",
+          "after": ".artifacts/ui-targeted-v61/after/android-ipa.png"
+        }
+      }
+    },
+    {
+      "id": "android-ipa-detail-font150",
+      "title": "IPA Detail 150%",
+      "note": "Cùng Android emulator/font scale; audio/recording chạy thật, không chứng nhận chất lượng nghe bằng tai",
+      "views": {
+        "native": {
+          "before": ".artifacts/ui-premium-v61/after/android-ipa-detail-font150.png",
+          "after": ".artifacts/ui-targeted-v61/after/android-ipa-detail-font150.png"
+        }
+      }
+    },
+    {
+      "id": "android-ipa-font150",
+      "title": "IPA Chart 150%",
+      "note": "Cùng Android emulator/font scale; audio/recording chạy thật, không chứng nhận chất lượng nghe bằng tai",
+      "views": {
+        "native": {
+          "before": ".artifacts/ui-premium-v61/after/android-ipa-font150.png",
+          "after": ".artifacts/ui-targeted-v61/after/android-ipa-font150.png"
+        }
+      }
+    },
+    {
+      "id": "android-flashcard-font150",
+      "title": "Flashcard 150% · protected consistency",
+      "note": "Cùng Android emulator/font scale; audio/recording chạy thật, không chứng nhận chất lượng nghe bằng tai",
+      "views": {
+        "native": {
+          "before": ".artifacts/ui-premium-v61/after/android-flashcard-font150.png",
+          "after": ".artifacts/ui-targeted-v61/after/android-flashcard-font150.png"
+        }
+      }
+    },
+    {
+      "id": "android-profile-font150",
+      "title": "Profile 150%",
+      "note": "Cùng Android emulator/font scale; audio/recording chạy thật, không chứng nhận chất lượng nghe bằng tai",
+      "views": {
+        "native": {
+          "before": ".artifacts/ui-premium-v61/after/android-profile-font150.png",
+          "after": ".artifacts/ui-targeted-v61/after/android-profile-font150.png"
+        }
+      }
+    },
+    {
+      "id": "android-ipa-audio",
+      "title": "IPA Detail · sample audio",
+      "note": "Cùng Android emulator/font scale; audio/recording chạy thật, không chứng nhận chất lượng nghe bằng tai",
+      "views": {
+        "native": {
+          "before": ".artifacts/ui-premium-v61/after/android-ipa-audio.png",
+          "after": ".artifacts/ui-targeted-v61/after/android-ipa-audio.png"
+        }
+      }
+    },
+    {
+      "id": "android-ipa-recording",
+      "title": "IPA Studio · recording",
+      "note": "Cùng Android emulator/font scale; audio/recording chạy thật, không chứng nhận chất lượng nghe bằng tai",
+      "views": {
+        "native": {
+          "before": ".artifacts/ui-premium-v61/after/android-ipa-recording.png",
+          "after": ".artifacts/ui-targeted-v61/after/android-ipa-recording.png"
+        }
+      }
+    },
+    {
+      "id": "android-ipa-recorded",
+      "title": "IPA Studio · stopped/quality gate",
+      "note": "Cùng Android emulator/font scale; audio/recording chạy thật, không chứng nhận chất lượng nghe bằng tai",
+      "views": {
+        "native": {
+          "before": ".artifacts/ui-premium-v61/after/android-ipa-recorded.png",
+          "after": ".artifacts/ui-targeted-v61/after/android-ipa-recorded.png"
+        }
+      }
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "ai-sent",
+      "title": "AI · retry gửi thành công thật",
+      "note": "Chỉ After · kết quả Gemini thật, không mock response thành công",
+      "views": {
+        "320": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-sent-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-sent-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-sent-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-sent-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "ai-history-reading",
+      "title": "AI · xem lịch sử, giữ vị trí cuộn",
+      "note": "Chỉ After · kết quả Gemini thật, không mock response thành công",
+      "views": {
+        "390": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-history-reading-390.png",
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "ai-summary",
+      "title": "AI · báo cáo thật sau 5 lượt",
+      "note": "Chỉ After · kết quả Gemini thật, không mock response thành công",
+      "views": {
+        "320": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-summary-320.png",
+          "width": 320,
+          "height": 568
+        },
+        "360": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-summary-360.png",
+          "width": 360,
+          "height": 800
+        },
+        "390": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-summary-390.png",
+          "width": 390,
+          "height": 844
+        },
+        "430": {
+          "after": ".artifacts/ui-targeted-v61/after/ai-summary-430.png",
+          "width": 430,
+          "height": 932
+        }
+      }
+    },
+    {
+      "id": "android-ai-keyboard",
+      "title": "Android · chat với bàn phím",
+      "note": "Chỉ After · native runtime, giữ cùng request qua lỗi/retry",
+      "views": {
+        "native": {
+          "after": ".artifacts/ui-targeted-v61/after/android-ai-keyboard.png"
+        }
+      }
+    },
+    {
+      "id": "android-ai-offline",
+      "title": "Android · lỗi kết nối thực tế",
+      "note": "Chỉ After · native runtime, giữ cùng request qua lỗi/retry",
+      "views": {
+        "native": {
+          "after": ".artifacts/ui-targeted-v61/after/android-ai-offline.png"
+        }
+      }
+    },
+    {
+      "id": "android-ai-retried",
+      "title": "Android · retry thành công",
+      "note": "Chỉ After · native runtime, giữ cùng request qua lỗi/retry",
+      "views": {
+        "native": {
+          "after": ".artifacts/ui-targeted-v61/after/android-ai-retried.png"
+        }
+      }
+    }
+  ]
+}

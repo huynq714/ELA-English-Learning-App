@@ -4,11 +4,13 @@ import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable,
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BottomNavigation } from '@/components/bottom-navigation';
-import { AppText, AppTextInput, Asset, PrimaryButton } from '@/components/ui';
+import { AppHeader, AppText, AppTextInput, PrimaryButton } from '@/components/ui';
+import { Icon } from '@/components/icon';
+import { LearningScene } from '@/components/learning-scene';
+import { EmptyState } from '@/components/empty-state';
 import { useSavedFolderDetail } from '@/features/vocabulary/hooks/use-saved-folder-detail';
 import { verifiedVietnamese, type Word } from '@/features/vocabulary/models/word';
-import { figmaAssets } from '@/theme/figma-assets';
-import { colors } from '@/theme/tokens';
+import { colors, layout, spacing } from '@/theme/tokens';
 
 export default function MyVocabularyFolderScreen() {
   const params = useLocalSearchParams<{ groupId?: string }>();
@@ -31,10 +33,9 @@ export default function MyVocabularyFolderScreen() {
 
   const listHeader = <View style={styles.listHeader}>
     <View style={styles.folderInfo}>
-      <Asset source={figmaAssets.vocabulary.folderIllustration} width={28} height={25}
-        style={{ tintColor: colors.primary }} />
+      <LearningScene scene="library" width={88} height={72} />
       <View style={styles.folderText}>
-        <AppText size={17} weight="semibold" numberOfLines={2}>
+        <AppText variant="heading2">
           {model.group?.title ?? (model.groupError ? 'Không tìm thấy thư mục' : 'Đang tải thư mục…')}
         </AppText>
         <AppText size={12} color={colors.muted}>{model.group ? `${model.group.wordCount} từ đã lưu` : ' '}</AppText>
@@ -45,8 +46,8 @@ export default function MyVocabularyFolderScreen() {
     </AppText>}
     <AppTextInput value={model.search} onChangeText={model.setSearch} maxLength={200} autoCapitalize="none"
       accessibilityLabel="Tìm từ trong thư mục" placeholder="Tìm từ trong thư mục"
-      icon={<Asset source={figmaAssets.vocabulary.search} width={19} />} />
-    <AppText size={15} weight="semibold" style={styles.sectionTitle}>Từ vựng đã lưu</AppText>
+      icon={<Icon name="search" size={24} />} />
+    <AppText variant="sectionLabel" color={colors.muted} style={styles.sectionTitle}>Từ vựng đã lưu</AppText>
   </View>;
 
   const empty = model.error
@@ -58,19 +59,13 @@ export default function MyVocabularyFolderScreen() {
     </View>
     : busy
       ? <View style={styles.loading}><ActivityIndicator color={colors.primary} /><AppText color={colors.muted}>Đang tải từ đã lưu…</AppText></View>
-      : <AppText color={colors.muted} style={styles.listState}>
-        {model.search.trim() ? 'Không tìm thấy từ phù hợp trong thư mục.' : 'Chưa có từ nào được lưu trong thư mục này.'}
-      </AppText>;
+      : <EmptyState scene="library" title={model.search.trim() ? 'Không tìm thấy từ phù hợp' : 'Thư mục chưa có từ đã lưu'}
+        description={model.search.trim() ? 'Thử một từ khóa khác trong bộ sưu tập này.' : 'Đánh dấu từ trong Flashcards để thêm vào bộ sưu tập.'}
+        action={model.search.trim() ? { title: 'Xóa từ khóa', onPress: () => model.setSearch('') } : undefined} />;
 
   return <SafeAreaView testID="screen-my-vocabulary-folder" style={styles.safe} edges={['top', 'right', 'bottom', 'left']}>
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Quay lại Bộ từ vựng của tôi"
-          onPress={back} style={styles.back}>
-          <AppText size={22} color={colors.ink}>‹</AppText>
-        </Pressable>
-        <AppText accessibilityRole="header" size={18} weight="semibold">Chi tiết bộ từ</AppText>
-      </View>
+      <AppHeader title="Chi tiết bộ từ" backLabel="Quay lại Bộ từ vựng của tôi" onBack={back} />
       <FlatList
         data={model.words}
         keyExtractor={word => word.id}
@@ -78,12 +73,12 @@ export default function MyVocabularyFolderScreen() {
           accessibilityLabel={`${item.headword}, ${verifiedVietnamese(item) ?? item.meaningVi}`}
           onPress={() => openWord(item)} style={({ pressed }) => [styles.wordCard, pressed && styles.pressed]}>
           <View style={styles.wordText}>
-            <AppText size={14} weight="medium" numberOfLines={1}>{item.headword}</AppText>
-            <AppText size={12} color={colors.muted} numberOfLines={1}>
+            <AppText variant="collectionTitle">{item.headword}</AppText>
+            <AppText variant="bodySmall" color={colors.muted}>
               {verifiedVietnamese(item) ?? item.meaningVi}
             </AppText>
           </View>
-          <Asset source={figmaAssets.vocabulary.chevronRight} width={16} />
+          <Icon name="chevronRight" size={20} />
         </Pressable>}
         ListHeaderComponent={listHeader}
         ListEmptyComponent={empty}
@@ -111,22 +106,20 @@ export default function MyVocabularyFolderScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.screen },
-  screen: { flex: 1 },
-  header: { minHeight: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  back: { width: 34, height: 44, justifyContent: 'center' },
-  listContent: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 16, gap: 8, flexGrow: 1 },
-  listHeader: { gap: 14, paddingBottom: 4 },
-  folderInfo: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  folderText: { flex: 1, minWidth: 0, gap: 3 },
+  screen: { flex: 1, width: '100%', maxWidth: layout.maxWidth, alignSelf: 'center' },
+  listContent: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.lg, gap: spacing.sm, flexGrow: 1 },
+  listHeader: { gap: spacing.lg, paddingBottom: spacing.md },
+  folderInfo: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  folderText: { flex: 1, minWidth: 0, gap: spacing.xs },
   description: { lineHeight: 18 },
-  sectionTitle: { marginTop: 2 },
-  wordCard: { minHeight: 56, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 11,
-    borderWidth: 1, borderColor: colors.screenBorder, backgroundColor: colors.surface,
-    flexDirection: 'row', alignItems: 'center', gap: 10 },
-  wordText: { flex: 1, minWidth: 0, gap: 4 },
+  sectionTitle: { marginTop: spacing.xs },
+  wordCard: { minHeight: 80, paddingHorizontal: spacing.xs, paddingVertical: spacing.lg,
+    borderBottomWidth: 1, borderColor: colors.border,
+    flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  wordText: { flex: 1, minWidth: 0, gap: spacing.xs },
   pressed: { opacity: 0.72 },
-  listState: { paddingVertical: 18 },
-  loading: { paddingVertical: 20, alignItems: 'center', gap: 10 },
-  action: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 8, gap: 6, backgroundColor: colors.screen },
+  listState: { paddingVertical: spacing.xl },
+  loading: { paddingVertical: spacing.xl, alignItems: 'center', gap: spacing.md },
+  action: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing.sm, gap: spacing.sm, backgroundColor: colors.screen },
   emptyReview: { textAlign: 'center' },
 });

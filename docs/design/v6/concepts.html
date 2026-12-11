@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELA V6 — Ba hướng thiết kế Home</title>
+  <link rel="stylesheet" href="concepts.css">
+</head>
+<body>
+  <header class="review-header">
+    <a class="brand" href="../../../designsytem.md">ELA <span>Design review / V6</span></a>
+    <p class="stage">Gate 1 đã duyệt B · Hồ sơ concept tham chiếu Stage C</p>
+    <h1>Ba cách mở ra<br>một không gian học.</h1>
+    <p class="lead">Cùng Indigo &amp; Mint. Cùng dữ liệu và chức năng hiện có.<br>Ba bố cục Home khác nhau để duyệt trước khi triển khai.</p>
+    <div class="review-controls" aria-label="Điều kiện so sánh">
+      <label>Trạng thái <select id="state"><option value="due">Có từ đến hạn</option><option value="empty">Chưa có từ đến hạn</option><option value="resume">Có phiên ôn đang chờ</option><option value="loading">Đang tải</option><option value="error">Lỗi tải tiến độ</option></select></label>
+      <label>Viewport <select id="viewport"><option value="390">390 × 844</option><option value="320">320 × 568</option><option value="430">430 × 932</option></select></label>
+      <label>Cỡ chữ <select id="font-scale"><option value="1">100%</option><option value="1.5">150%</option></select></label>
+    </div>
+    <p class="disclosure"><strong>MOCKUP CONCEPT — chưa triển khai vào app.</strong> Số liệu tham chiếu từ tài khoản QA local V5: 15 / 15 / 15, streak 0; trạng thái mới: 0 / 0 / 0. Loading, error và resume là phương án trình bày để duyệt. Không kết nối hoặc ghi dữ liệu vào API.</p>
+  </header>
+  <main class="concept-grid" id="concepts"></main>
+  <aside id="action-note" role="status">Nhấn một hành động trong mockup để xem điểm đến tương ứng trong app. Đây là bản trình bày để duyệt thiết kế.</aside>
+  <section class="decision">
+    <h2>Hướng đã duyệt: B — Illustrative Bento</h2>
+    <p>B tạo khác biệt rõ nhất với V5: ôn tập là điểm neo, số liệu thành cột thông tin, thư viện có minh họa riêng, IPA dễ nhận diện và AI xuất hiện ngay trong vùng nhìn tham chiếu. Đổi lại, Bento cần chuyển thành một cột ở màn nhỏ và khi tăng cỡ chữ.</p>
+    <p>Người dùng đã duyệt B, kết hợp có chọn lọc typography của A và lớp bề mặt của C. <a href="stage-c/index.html">Xem ảnh runtime Stage C để đánh giá Gate 2.</a></p>
+    <a href="review.md">Đọc audit, mapping dữ liệu và đề xuất design system →</a>
+  </section>
+  <script src="concepts.js"></script>
+</body>
+</html>
