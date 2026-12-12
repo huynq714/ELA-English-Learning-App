@@ -12,15 +12,13 @@ Không có tài khoản ứng dụng hoặc phản hồi AI mẫu được tạo
 
 ## Lấy code lần đầu
 
-Sau khi các file mới đã được đưa lên nhánh:
-
 ```powershell
-git clone --branch feature/ui-redesign https://github.com/huynq714/ELA-English-Learning-App.git
+git clone --branch master https://github.com/huynq714/ELA-English-Learning-App.git
 Set-Location ELA-English-Learning-App
 ```
 
 Đã có repo: lưu code đang sửa trước, chuyển đúng nhánh rồi dùng
-`git pull --ff-only origin feature/ui-redesign`. Không reset/clean để cập nhật.
+`git pull --ff-only origin master`. Không reset/clean để cập nhật.
 
 ## Terminal 1: PostgreSQL và toàn bộ Backend
 
