@@ -2,7 +2,21 @@
 
 Ứng dụng học tiếng Anh trên **React Native + Expo**, sử dụng **Spring Boot**, **JWT** và **PostgreSQL**. ELA kết hợp học từ vựng, ôn tập FSRS, luyện phát âm IPA và hội thoại AI trong cùng một ứng dụng.
 
-README mô tả phiên bản hiện tại trên nhánh `master`. Các báo cáo theo tuần và PoC cũ là bằng chứng theo từng thời điểm; không phải toàn bộ tính năng trong các thử nghiệm đó đều đang được bật.
+README mô tả mã nguồn hiện tại; nhánh `feature/ui-redesign` bổ sung giao diện mới và cách chạy demo bằng Docker. Các báo cáo theo tuần và PoC cũ là bằng chứng theo từng thời điểm; không phải toàn bộ tính năng trong các thử nghiệm đó đều đang được bật.
+
+### Chạy nhanh trên máy Windows mới có Docker
+
+Cần Git, Node.js LTS, Docker Desktop (Linux containers) và Expo Go. Tại thư mục gốc repo:
+
+```powershell
+# Terminal 1: tự chuẩn bị PostgreSQL + Backend; lần đầu nhập cấu hình Gmail/Gemini/Chivox
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-demo.ps1 -Mode Backend
+
+# Terminal 2, sau khi Backend UP: tự cài dependencies nếu cần và mở Expo
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-demo.ps1 -Mode Expo
+```
+
+Không cần cài PostgreSQL/Java/Maven/FFmpeg/Python ngoài Docker. Cấu hình được lưu mã hóa local; database trong volume riêng, không reset khi khởi động lại. Xem [hướng dẫn hai terminal](docs/DEMO_DOCKER_HAI_TERMINAL.md) để lấy code, nhập key và demo trên iPhone.
 
 ## 1. Chức năng
 
@@ -105,7 +119,7 @@ SELECT to_regclass('public.users'),
 
 ### Lưu ý Docker Compose
 
-[`compose.yaml`](compose.yaml) và [`.env.example`](.env.example) có cấu hình demo DB/Backend. Bootstrap Compose hiện chỉ đến **V1_6**, chưa tự áp dụng **V1_7 FSRS**, chưa truyền đầy đủ cấu hình Chivox/Gemini. Vì vậy `docker compose up` đơn thuần chưa phải luồng khởi chạy đầy đủ phiên bản hiện tại. Hướng dẫn tiếp theo ưu tiên PostgreSQL native + launcher Windows. Không dùng `docker compose down -v` với dữ liệu cần giữ.
+[`compose.yaml`](compose.yaml) khởi tạo volume rỗng với schema, học liệu và migration đến **V1_7 FSRS**; Backend image có FFmpeg, health check và nhận cấu hình Gmail/Chivox/Gemini. Dùng launcher hai terminal ở đầu README cho máy mới. Volume đã có dữ liệu không tự được migration khi chạy lại; không dùng `docker compose down -v` để chữa lỗi. Phần bên dưới là lựa chọn PostgreSQL native cho máy đã có môi trường local.
 
 ## 6. Cấu hình môi trường local
 

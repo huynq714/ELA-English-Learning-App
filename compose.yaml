@@ -18,6 +18,7 @@ services:
       - ./database/week4/import/data/apply_pronunciations.sql:/docker-entrypoint-initdb.d/007-pronunciations.sql:ro
       - ./database/week4/import/data/apply_topic_examples.sql:/docker-entrypoint-initdb.d/008-topic-examples.sql:ro
       - ./database/week5/migrations/V1_6__user_saved_words.sql:/docker-entrypoint-initdb.d/009-my-vocabulary.sql:ro
+      - ./database/week5/migrations/V1_7__fsrs_persistence.sql:/docker-entrypoint-initdb.d/010-fsrs-persistence.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -32,9 +33,20 @@ services:
     environment:
       SERVER_ADDRESS: 0.0.0.0
       SERVER_PORT: 8080
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      DB_USERNAME: ${POSTGRES_USER:?Copy .env.example to .env first}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
       AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:?Set a random base64 JWT secret in .env}
       MAIL_USERNAME: ${MAIL_USERNAME:-}
       MAIL_APP_PASSWORD: ${MAIL_APP_PASSWORD:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      CHIVOX_API_KEY: ${CHIVOX_API_KEY:-}
+      ELA_IPA_CHIVOX_ENABLED: ${ELA_IPA_CHIVOX_ENABLED:-false}
+      ELA_IPA_CONTRAST_ENABLED: "false"
+      ELA_WEB_ALLOWED_ORIGINS: ${ELA_WEB_ALLOWED_ORIGINS:-}
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx384m -XX:MaxMetaspaceSize=256m -XX:ActiveProcessorCount=2
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:?Copy .env.example to .env first}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?Copy .env.example to .env first}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
@@ -43,6 +55,13 @@ services:
         condition: service_healthy
     ports:
       - "${API_BIND_ADDRESS:-127.0.0.1}:${API_PORT:-8080}:8080"
+    init: true
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "4", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 40s
 
 volumes:
   postgres_data:

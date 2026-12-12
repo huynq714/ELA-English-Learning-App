@@ -3,6 +3,7 @@ import { File, Paths } from 'expo-file-system';
 import { randomUUID } from 'expo-crypto';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { prepareConversationRecording } from './recording-file';
 
 export function useConversationRecorder(onTake: (uri: string) => void, stopPlayback: () => void) {
   const recorder = useAudioRecorder({ ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true });
@@ -27,7 +28,10 @@ export function useConversationRecorder(onTake: (uri: string) => void, stopPlayb
       if (run !== generation.current) return;
       if (!recorder.uri) throw new Error('Bản ghi chưa sẵn sàng.');
       const copy = new File(Paths.cache, `ela-conversation-${randomUUID()}.m4a`);
-      new File(recorder.uri).copy(copy); takeFiles.current.push(copy);
+      const source = new File(recorder.uri);
+      const ready = await prepareConversationRecording(copy, () => source.copy(copy), () => run === generation.current);
+      if (!ready) return;
+      takeFiles.current.push(copy);
       while (takeFiles.current.length > 2) { const old = takeFiles.current.shift(); try { if (old?.exists) old.delete(); } catch {} }
       callback.current(copy.uri);
     } catch { if (run === generation.current) setError('Không đọc được bản ghi. Hãy thu lại.'); }
